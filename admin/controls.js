@@ -2,6 +2,8 @@
 // https://designbookmark.com/motion/{rubber-dock,spring-dropdown,jelly-slider}
 const controls = (() => {
   const paths = {
+    library: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm4 0v16',
+    collapse: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm4 0v16m7-11-3 3 3 3',
     back: 'M19 12H5m6-6-6 6 6 6',
     plus: 'M12 5v14M5 12h14',
     close: 'm6 6 12 12M18 6 6 18',
@@ -52,11 +54,102 @@ const controls = (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let expansion;
 
-  function move(index) {
-    tabs.classList.toggle('backward', index < current);
-    tabs.style.setProperty('--left', index * 25 + '%');
-    tabs.style.setProperty('--right', (3 - index) * 25 + '%');
+  // Both strips use the same elastic edges. A second, clipped row keeps
+  // text and icons legible even when the pill is halfway between controls.
+  function rubberStrip(strip, onDrop) {
+    const items = [...strip.querySelectorAll('button, a')];
+    const indicator = strip.querySelector('.indicator');
+    indicator.setAttribute('aria-hidden', 'true');
+    const ink = document.createElement('span');
+    ink.className = 'dock-ink';
+    items.forEach(item => {
+      const copy = document.createElement('span');
+      copy.append(...[...item.childNodes].map(node => node.cloneNode(true)));
+      ink.append(copy);
+    });
+    indicator.append(ink);
+    let position = 0;
+    let drag;
+    function move(index) {
+      strip.classList.toggle('backward', index < position);
+      strip.style.setProperty('--left', 100 * index / items.length + '%');
+      strip.style.setProperty('--right', 100 * (items.length - 1 - index) / items.length + '%');
+      position = index;
+    }
+    strip.addEventListener('pointerdown', event => {
+      const item = event.target.closest('button, a');
+      if (!item || !event.isPrimary || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, start: position, rect: strip.getBoundingClientRect() };
+      item.setPointerCapture(event.pointerId);
+    });
+    strip.addEventListener('dragstart', event => event.preventDefault());
+    strip.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      if (!drag.live && Math.abs(event.clientX - drag.x) < 5) return;
+      drag.live = true;
+      strip.setPointerCapture(event.pointerId);
+      strip.classList.add('dragging');
+      const x = (event.clientX - drag.rect.left) / drag.rect.width;
+      move(Math.max(0, Math.min(items.length - 1, x * items.length - .5)));
+    });
+    function release(event) {
+      if (drag?.id !== event.pointerId) return;
+      if (drag.live) {
+        strip.classList.remove('dragging');
+        onDrop(Math.round(event.type === 'pointercancel' ? drag.start : position));
+      }
+      drag = null;
+    }
+    strip.addEventListener('pointerup', release);
+    strip.addEventListener('pointercancel', release);
+    return move;
   }
+
+  const move = rubberStrip(tabs, index => show(buttons[index].dataset.tool));
+  const topDock = document.querySelector('.top-dock');
+  const topTabs = topDock.querySelector('.dock-tabs');
+  const actions = [...topTabs.querySelectorAll('button, a')];
+  const more = topDock.querySelector('.more-menu');
+  const moreToggle = topDock.querySelector('.more-toggle');
+  const moveTop = rubberStrip(topTabs, index => {
+    // Sliding highlights an action, but publishing or navigating requires a click.
+    actions[index].focus({ preventScroll: true });
+    moveTop(index);
+  });
+  function restTop() {
+    moveTop(more.inert ? 0 : actions.indexOf(moreToggle));
+  }
+  function setMore(open) {
+    more.inert = !open;
+    moreToggle.setAttribute('aria-expanded', String(open));
+    topDock.classList.toggle('expanded', open);
+    restTop();
+  }
+  actions.forEach((action, index) => {
+    action.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !topTabs.classList.contains('dragging')) moveTop(index);
+    });
+    action.addEventListener('focus', () => moveTop(index));
+    action.addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      actions[(index + step + actions.length) % actions.length].focus();
+    });
+  });
+  topTabs.addEventListener('pointerleave', () => {
+    if (!topTabs.classList.contains('dragging')) restTop();
+  });
+  topDock.addEventListener('focusout', event => {
+    if (event.relatedTarget && !topDock.contains(event.relatedTarget)) setMore(false);
+  });
+  topDock.addEventListener('click', event => {
+    if (moreToggle.contains(event.target)) setMore(more.inert);
+    else if (event.target.closest('button, a')) setMore(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!topDock.contains(event.target) && !more.inert) setMore(false);
+  });
 
   function show(tool, focus = false) {
     const index = buttons.findIndex(button => button.dataset.tool === tool);
@@ -99,33 +192,6 @@ const controls = (() => {
   });
   closeButton.addEventListener('click', () => show('write', true));
 
-  // The two edges chase the pointer independently. A tap still uses the button.
-  let drag;
-  tabs.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, bounds: tabs.getBoundingClientRect() };
-    event.target.closest('button')?.setPointerCapture(event.pointerId);
-  });
-  tabs.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    if (!drag.live && Math.abs(event.clientX - drag.x) < 5) return;
-    drag.live = true;
-    tabs.setPointerCapture(event.pointerId);
-    tabs.classList.add('dragging');
-    drag.position = Math.max(0, Math.min(3, (event.clientX - drag.bounds.left) * 4 / drag.bounds.width - .5));
-    move(drag.position);
-  });
-  function endDrag(event) {
-    if (drag?.id !== event.pointerId) return;
-    if (drag.live) {
-      tabs.classList.remove('dragging');
-      const index = event.type === 'pointercancel' ? current : Math.round(drag.position);
-      show(buttons[index].dataset.tool);
-    }
-    drag = null;
-  }
-  tabs.addEventListener('pointerup', endDrag);
-  tabs.addEventListener('pointercancel', endDrag);
   document.addEventListener('pointerdown', event => {
     if (current && !dock.contains(event.target)) show('write');
   });
@@ -282,12 +348,11 @@ const controls = (() => {
     if (!event.target.closest('.picker')) closePicker?.();
   });
   window.addEventListener('resize', () => closePicker?.());
-  const more = document.querySelector('.more-menu');
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (more.open) {
-      more.open = false;
-      more.querySelector('summary').focus();
+    if (!more.inert) {
+      setMore(false);
+      moreToggle.focus();
     } else if (closePicker) closePicker();
     else if (current) {
       const previous = buttons[current];

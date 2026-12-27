@@ -10,7 +10,6 @@ const dom = {
   activeCount: document.querySelector('.active-count'),
   archivedCount: document.querySelector('.archived-count'),
   categoryHeading: document.querySelector('.category-heading'),
-  layout: document.querySelector('.layout'),
   cover: document.querySelector('.cover img'),
   count: document.querySelector('.word-count'),
   archiveButton: document.querySelector('.archive-button'),
@@ -44,6 +43,32 @@ let toastTimer = null;
 let listView = 'active';
 const folded = new Set();
 const compact = matchMedia('(max-width: 800px)');
+const library = document.querySelector('.sidebar');
+const toggleLibrary = document.querySelector('.library-toggle');
+const LIBRARY_KEY = 'peace-admin-library';
+
+function setLibrary(open) {
+  document.body.classList.toggle('library-closed', !open);
+  library.inert = !open;
+  toggleLibrary.setAttribute('aria-expanded', String(open));
+  toggleLibrary.title = open ? 'Collapse sidebar' : 'Show notes';
+  if (compact.matches && open) controls.show('write');
+}
+
+function changeLibrary() {
+  setLibrary(library.inert);
+  if (!compact.matches) localStorage.setItem(LIBRARY_KEY, library.inert ? 'closed' : 'open');
+  toggleLibrary.focus({ preventScroll: true });
+}
+
+function restoreLibrary() {
+  setLibrary(compact.matches ? !selectedId : localStorage.getItem(LIBRARY_KEY) !== 'closed');
+}
+
+toggleLibrary.addEventListener('click', changeLibrary);
+document.querySelector('.collapse-library').addEventListener('click', changeLibrary);
+compact.addEventListener('change', restoreLibrary);
+restoreLibrary();
 
 /* ---------- helpers ---------- */
 
@@ -177,19 +202,21 @@ function openLibrary() {
   folded.clear();
   listView = 'active';
   dom.search.value = '';
-  selectedId = compact.matches ? null : state.notes.find(note => !note.archived)?.id ?? null;
+  selectedId = state.notes.find(note => !note.archived)?.id ?? null;
+  if (compact.matches) setLibrary(true);
   render();
 }
 
 function selectNote(note) {
   selectedId = note.id;
   folded.delete(note.categoryId);
+  if (compact.matches) setLibrary(false);
   render();
   dom.form.elements.review.scrollTop = 0;
   dom.pathInput.value = '';
   dom.bodyPathInput.value = '';
   document.querySelector('.editor').scrollTop = 0;
-  if (compact.matches) document.querySelector('.back').focus({ preventScroll: true });
+  if (compact.matches) toggleLibrary.focus({ preventScroll: true });
   else dom.categoryList.querySelector('.is-active')?.focus({ preventScroll: true });
 }
 
@@ -427,7 +454,7 @@ new ResizeObserver(sizeTitle).observe(document.querySelector('.metadata'));
 
 function renderEditor() {
   const note = selectedNote();
-  dom.layout.classList.toggle('editing', Boolean(note));
+  if (!note && compact.matches) setLibrary(true);
   controls.show('write');
   dom.form.hidden = !note;
   dom.emptyState.hidden = Boolean(note);
@@ -1105,14 +1132,6 @@ function openGithubSheet() {
 
 const actions = {
   covers: () => controls.show('covers', true),
-  back: () => {
-    const previous = dom.categoryList.querySelector('.note-select.is-active');
-    selectedId = null;
-    renderEditor();
-    previous?.classList.remove('is-active');
-    previous?.setAttribute('aria-current', 'false');
-    previous?.focus({ preventScroll: true });
-  },
   'archive-note': () => {
     const note = selectedNote();
     if (!note) return;
@@ -1261,21 +1280,16 @@ const actions = {
 document.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-action]');
   if (!trigger) return;
-  trigger.closest('.more-menu')?.removeAttribute('open');
   const action = actions[trigger.dataset.action];
   if (action) action();
 });
 
 document.querySelectorAll('.list-tab').forEach((tab) => tab.addEventListener('click', () => {
   listView = tab.dataset.view;
-  selectedId = compact.matches ? null : state.notes.find(note => note.archived === (listView === 'archived'))?.id ?? null;
+  selectedId = state.notes.find(note => note.archived === (listView === 'archived'))?.id ?? null;
   render();
 }));
 dom.search.addEventListener('input', renderSidebar);
-document.addEventListener('click', (event) => {
-  const menu = document.querySelector('.more-menu');
-  if (menu.open && !menu.contains(event.target)) menu.open = false;
-});
 
 dom.pathInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {

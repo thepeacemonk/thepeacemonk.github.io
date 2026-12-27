@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>peace — notes admin</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="admin.css?v=2" />
+    <link rel="stylesheet" href="admin.css?v=3" />
   </head>
   <body class="is-locked">
     <div class="lock">
@@ -37,15 +37,15 @@
     </div>
 
     <header class="bar">
-      <div class="bar-left">
-        <a class="brand" href="../" aria-label="Back to peace">peace<span>/</span></a>
-        <span class="dirty-flag" role="status" hidden data-icon="saved">Draft saved locally</span>
-      </div>
-      <div class="bar-right">
-        <a class="ghost preview-link" href="../index.html?preview=draft" target="_blank" rel="noreferrer" data-icon="eye" aria-label="Preview draft" title="Preview draft"><span>Preview draft</span></a>
-        <button class="primary publish-button" type="button" data-action="publish" data-icon="upload">Publish</button>
-        <details class="more-menu">
-          <summary class="ghost" aria-label="More options" title="More options" data-icon="more"></summary>
+      <div class="top-dock">
+        <div class="dock-tabs" role="group" aria-label="Notes and publishing">
+          <span class="indicator"></span>
+          <button type="button" class="library-toggle" data-icon="library" aria-controls="library" aria-expanded="true">Notes</button>
+          <a class="preview-link" href="../index.html?preview=draft" target="_blank" rel="noreferrer" data-icon="eye" aria-label="Preview draft" title="Preview draft">Preview</a>
+          <button class="publish-button" type="button" data-action="publish" data-icon="upload" title="Publish changes">Publish</button>
+          <button class="more-toggle" type="button" data-icon="more" aria-expanded="false" aria-controls="more-options">More</button>
+        </div>
+        <div class="more-menu" id="more-options" inert>
           <div class="more-panel">
             <button type="button" data-action="import" data-icon="import">Import JSON</button>
             <button type="button" data-action="reload" data-icon="reload">Reload published notes</button>
@@ -56,16 +56,20 @@
             <button type="button" data-action="pin" data-icon="pin">Change PIN</button>
             <button type="button" data-action="theme" data-icon="theme">Switch theme</button>
             <button type="button" data-action="lock" data-icon="lock">Lock admin</button>
+            <span class="menu-divider" aria-hidden="true"></span>
+            <a href="../" data-icon="back">Back to peace</a>
           </div>
-        </details>
+        </div>
       </div>
+      <span class="dirty-flag" title="Draft saved locally" role="status" hidden data-icon="saved">Draft saved locally</span>
     </header>
 
     <main class="layout">
-      <aside class="sidebar">
+      <aside class="sidebar" id="library" aria-label="Notes library">
         <div class="sidebar-head">
           <h1>My notes</h1>
           <button class="ghost new-note" data-icon="plus" type="button" data-action="add-note">New note</button>
+          <button type="button" class="collapse-library mini" data-icon="collapse" aria-label="Collapse sidebar" title="Collapse sidebar"></button>
         </div>
         <label class="search-wrap" data-icon="search"><span class="sr-only">Search notes</span><input class="note-search" type="search" placeholder="Search notes" /></label>
         <div class="list-tabs" role="group" aria-label="Note visibility">
@@ -85,7 +89,6 @@
         </div>
         <form class="note-form" hidden autocomplete="off">
           <div class="editor-tools">
-            <button type="button" class="text-button back" data-icon="back" data-action="back">Notes</button>
             <div class="pickers">
               <div class="picker">
                 <select name="categoryId" aria-label="Category"></select>
@@ -230,7 +233,7 @@
       </filter>
     </svg>
     <script src="pin.js"></script>
-    <script src="controls.js?v=1"></script>
-    <script src="admin.js?v=2"></script>
+    <script src="controls.js?v=2"></script>
+    <script src="admin.js?v=3"></script>
   </body>
 </html>
