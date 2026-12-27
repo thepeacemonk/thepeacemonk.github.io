@@ -578,7 +578,7 @@ section p { margin: 0 0 12px; }
   opacity: 1;
   transform: translateY(-50%);
   transition: none;
-  width: clamp(38px, 13vw, 76px);
+  width: clamp(36px, 11vw, 76px);
 }
 
 .onigiri-logo-stack img {
@@ -591,17 +591,17 @@ section p { margin: 0 0 12px; }
   z-index: calc(6 - var(--card-index, 0));
 }
 
-.onigiri-logo-stack img:nth-child(1) { --card-tilt: -8deg; }
-.onigiri-logo-stack img:nth-child(2) { --card-index: 1; --card-tilt: 5deg; }
-.onigiri-logo-stack img:nth-child(3) { --card-index: 2; --card-tilt: -4deg; }
-.onigiri-logo-stack img:nth-child(4) { --card-index: 3; --card-tilt: 6deg; }
-.onigiri-logo-stack img:nth-child(5) { --card-index: 4; --card-tilt: -5deg; }
-.onigiri-logo-stack img:nth-child(6) { --card-index: 5; --card-tilt: 8deg; }
+.onigiri-logo-stack img:nth-child(1) { --card-offset: 0%; --card-tilt: -8deg; }
+.onigiri-logo-stack img:nth-child(2) { --card-offset: 71%; --card-index: 1; --card-tilt: 5deg; }
+.onigiri-logo-stack img:nth-child(3) { --card-offset: 163%; --card-index: 2; --card-tilt: -4deg; }
+.onigiri-logo-stack img:nth-child(4) { --card-offset: 251%; --card-index: 3; --card-tilt: 6deg; }
+.onigiri-logo-stack img:nth-child(5) { --card-offset: 322%; --card-index: 4; --card-tilt: -5deg; }
+.onigiri-logo-stack img:nth-child(6) { --card-offset: 393%; --card-index: 5; --card-tilt: 8deg; }
 
 .project-item:hover .onigiri-logo-stack img,
 .project-item:focus-within .onigiri-logo-stack img {
   opacity: 1;
-  transform: translateX(calc(var(--card-index, 0) * 71%)) rotate(var(--card-tilt));
+  transform: translateX(var(--card-offset)) rotate(var(--card-tilt));
   transition-delay: calc(var(--card-index, 0) * 60ms);
 }
 
