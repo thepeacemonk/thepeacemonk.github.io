@@ -6,43 +6,56 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>peace — notes admin</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin.css?v=2" />
   </head>
   <body class="is-locked">
     <div class="lock">
       <form class="lock-box">
-        <h1>My Notes</h1>
+        <svg class="journal" viewBox="0 0 110 110" aria-hidden="true">
+          <g transform="rotate(-10 55 55)">
+            <rect x="20" y="12" width="70" height="90" rx="9" fill="#171717"/>
+            <rect x="23" y="16" width="65" height="83" rx="7" fill="#f6edda"/>
+            <path d="M31 96h53" stroke="#d5c8b1"/>
+            <path d="M43 88v18l6-4 6 4V88" fill="#e49432"/>
+            <rect x="20" y="6" width="70" height="87" rx="9" fill="#31302e"/>
+            <path d="M30 7v85" stroke="#191918" stroke-width="2"/>
+            <path d="M32 7v85" stroke="#474642"/>
+            <rect x="74" y="6" width="7" height="87" rx="2" fill="#ffbc55"/>
+            <rect x="39" y="23" width="27" height="21" rx="3" fill="#fff7e7"/>
+            <path d="M44 30h17m-17 6h11" stroke="#82786a" stroke-linecap="round" stroke-width="2"/>
+          </g>
+        </svg>
+        <h1>My notes</h1>
         <p class="lock-msg">Enter your PIN to edit.</p>
         <input class="lock-input" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN" />
         <input class="lock-confirm" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat PIN" hidden />
         <button class="primary block lock-submit" type="submit">Unlock</button>
-        <p class="lock-error" hidden></p>
+        <p class="lock-error" role="alert" hidden></p>
         <p class="hint lock-hint"></p>
+        <a class="return-link" href="../" data-icon="back">Back to peace</a>
       </form>
     </div>
 
     <header class="bar">
       <div class="bar-left">
-        <a class="brand" href="../index.html" aria-label="Back to peace">peace<span class="brand-mark">/</span></a>
-        <span class="bar-divider" aria-hidden="true"></span>
-        <strong>My notes</strong>
-        <span class="dirty-flag" hidden>Draft saved on this device</span>
+        <a class="brand" href="../" aria-label="Back to peace">peace<span>/</span></a>
+        <span class="dirty-flag" role="status" hidden data-icon="saved">Draft saved locally</span>
       </div>
       <div class="bar-right">
-        <a class="ghost preview-link" href="../index.html?preview=draft" target="_blank" rel="noreferrer">Preview draft <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7m0-7-9 9" /></svg></a>
-        <button class="primary publish-button" type="button" data-action="publish">Publish changes</button>
+        <a class="ghost preview-link" href="../index.html?preview=draft" target="_blank" rel="noreferrer" data-icon="eye" aria-label="Preview draft" title="Preview draft"><span>Preview draft</span></a>
+        <button class="primary publish-button" type="button" data-action="publish" data-icon="upload">Publish</button>
         <details class="more-menu">
-          <summary class="ghost" aria-label="More options">More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></summary>
+          <summary class="ghost" aria-label="More options" title="More options" data-icon="more"></summary>
           <div class="more-panel">
-            <button type="button" data-action="import">Import JSON</button>
-            <button type="button" data-action="reload">Reload published notes</button>
-            <button type="button" data-action="copy">Copy JSON</button>
-            <button type="button" data-action="download">Download notes.json</button>
+            <button type="button" data-action="import" data-icon="import">Import JSON</button>
+            <button type="button" data-action="reload" data-icon="reload">Reload published notes</button>
+            <button type="button" data-action="copy" data-icon="copy">Copy JSON</button>
+            <button type="button" data-action="download" data-icon="download">Download notes.json</button>
             <span class="menu-divider" aria-hidden="true"></span>
-            <button type="button" data-action="github">GitHub token</button>
-            <button type="button" data-action="pin">Change PIN</button>
-            <button type="button" data-action="theme">Switch theme</button>
-            <button type="button" data-action="lock">Lock admin</button>
+            <button type="button" data-action="github" data-icon="github">GitHub token</button>
+            <button type="button" data-action="pin" data-icon="pin">Change PIN</button>
+            <button type="button" data-action="theme" data-icon="theme">Switch theme</button>
+            <button type="button" data-action="lock" data-icon="lock">Lock admin</button>
           </div>
         </details>
       </div>
@@ -51,96 +64,117 @@
     <main class="layout">
       <aside class="sidebar">
         <div class="sidebar-head">
-          <div><h1>My notes</h1><p class="sidebar-subtitle">Write, organize, publish.</p></div>
-          <button class="primary new-note" type="button" data-action="add-note">New note</button>
+          <h1>My notes</h1>
+          <button class="ghost new-note" data-icon="plus" type="button" data-action="add-note">New note</button>
         </div>
-        <label class="search-wrap"><span class="sr-only">Search notes</span><input class="note-search" type="search" placeholder="Search notes" /></label>
+        <label class="search-wrap" data-icon="search"><span class="sr-only">Search notes</span><input class="note-search" type="search" placeholder="Search notes" /></label>
         <div class="list-tabs" role="group" aria-label="Note visibility">
           <button class="list-tab is-active" type="button" data-view="active" aria-pressed="true">Visible <span class="active-count"></span></button>
           <button class="list-tab" type="button" data-view="archived" aria-pressed="false">Archived <span class="archived-count"></span></button>
         </div>
-        <div class="category-heading"><h2>Categories</h2><button class="text-button" type="button" data-action="add-category">+ Add</button></div>
+        <div class="category-heading"><h2>Categories</h2><button class="text-button" type="button" data-action="add-category" data-icon="plus">Add category</button></div>
         <div class="category-list"></div>
-        <p class="sidebar-help">Changes save here automatically. Publish when you’re ready to update the site.</p>
       </aside>
 
-      <section class="editor">
-        <div class="empty-state"><h2>Choose a note to edit</h2><p>Or create a new one to start writing.</p></div>
+      <section class="editor" aria-label="Note editor">
+        <div class="empty-state">
+          <span data-icon="write"></span>
+          <h2>Choose a note to edit</h2>
+          <p>Drafts save on this device until you publish.</p>
+          <button type="button" class="primary" data-action="add-note" data-icon="plus">New note</button>
+        </div>
         <form class="note-form" hidden autocomplete="off">
-          <div class="editor-heading"><div><p class="editor-location">My notes / <span class="editor-category"></span></p><h2 class="editor-title">Edit note</h2></div><div class="editor-heading-actions"><span class="save-status">Saved locally</span><button class="ghost archive-button" type="button" data-action="archive-note">Archive note</button></div></div>
-          <div class="field-row">
-            <label class="field">
-              <span>Title</span>
-              <input type="text" name="title" placeholder="Project Hail Mary" />
-            </label>
-            <label class="field">
-              <span>Category</span>
-              <select name="categoryId"></select>
-            </label>
-          </div>
-
-          <div class="field-row">
-            <label class="field">
-              <span>Type</span>
-              <select name="type">
-                <option value="movie">Movie</option>
-                <option value="series">Series</option>
-                <option value="game">Videogame</option>
-                <option value="book">Book</option>
-                <option value="manga">Manga</option>
-                <option value="album">Album</option>
-                <option value="thought">Thought</option>
-                <option value="other">Other</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Author / director <em>(optional)</em></span>
-              <input type="text" name="creator" placeholder="Phil Lord and Chris Miller" />
-            </label>
-          </div>
-
-          <div class="field rating-field">
-            <span>Rating</span>
-            <div class="star-input" role="radiogroup" aria-label="Rating in stars"></div>
-            <p class="hint rating-hint">Stars show on movies, books, manga, series, games and albums. Zero stars hides the row.</p>
-          </div>
-
-          <div class="field">
-            <span>Photos - Cover</span>
-            <div class="image-list"></div>
-            <div class="image-actions">
-              <input type="text" class="path-input" placeholder="assets/covers/my-cover.jpg" />
-              <button class="ghost small" type="button" data-action="add-path">Add path</button>
-              <button class="ghost small" type="button" data-action="add-file">Upload photo…</button>
-              <input type="file" class="file-input" accept="image/*" multiple hidden />
+          <div class="editor-tools">
+            <button type="button" class="text-button back" data-icon="back" data-action="back">Notes</button>
+            <div class="pickers">
+              <div class="picker">
+                <select name="categoryId" aria-label="Category"></select>
+              </div>
+              <div class="picker">
+                <select name="type" aria-label="Type">
+                  <option value="movie">Movie</option>
+                  <option value="series">Series</option>
+                  <option value="game">Videogame</option>
+                  <option value="book">Book</option>
+                  <option value="manga">Manga</option>
+                  <option value="album">Album</option>
+                  <option value="thought">Thought</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
             </div>
-            <p class="hint">
-              First photo is the cover. Uploads are resized and embedded in <code>notes.json</code> — use
-              <em>Save as file</em> on one to drop it into <code>assets/covers/</code> and swap in the path instead.
-            </p>
+            <button class="text-button archive-button" type="button" data-action="archive-note" data-icon="archive"><span>Archive</span></button>
+            <button class="danger" type="button" data-action="delete-note" data-icon="trash" aria-label="Delete note" title="Delete note"></button>
           </div>
-
-          <div class="field">
-            <span>Photos - Body</span>
-            <div class="body-image-list image-list"></div>
-            <div class="image-actions">
-              <input type="text" class="body-path-input path-input" placeholder="assets/covers/my-body-photo.jpg" />
-              <button class="ghost small" type="button" data-action="add-body-path">Add path</button>
-              <button class="ghost small" type="button" data-action="add-body-file">Upload photo…</button>
-              <input type="file" class="body-file-input" accept="image/*" multiple hidden />
+          <div class="note-intro">
+            <button class="cover" type="button" aria-label="Manage cover photos" data-action="covers">
+              <img hidden alt="" />
+              <span data-icon="covers">Add cover</span>
+            </button>
+            <div class="metadata">
+              <textarea name="title" rows="1" aria-label="Title" placeholder="Untitled note"></textarea>
+              <input type="text" name="creator" aria-label="Author or director" placeholder="Add author or director" />
+              <div class="rating-field">
+                <div class="star-input" role="group" aria-label="Rating in stars"></div>
+              </div>
             </div>
-            <p class="hint">
-              Attach inside the review with <code>\photo[name]</code> or <code>\photo[name | title]</code>. Click <em>insert</em> to add the tag at the cursor.
-            </p>
+          </div>
+          <div class="writing">
+            <div class="review-head">
+              <label for="review">Review</label>
+              <span class="word-count"></span>
+            </div>
+            <textarea id="review" name="review" placeholder="Start writing…"></textarea>
           </div>
 
-          <label class="field">
-            <span>Review</span>
-            <textarea name="review" rows="14" placeholder="Blank line between paragraphs. Use > for quotes, --- for a divider, and \photo[name] or \photo[name | title] for body photos."></textarea>
-          </label>
-
-          <div class="form-footer">
-            <button class="danger" type="button" data-action="delete-note">Delete note</button>
+          <div class="dock">
+            <div class="panels">
+              <section class="panel" id="covers" aria-label="Cover photos" hidden>
+                <h2>Cover photos</h2>
+                <p class="hint">The first photo is the cover. Use the arrows to reorder.</p>
+                <div class="image-list"></div>
+                <div class="image-actions">
+                  <input type="text" class="path-input" aria-label="Cover photo path" placeholder="assets/covers/photo.jpg" />
+                  <button class="ghost" type="button" data-action="add-path">Add path</button>
+                </div>
+                <button class="primary block" type="button" data-icon="upload" data-action="add-file">Upload photos</button>
+                <input type="file" class="file-input" accept="image/*" multiple hidden />
+              </section>
+              <section class="panel" id="photos" aria-label="Body photos" hidden>
+                <h2>Body photos</h2>
+                <p class="hint">Insert at the cursor. Add a caption with <code>\photo[name | title]</code>.</p>
+                <div class="body-image-list image-list"></div>
+                <div class="image-actions">
+                  <input type="text" class="body-path-input path-input" aria-label="Body photo path" placeholder="assets/covers/photo.jpg" />
+                  <button class="ghost" type="button" data-action="add-body-path">Add path</button>
+                </div>
+                <button class="primary block" type="button" data-icon="upload" data-action="add-body-file">Upload photos</button>
+                <input type="file" class="body-file-input" accept="image/*" multiple hidden />
+              </section>
+              <section class="panel" id="style" aria-label="Writing preferences" hidden>
+                <h2>Writing preferences</h2>
+                <p class="hint">Only affects this editor on this device.</p>
+                <label class="setting">Text size <output></output>
+                  <span class="slider">
+                    <input type="range" min="14" max="26" value="18" aria-label="Text size" data-key="size" />
+                  </span>
+                </label>
+                <label class="setting">Line spacing <output></output>
+                  <span class="slider">
+                    <input type="range" min="1.2" max="2.2" step=".1" value="1.7" aria-label="Line spacing" data-key="spacing" />
+                  </span>
+                </label>
+                <button class="ghost block reset-style" type="button" data-icon="reload">Reset to default</button>
+              </section>
+              <button class="close-panel mini" type="button" aria-label="Close panel" data-icon="close" hidden></button>
+            </div>
+            <div class="dock-tabs" role="group" aria-label="Editor tools">
+              <span class="indicator"></span>
+              <button type="button" data-tool="write" data-icon="write" aria-pressed="true">Write</button>
+              <button type="button" data-tool="covers" data-icon="covers" aria-controls="covers" aria-expanded="false">Covers</button>
+              <button type="button" data-tool="photos" data-icon="photos" aria-controls="photos" aria-expanded="false">Photos</button>
+              <button type="button" data-tool="style" data-icon="style" aria-controls="style" aria-expanded="false">Text</button>
+            </div>
           </div>
         </form>
       </section>
@@ -148,7 +182,7 @@
 
     <input type="file" class="json-input" accept="application/json,.json" hidden />
 
-    <dialog class="sheet github-sheet">
+    <dialog class="sheet github-sheet" aria-label="GitHub publishing">
       <form method="dialog">
         <h2>GitHub publishing</h2>
         <p class="hint">
@@ -187,8 +221,16 @@
       </form>
     </dialog>
 
-    <div class="toast" hidden></div>
+    <div class="toast" role="status" hidden></div>
+    <svg width="0" height="0" class="filters" aria-hidden="true">
+      <filter id="goo" x="-75%" y="-50%" width="250%" height="200%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="shape"/>
+        <feComposite in="SourceGraphic" in2="shape" operator="atop"/>
+      </filter>
+    </svg>
     <script src="pin.js"></script>
-    <script src="admin.js"></script>
+    <script src="controls.js?v=1"></script>
+    <script src="admin.js?v=2"></script>
   </body>
 </html>

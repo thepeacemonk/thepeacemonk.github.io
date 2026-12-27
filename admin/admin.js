@@ -10,8 +10,9 @@ const dom = {
   activeCount: document.querySelector('.active-count'),
   archivedCount: document.querySelector('.archived-count'),
   categoryHeading: document.querySelector('.category-heading'),
-  editorCategory: document.querySelector('.editor-category'),
-  editorTitle: document.querySelector('.editor-title'),
+  layout: document.querySelector('.layout'),
+  cover: document.querySelector('.cover img'),
+  count: document.querySelector('.word-count'),
   archiveButton: document.querySelector('.archive-button'),
   form: document.querySelector('.note-form'),
   emptyState: document.querySelector('.empty-state'),
@@ -41,6 +42,8 @@ let state = { version: 1, categories: [], notes: [] };
 let selectedId = null;
 let toastTimer = null;
 let listView = 'active';
+const folded = new Set();
+const compact = matchMedia('(max-width: 800px)');
 
 /* ---------- helpers ---------- */
 
@@ -156,7 +159,7 @@ async function boot() {
     try {
       state = normalize(JSON.parse(draft));
       dom.dirtyFlag.hidden = false;
-      render();
+      openLibrary();
       return;
     } catch (error) {
       toast('Draft was unreadable, loading published notes.');
@@ -167,7 +170,41 @@ async function boot() {
   } catch (error) {
     toast('Could not load ../notes.json — starting empty.');
   }
+  openLibrary();
+}
+
+function openLibrary() {
+  folded.clear();
+  listView = 'active';
+  dom.search.value = '';
+  selectedId = compact.matches ? null : state.notes.find(note => !note.archived)?.id ?? null;
   render();
+}
+
+function selectNote(note) {
+  selectedId = note.id;
+  folded.delete(note.categoryId);
+  render();
+  dom.form.elements.review.scrollTop = 0;
+  dom.pathInput.value = '';
+  dom.bodyPathInput.value = '';
+  document.querySelector('.editor').scrollTop = 0;
+  if (compact.matches) document.querySelector('.back').focus({ preventScroll: true });
+  else dom.categoryList.querySelector('.is-active')?.focus({ preventScroll: true });
+}
+
+function photoUrl(src) {
+  return isDataImage(src) ? src : `../${src}`;
+}
+
+function thumbnail(note) {
+  if (!note.images[0]) return controls.icon('write');
+  const img = document.createElement('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.src = photoUrl(note.images[0]);
+  img.addEventListener('error', () => img.replaceWith(controls.icon('write')));
+  return img;
 }
 
 /* ---------- sidebar ---------- */
@@ -196,6 +233,33 @@ function renderSidebar() {
     const head = document.createElement('div');
     head.className = 'category-head';
 
+    // Folding tray adapted from UI Library's Project Card (uilibrary.dev/lab/project).
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'fold-toggle';
+    toggle.append(controls.icon('down'));
+    const stack = document.createElement('span');
+    stack.className = 'stack';
+    notes.slice(0, 3).forEach(note => stack.append(thumbnail(note)));
+    const fold = document.createElement('div');
+    fold.className = 'fold';
+    const content = document.createElement('div');
+    fold.append(content);
+    function setFold(closed) {
+      toggle.setAttribute('aria-expanded', String(!closed));
+      toggle.setAttribute('aria-label', (closed ? 'Expand ' : 'Collapse ') + category.title);
+      box.classList.toggle('folded', closed);
+      fold.inert = closed;
+    }
+    toggle.addEventListener('click', () => {
+      const closed = !box.classList.contains('folded');
+      if (closed) folded.add(category.id);
+      else folded.delete(category.id);
+      setFold(closed);
+    });
+    setFold(!query && folded.has(category.id));
+    head.append(toggle);
+
     const title = archived ? document.createElement('span') : document.createElement('input');
     title.className = 'category-title';
     if (archived) title.textContent = category.title;
@@ -205,10 +269,17 @@ function renderSidebar() {
       title.setAttribute('aria-label', 'Category name');
       title.addEventListener('input', () => {
         category.title = title.value;
+        setFold(box.classList.contains('folded'));
+        const option = dom.form.elements.categoryId.options[categoryIndex];
+        if (option) option.textContent = category.title;
+        controls.sync();
         persist();
       });
     }
-    head.appendChild(title);
+    const count = document.createElement('span');
+    count.className = 'category-count';
+    count.textContent = notes.length;
+    head.append(title, stack, count);
 
     if (!archived) {
       head.appendChild(miniButton('↑', 'Move category up', categoryIndex === 0, () => {
@@ -224,13 +295,13 @@ function renderSidebar() {
       head.appendChild(miniButton('✕', 'Delete category', false, () => deleteCategory(category), 'remove'));
     }
 
-    box.appendChild(head);
+    box.append(head, fold);
 
     if (!notes.length) {
       const empty = document.createElement('p');
       empty.className = 'note-empty';
       empty.textContent = query ? 'No matches.' : 'No notes yet.';
-      box.appendChild(empty);
+      content.appendChild(empty);
     } else {
       const list = document.createElement('div');
       list.className = 'category-notes';
@@ -241,11 +312,12 @@ function renderSidebar() {
         const select = document.createElement('button');
         select.type = 'button';
         select.className = note.id === selectedId ? 'note-select is-active' : 'note-select';
-        select.textContent = note.title || 'Untitled note';
-        select.addEventListener('click', () => {
-          selectedId = note.id;
-          render();
-        });
+        const caption = document.createElement('span');
+        caption.textContent = note.title || 'Untitled note';
+        select.title = caption.textContent;
+        select.setAttribute('aria-current', String(note.id === selectedId));
+        select.append(thumbnail(note), caption);
+        select.addEventListener('click', () => selectNote(note));
         row.appendChild(select);
 
         if (!archived && !query) {
@@ -263,7 +335,7 @@ function renderSidebar() {
 
         list.appendChild(row);
       });
-      box.appendChild(list);
+      content.appendChild(list);
     }
 
     dom.categoryList.appendChild(box);
@@ -300,6 +372,7 @@ function miniButton(label, ariaLabel, disabled, onClick, extraClass = '') {
     button.appendChild(svg);
   } else button.textContent = label;
   button.setAttribute('aria-label', ariaLabel);
+  button.title = ariaLabel;
   button.disabled = disabled;
   button.addEventListener('click', onClick);
   return button;
@@ -328,6 +401,7 @@ function deleteCategory(category) {
     ? `Delete "${category.title}" and its ${notes.length} note(s)?`
     : `Delete "${category.title}"?`;
   if (!confirm(message)) return;
+  folded.delete(category.id);
   state.categories = state.categories.filter((item) => item !== category);
   state.notes = state.notes.filter((note) => note.categoryId !== category.id);
   if (!state.notes.some((note) => note.id === selectedId)) selectedId = null;
@@ -337,8 +411,24 @@ function deleteCategory(category) {
 
 /* ---------- editor ---------- */
 
+function updateCount() {
+  const words = dom.form.elements.review.value.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’'-]*/gu)?.length || 0;
+  dom.count.textContent = `${words} word${words === 1 ? '' : 's'}`;
+}
+
+function sizeTitle() {
+  const title = dom.form.elements.title;
+  if (!title.clientWidth) return;
+  title.style.height = 'auto';
+  title.style.height = title.scrollHeight + 'px';
+}
+
+new ResizeObserver(sizeTitle).observe(document.querySelector('.metadata'));
+
 function renderEditor() {
   const note = selectedNote();
+  dom.layout.classList.toggle('editing', Boolean(note));
+  controls.show('write');
   dom.form.hidden = !note;
   dom.emptyState.hidden = Boolean(note);
   if (!note) return;
@@ -348,9 +438,12 @@ function renderEditor() {
   fields.creator.value = note.creator;
   fields.review.value = note.review;
   fields.type.value = note.type;
-  dom.editorCategory.textContent = state.categories.find((category) => category.id === note.categoryId)?.title || 'Uncategorized';
-  dom.editorTitle.textContent = note.title;
-  dom.archiveButton.textContent = note.archived ? 'Restore note' : 'Archive note';
+  sizeTitle();
+  updateCount();
+  const archiveLabel = note.archived ? 'Restore' : 'Archive';
+  dom.archiveButton.querySelector('span').textContent = archiveLabel;
+  dom.archiveButton.title = archiveLabel + ' note';
+  dom.archiveButton.setAttribute('aria-label', dom.archiveButton.title);
 
   const categorySelect = fields.categoryId;
   categorySelect.textContent = '';
@@ -361,6 +454,7 @@ function renderEditor() {
     categorySelect.appendChild(option);
   });
   categorySelect.value = note.categoryId;
+  controls.sync();
 
   dom.ratingField.hidden = !RATABLE.has(note.type);
   renderStars(note);
@@ -381,6 +475,7 @@ function renderStars(note) {
       note.rating = note.rating === value ? 0 : value;
       persist();
       renderStars(note);
+      dom.starInput.children[value - 1].focus({ preventScroll: true });
     });
     button.addEventListener('pointerenter', () => {
       dom.starInput.querySelectorAll('.star-button').forEach((el, index) => {
@@ -393,23 +488,34 @@ function renderStars(note) {
   const clear = document.createElement('button');
   clear.type = 'button';
   clear.className = 'mini star-clear';
-  clear.textContent = note.rating ? `${note.rating}/5 · clear` : 'no rating';
+  clear.textContent = note.rating ? `${note.rating} / 5` : 'No rating';
+  clear.disabled = !note.rating;
+  clear.title = 'Clear rating';
+  clear.setAttribute('aria-label', 'Clear rating');
+  if (note.rating) clear.append(controls.icon('close'));
   clear.addEventListener('click', () => {
     note.rating = 0;
     persist();
     renderStars(note);
+    dom.starInput.firstElementChild.focus({ preventScroll: true });
   });
   dom.starInput.appendChild(clear);
 }
 
 function renderImages(note) {
+  if (selectedNote() !== note) return;
+  dom.cover.hidden = !note.images.length;
+  dom.cover.nextElementSibling.lastChild.textContent = note.images.length ? 'Edit cover' : 'Add cover';
+  dom.cover.onerror = () => { dom.cover.hidden = true; };
+  if (note.images.length) dom.cover.src = photoUrl(note.images[0]);
+  else dom.cover.removeAttribute('src');
   dom.imageList.textContent = '';
   note.images.forEach((src, index) => {
     const row = document.createElement('div');
     row.className = 'image-row';
 
     const img = document.createElement('img');
-    img.src = isDataImage(src) ? src : `../${src}`;
+    img.src = photoUrl(src);
     img.alt = '';
     row.appendChild(img);
 
@@ -436,16 +542,19 @@ function renderImages(note) {
       moveInArray(note.images, index, index - 1);
       persist();
       renderImages(note);
+      renderSidebar();
     }));
     row.appendChild(miniButton('↓', 'Move photo down', index === note.images.length - 1, () => {
       moveInArray(note.images, index, index + 1);
       persist();
       renderImages(note);
+      renderSidebar();
     }));
     row.appendChild(miniButton('✕', 'Remove photo', false, () => {
       note.images.splice(index, 1);
       persist();
       renderImages(note);
+      renderSidebar();
     }, 'remove'));
 
     dom.imageList.appendChild(row);
@@ -477,6 +586,8 @@ function insertBodyPhotoTag(note, name) {
   textarea.value = `${before}${inserted}${after}`;
   note.review = textarea.value;
   const caret = before.length + inserted.length;
+  updateCount();
+  controls.show('write');
   textarea.focus();
   textarea.setSelectionRange(caret, caret);
   persist();
@@ -484,6 +595,7 @@ function insertBodyPhotoTag(note, name) {
 }
 
 function renderBodyImages(note) {
+  if (selectedNote() !== note) return;
   dom.bodyImageList.textContent = '';
   note.bodyImages = note.bodyImages || [];
   note.bodyImages.forEach((item, index) => {
@@ -491,7 +603,7 @@ function renderBodyImages(note) {
     row.className = 'image-row';
 
     const img = document.createElement('img');
-    img.src = isDataImage(item.src) ? item.src : `../${item.src}`;
+    img.src = photoUrl(item.src);
     img.alt = '';
     row.appendChild(img);
 
@@ -549,15 +661,33 @@ dom.form.addEventListener('input', (event) => {
   if (!name) return;
   note[name] = value;
   if (name === 'title') {
-    dom.editorTitle.textContent = value || 'Untitled note';
-    renderSidebar();
+    sizeTitle();
+    const row = dom.categoryList.querySelector('.note-select.is-active');
+    if (dom.search.value) renderSidebar();
+    else if (row) {
+      row.title = value || 'Untitled note';
+      row.querySelector('span').textContent = row.title;
+    }
   }
+  if (name === 'review') updateCount();
   if (name === 'type') {
     dom.ratingField.hidden = !RATABLE.has(note.type);
     if (!RATABLE.has(note.type)) note.rating = 0;
+    renderStars(note);
+    controls.sync();
   }
-  if (name === 'categoryId') render();
+  if (name === 'categoryId') {
+    folded.delete(note.categoryId);
+    renderSidebar();
+  }
   persist();
+});
+
+dom.form.elements.title.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    dom.form.elements.creator.focus();
+  }
 });
 
 dom.form.addEventListener('submit', (event) => event.preventDefault());
@@ -602,6 +732,7 @@ async function addFiles(files) {
   }
   persist();
   renderImages(note);
+  renderSidebar();
   toast('Photo added.');
 }
 
@@ -656,9 +787,8 @@ dom.jsonInput.addEventListener('change', () => {
   reader.onload = () => {
     try {
       state = normalize(JSON.parse(reader.result));
-      selectedId = null;
       persist();
-      render();
+      openLibrary();
       toast('JSON imported.');
     } catch (error) {
       toast('That file is not valid notes JSON.');
@@ -721,6 +851,7 @@ function cooldownLeft() {
 
 function showLock({ setup }) {
   setupMode = setup;
+  controls.show('write');
   document.body.classList.add('is-locked');
   dom.lockConfirm.hidden = !setup;
   dom.lockConfirm.value = '';
@@ -948,7 +1079,7 @@ async function publish() {
 
     state = publishedState;
     persist();
-    renderEditor();
+    render();
     dom.dirtyFlag.hidden = true;
     toast('Published. GitHub Pages rebuilds in about a minute.');
   } catch (error) {
@@ -973,6 +1104,15 @@ function openGithubSheet() {
 /* ---------- toolbar ---------- */
 
 const actions = {
+  covers: () => controls.show('covers', true),
+  back: () => {
+    const previous = dom.categoryList.querySelector('.note-select.is-active');
+    selectedId = null;
+    renderEditor();
+    previous?.classList.remove('is-active');
+    previous?.setAttribute('aria-current', 'false');
+    previous?.focus({ preventScroll: true });
+  },
   'archive-note': () => {
     const note = selectedNote();
     if (!note) return;
@@ -1018,9 +1158,8 @@ const actions = {
       archived: false,
     };
     state.notes.push(note);
-    selectedId = note.id;
     persist();
-    render();
+    selectNote(note);
     dom.form.elements.title.focus();
     dom.form.elements.title.select();
   },
@@ -1040,6 +1179,7 @@ const actions = {
     dom.pathInput.value = '';
     persist();
     renderImages(note);
+    renderSidebar();
   },
   'add-file': () => dom.fileInput.click(),
   'add-body-path': () => {
@@ -1062,8 +1202,7 @@ const actions = {
       state = await loadPublished();
       localStorage.removeItem(DRAFT_KEY);
       dom.dirtyFlag.hidden = true;
-      selectedId = null;
-      render();
+      openLibrary();
       toast('Published notes reloaded.');
     } catch (error) {
       toast(error.message);
@@ -1129,7 +1268,7 @@ document.addEventListener('click', (event) => {
 
 document.querySelectorAll('.list-tab').forEach((tab) => tab.addEventListener('click', () => {
   listView = tab.dataset.view;
-  selectedId = null;
+  selectedId = compact.matches ? null : state.notes.find(note => note.archived === (listView === 'archived'))?.id ?? null;
   render();
 }));
 dom.search.addEventListener('input', renderSidebar);
