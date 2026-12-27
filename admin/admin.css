@@ -152,9 +152,7 @@ code { font: 12px "Paper Mono", monospace; }
   border-top: 1px solid var(--line);
 }
 .top-dock.expanded .more-panel > :is(button, a) { animation: enter .3s ease-out; }
-.dirty-flag, .return-link { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
-.dirty-flag { position: absolute; top: calc(var(--inset) + 23px); right: 4%; }
-.dirty-flag .icon { color: var(--saved); }
+.return-link { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
 .options {
   position: absolute;
   top: calc(100% + 7px);
@@ -341,7 +339,10 @@ input[name=creator] { font-size: 18px; margin-top: 10px; color: var(--muted); }
 .writing { flex: 1; display: flex; flex-direction: column; min-height: 210px; border-top: 1px solid var(--line); }
 .review-head { padding: 25px 0 15px; }
 .review-head label { font-size: 17px; font-weight: 550; }
-.word-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.review-meta { color: var(--muted); font-size: 13px; text-align: right; margin-left: 10px; }
+.review-meta > span { white-space: nowrap; }
+.dirty-flag::after { content: "·"; margin-inline: 6px 3px; }
+.word-count { font-variant-numeric: tabular-nums; }
 #review { flex: 1; width: 100%; min-height: 130px; padding-right: 12px; line-height: 1.7; }
 #review:focus { outline: none; }
 .writing:focus-within { border-color: var(--muted); }
@@ -522,13 +523,6 @@ input[name=creator] { font-size: 18px; margin-top: 10px; color: var(--muted); }
   pointer-events: none;
 }
 
-@media (max-width: 1060px) and (min-width: 801px), (max-width: 700px) {
-  .dirty-flag { font-size: 0; gap: 0; }
-}
-@media (max-width: 415px) {
-  .dirty-flag { left: calc(50% + 49px); top: calc(var(--inset) + 9px); z-index: 2; pointer-events: none; }
-  .dirty-flag .icon { width: 15px; height: 15px; background: var(--panel); border-radius: 50%; }
-}
 @media (max-width: 1000px) {
   .editor { padding-inline: 24px; }
   .archive-button span { display: none; }

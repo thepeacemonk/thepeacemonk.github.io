@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>peace — notes admin</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="admin.css?v=3" />
+    <link rel="stylesheet" href="admin.css?v=4" />
   </head>
   <body class="is-locked">
     <div class="lock">
@@ -61,7 +61,6 @@
           </div>
         </div>
       </div>
-      <span class="dirty-flag" title="Draft saved locally" role="status" hidden data-icon="saved">Draft saved locally</span>
     </header>
 
     <main class="layout">
@@ -125,7 +124,10 @@
           <div class="writing">
             <div class="review-head">
               <label for="review">Review</label>
-              <span class="word-count"></span>
+              <span class="review-meta">
+                <span class="dirty-flag" role="status" hidden>Saved locally</span>
+                <span class="word-count"></span>
+              </span>
             </div>
             <textarea id="review" name="review" placeholder="Start writing…"></textarea>
           </div>
@@ -233,7 +235,7 @@
       </filter>
     </svg>
     <script src="pin.js"></script>
-    <script src="controls.js?v=2"></script>
+    <script src="controls.js?v=3"></script>
     <script src="admin.js?v=3"></script>
   </body>
 </html>
