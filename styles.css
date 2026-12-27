@@ -572,6 +572,26 @@ section p { margin: 0 0 12px; }
   z-index: 3;
 }
 
+.project-preview.onigiri-logo-stack {
+  align-items: center;
+  display: flex;
+  height: auto;
+  width: max-content;
+}
+
+.onigiri-logo-stack img {
+  display: block;
+  width: clamp(32px, 10vw, 62px);
+}
+
+.onigiri-logo-stack img + img { margin-left: -5px; }
+
+.project-item:hover .onigiri-logo-stack,
+.project-item:focus-within .onigiri-logo-stack {
+  opacity: 1;
+  transform: translate(var(--logo-shift), -50%) scale(1);
+}
+
 .project-soon-tag {
   align-items: center;
   background: var(--ink);
