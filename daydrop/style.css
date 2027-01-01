@@ -380,9 +380,6 @@ header{gap:10px}
  #device option::checkmark{color:var(--accent)}
  #device::picker-icon{color:var(--muted)}
 }
-.deviceSpec,.deviceNote{display:block;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
-.deviceSpec{margin-top:8px;color:var(--ink);font-weight:500}
-.deviceNote{margin-top:2px;color:var(--muted)}
 .deviceFoot{margin:10px 0 0;gap:8px;flex-wrap:wrap}
 .fitBadge{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
 .fitBadge.ok{background:color-mix(in srgb,#278658 14%,transparent);color:#22724b}

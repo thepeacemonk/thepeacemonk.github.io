@@ -186,6 +186,41 @@ const deviceById = id => DEVICES.find(d => d.id === id) || DEVICES[0]
 const currentDevice = () => deviceById(s.device)
 const deviceTag = d => `${d.screen} · ${d.width}×${d.height}`
 
+// Detect the user's iPhone from logical screen points and pixel ratio.
+const POINT_MAP = [
+ { w: 440, h: 956, id: '17-pro-max' },
+ { w: 430, h: 932, id: '14-pro-max' },
+ { w: 420, h: 912, id: 'air' },
+ { w: 402, h: 874, id: '17-pro' },
+ { w: 393, h: 852, id: '16' },
+ { w: 428, h: 926, id: '14-plus' },
+ { w: 390, h: 844, id: '16e' },
+ { w: 375, h: 812, id: '13-mini' },
+ { w: 360, h: 780, id: '13-mini' },
+ { w: 375, h: 667, id: 'se' }
+]
+function detectUserDevice(){
+ const ua = navigator.userAgent || ''
+ const isIPhone = /iPhone/i.test(ua) || navigator.platform === 'iPhone'
+ if(!isIPhone) return null
+ const sw = Math.min(screen.width || 0, screen.height || 0)
+ const sh = Math.max(screen.width || 0, screen.height || 0)
+ const exact = POINT_MAP.find(p => Math.abs(p.w - sw) <= 2 && Math.abs(p.h - sh) <= 2)
+ if(exact) return { ...deviceById(exact.id), detectedPoints: `${sw}×${sh}` }
+ // Closest iPhone profile by physical pixel aspect ratio and width.
+ const dpr = window.devicePixelRatio || 1
+ const pw = Math.round(sw * dpr), ph = Math.round(sh * dpr)
+ const ratio = sw ? sh / sw : 0
+ let best = DEVICES[1], bestScore = Infinity
+ for(const d of DEVICES){
+  if(d.id === 'default') continue
+  const score = Math.abs(d.height / d.width - ratio) * 1000 + Math.abs(d.width - pw) * 0.25
+  if(score < bestScore){ best = d; bestScore = score }
+ }
+ return { ...best, detectedPoints: `${pw}×${ph}` }
+}
+const detectedDevice = detectUserDevice()
+
 function applyDeviceCanvas(){
  const d = currentDevice()
  if(art.width !== d.width || art.height !== d.height){
@@ -205,6 +240,12 @@ function applyDeviceCanvas(){
 }
 
 function populateDeviceUI(){
+ try{
+  const savedRaw = JSON.parse(localStorage.getItem('dias-v1'))
+  if(!savedRaw?.device && detectedDevice) s.device = detectedDevice.id
+ }catch{
+  if(detectedDevice) s.device = detectedDevice.id
+ }
  const select = $('device')
  if(!select) return
  select.replaceChildren()
@@ -217,7 +258,13 @@ function populateDeviceUI(){
   const og = document.createElement('optgroup')
   og.label = label
   for(const d of items){
-   const opt = new Option(`${d.name} (${d.screen})`, d.id)
+   const isDetected = detectedDevice && d.id === detectedDevice.id
+   const text = isDetected
+    ? `Recommended · ${d.name} (${d.screen})`
+    : d.id === 'default' && !detectedDevice
+     ? `Recommended · All iPhones (${d.screen})`
+     : `${d.name} (${d.screen})`
+   const opt = new Option(text, d.id)
    og.append(opt)
   }
   select.append(og)
@@ -310,12 +357,6 @@ function syncDevice(){
  }
  const select = $('device')
  if(select && select.value !== d.id) select.value = d.id
- const specEl = $('deviceSpec')
- if(specEl){
-  specEl.textContent = `${d.screen} · ${d.width}×${d.height} px · Ideal margin ${d.marginRule} · Dots ${d.ideal.size}% · Position ${d.ideal.position}%`
- }
- const noteEl = $('deviceNote')
- if(noteEl) noteEl.textContent = d.note
  const previewTag = $('previewDevice')
  if(previewTag) previewTag.textContent = `${d.short} · ${d.width}×${d.height}`
  const sizeGuideBadge = $('packRes')
@@ -325,29 +366,31 @@ function syncDevice(){
 
 function syncDeviceStatus(){
  const d = currentDevice()
+ const isDetected = detectedDevice && d.id === detectedDevice.id
  const statusEl = $('deviceFit')
  const applyBtn = $('applyDevice')
  const isExact = s.margin === d.ideal.margin && s.size === d.ideal.size && s.position === d.ideal.position
  const overMargin = s.margin > d.maxMargin
  const tightSe = d.id === 'se' && s.position > 32
+ const prefix = isDetected ? `Detected · ${d.screen}` : d.screen
  if(statusEl){
   statusEl.className = 'fitBadge'
   if(overMargin){
    statusEl.classList.add('warn')
-   statusEl.textContent = `Margin ${s.margin}% is above ideal (${d.marginRule})`
+   statusEl.textContent = `${prefix} · margin ${s.margin}% > ${d.marginRule}`
   }else if(tightSe){
    statusEl.classList.add('warn')
-   statusEl.textContent = `Lower position to ≤ 32% for 16:9 screens`
+   statusEl.textContent = `${prefix} · position ≤ 32%`
   }else if(isExact){
    statusEl.classList.add('ok')
-   statusEl.textContent = `✓ Optimal for ${d.screen}`
+   statusEl.textContent = `✓ Optimal · ${prefix}`
   }else{
    statusEl.classList.add('ok')
-   statusEl.textContent = `Margin fits (${d.marginRule})`
+   statusEl.textContent = `${prefix} · ideal ${d.marginRule}`
   }
  }
  if(applyBtn){
   applyBtn.disabled = isExact
-  applyBtn.textContent = isExact ? 'Recommended applied' : 'Apply recommended'
+  applyBtn.textContent = isExact ? `Applied · ${d.screen}` : `Recommended · ${d.screen}`
  }
 }
