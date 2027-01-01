@@ -123,6 +123,7 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['positio
  row.querySelector('button').onclick=()=>{input.value=initial;input.oninput()}
  update()
 }
+updateTape($("zoom"));updateTape($("blur"))
 year.value=s.year;typeYear()
 matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
  try{if(!localStorage.getItem('daydrop-mode')){desiredDark=e.matches;transitionTheme()}}catch{}

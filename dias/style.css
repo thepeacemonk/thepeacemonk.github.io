@@ -115,3 +115,10 @@ header .coffee{display:inline-flex;align-items:center;justify-content:center;gap
 header:focus,#guide:focus{outline:none}
 @media(max-width:620px){header .coffee{width:38px;padding:0}.coffee span{display:none}}
 @media(max-width:370px){header{gap:6px;letter-spacing:-.4px}header strong{font-size:18px}header strong i{width:16px;height:16px}header a{font-size:12px}}
+.photoTools{display:grid;grid-template-columns:93px 1fr;align-items:center;gap:18px}
+#thumb{border-radius:13px;touch-action:none;cursor:grab}
+#clock{pointer-events:none}
+body:has(#photoPanel:not([hidden])) #art{cursor:grab;touch-action:none}
+#photoPanel{margin:15px 0 26px}
+#photoPanel>small{display:block;margin-top:12px}
+.ext{color:inherit}

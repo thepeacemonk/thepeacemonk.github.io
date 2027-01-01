@@ -43,7 +43,7 @@ async function loadIcons(){
 const ready=loadIcons()
 function draw(n,k,ctx=art.getContext("2d")){
  const [bg,done,accent,future]=s.colors
- ctx.fillStyle=bg;ctx.fillRect(0,0,1170,2532)
+ ctx.clearRect(0,0,1170,2532)
  const total=+day.max,step=56,d=2*Math.round(step*s.size/200)
  const map=new Map()
  if(s.special)for(const e of s.events)if(e[3]&&valid(e))map.set(index(e[1]),e[2])
@@ -68,7 +68,9 @@ function draw(n,k,ctx=art.getContext("2d")){
   }
   ctx.restore()
  }
- ctx.globalCompositeOperation='destination-over';ctx.fillStyle=bg;ctx.fillRect(0,0,1170,2532)
+ ctx.globalCompositeOperation='destination-over'
+ if(photo.image)ctx.drawImage(photo.layer,0,0)
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1170,2532)
  ctx.globalCompositeOperation='source-over'
  if(s.footer){
   ctx.textAlign='center';ctx.font='500 34px system-ui';ctx.fillStyle=done
@@ -84,6 +86,7 @@ function preview(){
  $('hours').style.setProperty('--slot',stage)
  Array.from($('hours').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(stage===i)))
  draw(+day.value,stage)
+ if(photo.image)$('thumb').getContext("2d").drawImage(art,0,0,234,506)
 }
 function refresh(){
  day.max=index('12-31')
@@ -153,8 +156,8 @@ function save(blob,name){
 $('share').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('status').textContent='Link copied!'}catch{prompt('Copy link',location.href)}
 }
-const png=(canvas=art)=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error())))
-$('single').onclick=async()=>{await ready;save(await png(),day.value+'-'+hours[stage]+'.png')}
+const encode=(canvas=art,type="image/png")=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),type,.86))
+$('single').onclick=async()=>{await ready;save(await encode(),day.value+'-'+hours[stage]+'.png')}
 $('download').onclick=async()=>{
  const retry=$('retry')
  if(retry){URL.revokeObjectURL(retry.href);retry.remove()}
@@ -170,8 +173,9 @@ $('download').onclick=async()=>{
   const zip=new fflate.Zip((err,data)=>{if(err)error=err;else chunks.push(data)})
   for(let n=1;n<=+day.max;n++)for(let k=0;k<3;k++){
    draw(n,k,render)
-   const file=new fflate.ZipDeflate(folder+'/'+n+'-'+hours[k]+'.png',{level:4})
-   zip.add(file);file.push(new Uint8Array(await (await png(output)).arrayBuffer()),true)
+   const path=folder+'/'+n+'-'+hours[k]
+   const file=photo.image?new fflate.ZipPassThrough(path+'.jpg'):new fflate.ZipDeflate(path+'.png',{level:4})
+   zip.add(file);file.push(new Uint8Array(await (await encode(output,photo.image?"image/jpeg":"image/png")).arrayBuffer()),true)
    if(error)throw error
    btn.textContent='Generating · '+Math.floor(((n-1)*3+k+1)*100/(day.max*3))+'%'
   }

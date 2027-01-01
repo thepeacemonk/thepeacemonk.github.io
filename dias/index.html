@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daydrop — A year on your lock screen</title>
 <meta name="description" content="Design a year of iPhone wallpapers with liquid progress, custom colors and special dates. Free, private and powered by Shortcuts.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=7"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=8"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -27,7 +27,19 @@
 <h2>Colors</h2><div id="colors"></div>
 <dialog id="picker"><div class="row"><b id="roleName"></b><button id="done">Done</button></div>
 <div id="palette"></div><div class="row"><label id="drop"><input type="color" aria-label="Custom color" id="custom"></label><input id="hex" maxlength="7" aria-label="Hex color"><button id="more">Custom</button></div></dialog>
-<div id="sliders"></div>
+<div class="row"><b>Background photo</b><button id="upload">＋ Choose image</button></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<small role="status" id="photoStatus"></small>
+<div id="sliders">
+<section id="photoPanel" hidden>
+<div class="photoTools">
+<div><canvas id="thumb" width="234" height="506" aria-label="Drag to reposition the photo"></canvas></div>
+<div><small>Drag the photo to frame it. Your image stays on this device until you reload.</small>
+<div class="row"><button id="recenter">Center</button><button id="removePhoto">Remove</button></div></div>
+</div>
+<div id="photoRanges"></div>
+<small>Photo packs use JPG to save space. Use <code>.jpg</code> in Shortcuts.</small>
+</section></div>
 <hr>
 <label class="row"><b>Special dates</b><input id="special" type="checkbox"></label>
 <div id="events"></div>
@@ -46,11 +58,11 @@
 <ol><li><b>Unzip your wallpapers</b><p>Keep this tab open for a few minutes while the ZIP is created. Allow space for over 1,000 images. Tap the ZIP in Files and move the Daydrop-<em class="yr"></em> folder to On My iPhone. The shortcut works offline.</p></li>
 <li><b>Create a shortcut called Daydrop</b><p>Open Shortcuts, tap + and add these actions in order.</p>
 <ol><li><b>Current Date</b></li><li><b>Format Date</b> — select Custom and type <code>D-HH</code> in uppercase. Choose English (US) if a locale is available.</li>
-<li><b>Get File from Folder</b> — choose Daydrop-<em class="yr"></em>. Insert the Formatted Date variable in the path and type <code>.png</code> after it. January 1 at 8 AM gives <code>1-08.png</code>.</li>
+<li><b>Get File from Folder</b> — choose Daydrop-<em class="yr"></em>. Insert the Formatted Date variable in the path and type <code class="ext">.png</code> after it. Use <code>.jpg</code> for a photo pack or <code>.png</code> for a solid background. January 1 at 8 AM gives <code>1-08<span class="ext">.png</span></code>.</li>
 <li><b>Set Wallpaper Photo</b> — use the file from the previous action. Select the Lock Screen of a photo wallpaper. Turn off Show Preview and automatic cropping if available.</li></ol></li>
-<li><b>Test the shortcut</b><p>Temporarily set the path to <code>1-08.png</code>, run the shortcut and allow access. Restore the variable and extension. The formatted path only matches during the 8 AM, 4 PM and 10 PM hours.</p></li>
+<li><b>Test the shortcut</b><p>Temporarily set the path to <code>1-08<span class="ext">.png</span></code>, run the shortcut and allow access. Restore the variable and extension. The formatted path only matches during the 8 AM, 4 PM and 10 PM hours.</p></li>
 <li><b>Schedule three daily automations</b><p>Go to Automation → + → Time of Day. Choose 8 AM, Daily, Run Immediately, then select Daydrop. Repeat for 4 PM and 10 PM. The last dot stays full until the next morning.</p></li></ol>
 <p>When you change the year or design, download a new pack and select its folder in Shortcuts. Check dates that move each year. Action names may vary by iOS version.</p>
 <a href="#top">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=6"></script><script src="controls.js?v=6"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=8"></script><script src="photo.js?v=8"></script><script src="controls.js?v=8"></script><script defer src="fflate.js"></script></body></html>
