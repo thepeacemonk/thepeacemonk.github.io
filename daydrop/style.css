@@ -218,3 +218,15 @@ header{gap:10px}
 #elapsed{font-size:13px;color:inherit;opacity:.72}
 #download[data-state]{font-variant-numeric:tabular-nums;gap:10px}
 @media(max-width:370px){#download[data-state]{font-size:13px;padding:10px;gap:7px}}
+.packSummary{margin:22px 0 28px;padding:20px 24px;border:1px solid var(--line);background:var(--card);border-radius:22px;font-variant-numeric:tabular-nums}
+.packHeading{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.025em}
+.packHeading i{background:url(mark.svg) center/cover;width:18px;height:18px}
+.dark .packHeading i{background-image:url(night.svg)}
+.packHeading small{margin-left:auto;background:var(--soft);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:550}
+.packStats{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 18px}
+.packStats>div+div{padding-left:clamp(14px,4vw,32px);border-left:1px solid var(--line)}
+.packStats small{font-size:13px;font-weight:500}
+.packStats output{display:block;margin-top:5px;font-size:clamp(23px,6.4vw,34px);font-weight:650;letter-spacing:-.045em;line-height:1.16}
+#packMath{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--muted)}
+@media(max-width:480px){.packSummary{padding:16px}.packStats{grid-template-columns:44% 56%}.packStats small,#packMath{font-size:12px}.packHeading{font-size:14px}}
+@media(max-width:350px){.packSummary{padding:13px}#packMath{font-size:11px}.packStats small{font-size:11px}}

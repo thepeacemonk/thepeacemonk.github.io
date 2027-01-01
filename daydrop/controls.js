@@ -152,7 +152,10 @@ function syncAppearance(){
  for(const id of ['autoPanel','autoStep','autoPath'])$(id).hidden=!auto
  const total=packPlan().count.toLocaleString('en-US')
  $('fileCount').textContent=total
- $('packMath').textContent=s.year+' · '+s.mode+' — '+day.max+' days × '+hours.length+' updates'+(auto?' × 2 appearances':'')+' = '+total+' images'
+ $('packYear').textContent=s.year+' wallpaper pack'
+ $('packMode').textContent=s.mode
+ $('packCount').textContent=total
+ $('packMath').textContent=day.max+' days × '+hours.length+' updates'+(auto?' × 2 appearances':'')
  for(const el of document.querySelectorAll('.prefix'))el.textContent=auto?'Dark/':''
  for(const id of ['appearance','variant'])for(const b of $(id).children){
   b.setAttribute('aria-pressed',String(b.textContent===(id==='appearance'?s.mode:s.variant)))
