@@ -147,7 +147,18 @@ function followDevice(){
 }
 deviceAppearance.addEventListener('change',followDevice)
 if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
+function syncShortcut(){
+ const auto=s.mode==='Auto'
+ $('folderHint').hidden=!auto
+ $('getShortcut').href='shortcuts/'+(auto?'auto':'single')+'/'+(photo.image?'jpg':'png')+'/Daydrop.shortcut'
+}
+document.querySelector('.getPack').onclick=e=>{
+ e.preventDefault()
+ $('download').scrollIntoView({block:'center'})
+ $('download').click()
+}
 function syncAppearance(){
+ syncShortcut()
  const auto=s.mode==='Auto'
  for(const id of ['autoPanel','autoStep','autoPath','autoTest'])$(id).hidden=!auto
  const total=packPlan().count.toLocaleString('en-US')

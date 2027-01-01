@@ -45,6 +45,7 @@ function queuePhoto(){
  photoFrame=requestAnimationFrame(renderPhoto)
 }
 function photoUI(){
+ syncShortcut()
  const on=!!photo.image
  $('photoPanel').hidden=!on
  $('upload').textContent=on?'Replace':'＋ Choose image'

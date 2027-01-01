@@ -262,3 +262,8 @@ header{gap:10px}
  #testWallpaper dd{justify-content:flex-start;text-align:left;padding:3px 0 9px;border:0;font-size:14px}
  #copyPath{margin-left:auto}
 }
+#getShortcut{display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 20px;border-radius:99px;text-decoration:none;margin:4px 0 8px}
+.getPack{font-weight:600;text-underline-offset:3px}
+#guide .extra{border-top:1px solid var(--line);margin:0;padding:0}
+#guide .extra>summary{cursor:pointer;padding:15px 0;font-weight:600;line-height:1.35}
+#guide .extra[open]{padding-bottom:14px}
