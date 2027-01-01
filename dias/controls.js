@@ -8,17 +8,28 @@ function setTheme(dark){
 let preference
 try{preference=localStorage.getItem('daydrop-mode')}catch{}
 setTheme(preference?preference==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+let switching=false,desiredDark=root.classList.contains('dark')
+async function transitionTheme(){
+ if(switching)return
+ switching=true
+ try{
+  while(desiredDark!==root.classList.contains('dark')){
+   const dark=desiredDark
+   if(!document.startViewTransition||reduced.matches){setTheme(dark);break}
+   const r=modeSwitch.getBoundingClientRect()
+   root.style.setProperty('--origin',(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px')
+   try{
+    const t=document.startViewTransition(()=>setTheme(dark))
+    t.ready.catch(()=>{})
+    await t.finished
+   }catch{setTheme(dark)}
+  }
+ }finally{switching=false}
+}
 modeSwitch.onclick=()=>{
- const dark=!root.classList.contains('dark')
- try{localStorage.setItem('daydrop-mode',dark?'dark':'light')}catch{}
- if(!document.startViewTransition||reduced.matches)return setTheme(dark)
- const r=modeSwitch.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
- const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
- const t=document.startViewTransition(()=>setTheme(dark))
- t.ready.then(()=>{
-  const frames=[0,radius].map(n=>'circle('+n+'px at '+x+'px '+y+'px)')
-  root.animate({clipPath:dark?frames.reverse():frames},{duration:610,easing:'cubic-bezier(.22,.72,.14,1)',pseudoElement:dark?'::view-transition-old(root)':'::view-transition-new(root)'})
- }).catch(()=>{})
+ desiredDark=!desiredDark
+ try{localStorage.setItem('daydrop-mode',desiredDark?'dark':'light')}catch{}
+ transitionTheme()
 }
 const year=$('year'),digits=[...$('boxes').querySelectorAll('span')]
 function typeYear(){
@@ -93,8 +104,8 @@ $('picker').onclick=e=>{if(e.target!==$('picker'))return
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}
 function updateTape(input){
  const min=+input.min,max=+input.max,track=input.previousElementSibling
-  const f=(input.value-min)/(max-min)
-  track.style.width='calc('+f*100+'% + '+(1-f)*34+'px)'
+  const f=(input.value-min)/(max-min),diameter=input===day?18:34
+  track.style.width='calc('+f*100+'% + '+(1-f)*diameter+'px)'
   track.style.setProperty('--speed',1.2-f+'s')
 }
 for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['position','Vertical position',28,44,31]]){
@@ -114,7 +125,7 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['positio
 }
 year.value=s.year;typeYear()
 matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
- try{if(!localStorage.getItem('daydrop-mode'))setTheme(e.matches)}catch{}
+ try{if(!localStorage.getItem('daydrop-mode')){desiredDark=e.matches;transitionTheme()}}catch{}
 }
 // Preserve the spring on keyboard activation and taps that finish in one frame.
 document.addEventListener('change',e=>{

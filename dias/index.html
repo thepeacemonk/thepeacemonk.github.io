@@ -2,15 +2,20 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daydrop — A year on your lock screen</title>
 <meta name="description" content="Design a year of iPhone wallpapers with liquid progress, custom colors and special dates. Free, private and powered by Shortcuts.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=3"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=5"></head>
 <body id="top">
 <header><strong><i></i> Daydrop</strong><a href="#guide">iPhone setup ↘</a>
 <button id="modeSwitch" role="switch" aria-label="Dark mode" title="Switch light and dark mode"><span></span></button></header>
 <main>
 <section class="stage">
 <div class="phone"><canvas id="art" width="1170" height="2532"></canvas><div id="clock"><small id="dateText"></small><b id="time"></b></div></div>
-<div id="hours"><button>8 AM</button><button>4 PM</button><button>10 PM</button></div>
-<div class="tape timeline"><div></div><input id="day" aria-label="Preview day of year" type="range" min="1"></div>
+<div class="previewControls">
+<div id="hours" role="group" aria-label="Preview time">
+<button title="8 AM" aria-label="8 AM"><svg viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 1 1 12 0M12 3v4m-3-2 3-3 3 3M3 9l2 2m16-2-2 2"/></svg><span>8 AM</span></button>
+<button title="4 PM" aria-label="4 PM" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>4 PM</span></button>
+<button title="10 PM" aria-label="10 PM"><svg viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg><span>10 PM</span></button>
+</div>
+<div class="tape timeline"><div></div><input id="day" aria-label="Preview day of year" type="range" min="1"></div></div>
 </section>
 <section class="editor">
 <h1>A year in drops.</h1>
@@ -47,4 +52,4 @@
 <p>When you change the year or design, download a new pack and select its folder in Shortcuts. Check dates that move each year. Action names may vary by iOS version.</p>
 <a href="#top">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=3"></script><script src="controls.js?v=3"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=5"></script><script src="controls.js?v=5"></script><script defer src="fflate.js"></script></body></html>

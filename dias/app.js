@@ -81,7 +81,8 @@ function preview(){
  $('clock').style.color=s.colors[1]
  $('dateText').textContent=new Date(iso(+day.value)+'T12:00').toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'short'})
  $('time').textContent=hours[stage]+':00'
- Array.from($('hours').children).forEach((b,i)=>b.ariaPressed=String(stage===i))
+ $('hours').style.setProperty('--slot',stage)
+ Array.from($('hours').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(stage===i)))
  draw(+day.value,stage)
 }
 function refresh(){
@@ -138,7 +139,8 @@ $('cancel').onclick=()=>$('modal').close()
 $('add').onclick=()=>openForm(-1)
 icons.forEach((svg,i)=>{const b=button('shapes','',()=>choose(i));b.innerHTML=svg;b.title=b.ariaLabel=names[i]})
 day.max=index('12-31');day.value=index(String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));day.oninput=preview
-Array.from($('hours').children).forEach((b,i)=>b.onclick=()=>{stage=i;preview()})
+Array.from($('hours').children).forEach((b,i)=>b.onclick=()=>{stage=i;preview()
+ if(!reduced.matches)b.querySelector('svg').animate([{scale:.72},{scale:1.16,offset:.36},{scale:.97,offset:.7},{scale:1}],410)})
 function save(blob,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name
  document.body.append(a);a.click();a.remove()

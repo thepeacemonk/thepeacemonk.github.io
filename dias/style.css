@@ -16,7 +16,12 @@ header{padding:13px 0}main{padding-top:22px;gap:14px}
 :root{--bg:#f7f7f7;--ink:#191919;--card:white;--line:#dedede;--muted:#666;--soft:#eaeaea;--accent:#ff6726;--spring:cubic-bezier(.23,1.52,.39,1);color-scheme:light}
 .dark{--bg:#151515;--ink:#f6f6f6;--card:#222;--line:#393939;--muted:#aaa;--soft:#303030;--accent:#ff904f;color-scheme:dark}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.dark::view-transition-old(root){z-index:2}
+html{background:var(--bg)}
+::view-transition-group(root){animation:none}
+::view-transition-image-pair(root){isolation:isolate}
+@keyframes reveal{from{clip-path:circle(0px at var(--origin))}to{clip-path:circle(150vmax at var(--origin))}}
+:root:not(.dark)::view-transition-new(root),.dark::view-transition-old(root){z-index:2;animation:reveal .58s cubic-bezier(.22,.72,.14,1) both}
+.dark::view-transition-old(root){animation-direction:reverse;animation-timing-function:cubic-bezier(.86,0,.78,.28)}
 strong{margin-right:auto}header{gap:18px;padding:12px 0}header a{font-size:14px}
 strong i{background:url(mark.svg) center/cover;width:22px;height:22px;vertical-align:-1px}
 .dark strong i{background-image:url(night.svg)}
@@ -68,7 +73,7 @@ dialog[open]{animation:pop .46s both}
 .tape:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .tape div{background:var(--ink);border-radius:22px;height:100%;position:relative;transition:width .38s var(--spring);overflow:hidden}
 .tape:active div{transition-duration:.08s}
-.tape div:before{content:"";position:absolute;inset:11px 30px 11px 5px;background:repeating-linear-gradient(90deg,var(--bg) 0 2px,transparent 2px 8px);opacity:.38;animation:run var(--speed) linear infinite;mask:linear-gradient(90deg,transparent,black 20px,black 90%,transparent)}
+.tape div:before{content:"";position:absolute;inset:11px 30px 11px 5px;background:linear-gradient(90deg,var(--bg) 2px,transparent 2px) 0 0/8px 100% repeat-x;opacity:.38;animation:run var(--speed) linear infinite;mask:linear-gradient(90deg,transparent,black 20px,black 90%,transparent)}
 .tape div:after{content:"";position:absolute;right:6px;top:6px;background:var(--bg);width:22px;height:22px;border-radius:50%}
 @keyframes run{to{background-position:-16px}}
 .primary,.primary:hover,.showPeek #peek,.peeking #peek{background:var(--ink);color:var(--bg)}
@@ -87,3 +92,17 @@ footer small{margin-left:auto}
 #add:disabled,.editor button:disabled{cursor:wait}
 
 .timeline{width:min(238px,90%);margin:14px auto 0;flex:none}
+.previewControls{width:184px;margin:18px auto 0;flex:none;--shade:#dadbdd;--tint:#eaeaec}
+.dark .previewControls{--shade:#56575b;--tint:#323336}
+#hours{--slot:1;position:relative;width:100%;margin:0;padding:4px;gap:0;border-radius:25px;background:var(--card);box-shadow:0 1px 5px #0000000a,inset 0 0 0 1px #8881}
+#hours:before{content:"";position:absolute;left:4px;top:4px;width:88px;height:32px;transform:translateX(calc(var(--slot)*44px));border-radius:18px;background:var(--tint);transition:transform .48s cubic-bezier(.25,1.24,.39,1)}
+#hours button{position:relative;background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0;width:44px;min-width:0;height:32px;color:var(--muted);border-radius:20px;transition:width .42s var(--spring),color .23s}
+#hours button[aria-pressed=true]{width:88px;color:var(--ink)}
+#hours svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
+#hours span{color:inherit;overflow:hidden;width:0;white-space:nowrap;opacity:0;font-size:11px;font-weight:600;transition:width .42s var(--spring),opacity .18s}
+#hours [aria-pressed=true] span{width:44px;opacity:1;transition-delay:0s,.09s}
+.previewControls .timeline{width:100%;margin:7px 0 0;height:18px;background:radial-gradient(#8888 1px,transparent 1.3px) left/16.666% 100%,var(--tint)}
+.timeline div{background:var(--shade)}
+.timeline div:before{inset:5px 16px 5px 4px;background:linear-gradient(90deg,var(--muted) 1px,transparent 1px) 0 0/8px 100% repeat-x;opacity:.52;animation-duration:2s}
+.timeline div:after{width:12px;height:12px;top:3px;right:3px;background:#fff;box-shadow:0 1px 2px #0001}
+.timeline input{height:30px;top:-5px}
