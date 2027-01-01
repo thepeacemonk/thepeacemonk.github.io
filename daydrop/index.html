@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=24"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=25"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -83,13 +83,24 @@
 <small id="status" role="status"></small>
 </section></main>
 <article id="guide" tabindex="-1"><a href="./" class="toEditor">↑ Back to editor</a><h2>How to install on iPhone</h2>
-<p>One shortcut, one daily automation. No actions to build.</p>
-<h3>1. Unzip your wallpapers</h3>
-<p>Tap <a href="#download" class="getPack">Download wallpapers</a>. In <b>Files → Downloads</b>, tap <b>Daydrop-<em class="yr"></em>.zip</b> to unpack it.</p>
-<h3>2. Add the shortcut</h3>
+<p>Daydrop keeps the images in Files. The shortcut puts today’s image on a Lock Screen you choose.</p>
+<h3>1. Save the images on your iPhone</h3>
+<ol>
+<li>Tap <a href="#download" class="getPack">Download wallpapers</a>. In <b>Files → Downloads</b>, tap <b>Daydrop-<em class="yr"></em>.zip</b> once to unzip it.</li>
+<li>Press and hold the new <b>Daydrop-<em class="yr"></em></b> folder. Tap <b>Move → On My iPhone → Move</b>. Leave the ZIP in Downloads.</li>
+</ol>
+<h3>2. Connect the shortcut</h3>
+<p>To keep your current Lock Screen intact, create a separate one first. Go to <b>Settings → Wallpaper → Add New Wallpaper → Photos</b>. Pick any temporary photo, tap <b>Add</b> and finish setup.</p>
 <a id="getShortcut" download="Daydrop.shortcut">Download Daydrop shortcut ↓</a>
-<p>Open <b>Daydrop.shortcut</b> in Files and tap <b>Set Up Shortcut</b>. Choose the <b>Daydrop-<em class="yr"></em></b> folder<span id="folderHint"> containing both Light and Dark</span>, then your photo wallpaper. Tap <b>Add Shortcut</b>.</p>
-<p>Tap <b>Daydrop</b> once in Shortcuts to allow access and check your Lock Screen.</p>
+<p>Open <b>Daydrop.shortcut</b> in Downloads. If it opens a preview, tap <b>Share → Shortcuts</b>. The shortcut file can stay in Downloads.</p>
+<h4>Configure This Shortcut</h4>
+<dl class="setupChoices">
+<dt>Folder</dt>
+<dd>Choose <b>On My iPhone → Daydrop-<em class="yr"></em></b>. Confirm the whole folder. <span id="folderHint">Stay at the level where you see both <b>Light</b> and <b>Dark</b>.</span></dd>
+<dt>Wallpaper</dt>
+<dd>Choose the Lock Screen with your temporary photo, or an existing photo Lock Screen you want to update. <b>Daydrop won’t appear in this list.</b> You’re choosing where the image will go.</dd>
+</dl>
+<p>Tap <b>Add Shortcut</b>. In Shortcuts, tap <b>Daydrop</b> once and allow access if asked. The chosen Lock Screen should now show today’s dots. If you still see your old screen, press and hold the Lock Screen, swipe to Daydrop and tap it.</p>
 <h3>3. Schedule it once</h3>
 <p>In <b>Shortcuts → Automation</b>, tap <b>+</b> or <b>New Automation</b> and choose <b>Time of Day</b>.</p>
 <dl class="formatFields"><dt>Time</dt><dd>10:00 PM</dd><dt>Repeat</dt><dd>Daily</dd><dt>Run Immediately</dt><dd>On</dd></dl>
@@ -172,4 +183,4 @@
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=18"></script><script src="dates.js?v=19"></script><script src="photo.js?v=24"></script><script src="export.js?v=18"></script><script src="controls.js?v=24"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=18"></script><script src="dates.js?v=19"></script><script src="photo.js?v=24"></script><script src="export.js?v=18"></script><script src="controls.js?v=25"></script><script defer src="fflate.js"></script></body></html>

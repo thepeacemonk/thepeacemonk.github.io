@@ -31,9 +31,9 @@ def build(auto, ext):
         add('gettext','Text',WFTextActionText='Light')
         fields.insert(0,add('conditional','If Result', WFControlFlowMode=2, GroupingIdentifier=group))
     path = dict(WFSerializationType='WFTextTokenString', Value=dict(string='/'.join(['\ufffc']*len(fields))+'.'+ext, attachmentsByRange={'{%d, 1}'%(2*i):f['Value'] for i,f in enumerate(fields)}))
-    ask('WFFile','Select the unzipped Daydrop folder for your year in Files.' + (' Choose the folder containing both Light and Dark.' if auto else ''))
+    ask('WFFile','On My iPhone → Daydrop-YYYY. Select the entire unzipped folder for your year.' + (' Choose the folder containing both Light and Dark.' if auto else ''))
     image = add('documentpicker.open','File',WFGetFilePath=path,WFFileErrorIfNotFound=True,WFShowFilePicker=False)
-    ask('WFSelectedPoster','Choose the photo wallpaper to update on your Lock Screen.')
+    ask('WFSelectedPoster','Choose an existing photo Lock Screen to update. Daydrop appears only after you run the shortcut. To keep your current photo, create a new photo Lock Screen in Settings first.')
     add('wallpaper.set', WFInput=image, WFWallpaperLocation=['Lock Screen'], WFWallpaperShowPreview=False, WFWallpaperSmartCrop=False)
     return dict(WFWorkflowName='Daydrop',WFWorkflowActions=actions,WFWorkflowImportQuestions=questions,WFWorkflowTypes=[],WFWorkflowInputContentItemClasses=[],WFWorkflowIcon=dict(WFWorkflowIconGlyphNumber=59511,WFWorkflowIconStartColor=4251333119),WFWorkflowClientVersion='2600',WFWorkflowMinimumClientVersion=900)
 

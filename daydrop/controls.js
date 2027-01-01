@@ -150,7 +150,7 @@ if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
 function syncShortcut(){
  const auto=s.mode==='Auto'
  $('folderHint').hidden=!auto
- $('getShortcut').href='shortcuts/'+(auto?'auto':'single')+'/'+(photo.image?'jpg':'png')+'/Daydrop.shortcut'
+ $('getShortcut').href='shortcuts/'+(auto?'auto':'single')+'/'+(photo.image?'jpg':'png')+'/Daydrop.shortcut?v=2'
 }
 document.querySelector('.getPack').onclick=e=>{
  e.preventDefault()

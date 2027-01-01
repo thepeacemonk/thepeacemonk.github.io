@@ -267,3 +267,7 @@ header{gap:10px}
 #guide .extra{border-top:1px solid var(--line);margin:0;padding:0}
 #guide .extra>summary{cursor:pointer;padding:15px 0;font-weight:600;line-height:1.35}
 #guide .extra[open]{padding-bottom:14px}
+.setupChoices{background:var(--panel,var(--soft));border:1px solid var(--line);border-radius:18px;padding:0 18px;margin:12px 0}
+.setupChoices dt{font-weight:700;padding-top:15px}
+.setupChoices dd{margin:4px 0 0;padding-bottom:15px}
+.setupChoices dd+dt{border-top:1px solid var(--line)}
