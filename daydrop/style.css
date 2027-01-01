@@ -184,7 +184,7 @@ body:has(#modal[open]){overflow:hidden}
 :is(#add,#download,.exportTools button,#events button:last-child) svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
 #download{margin-top:22px;border-radius:16px;font-size:15px;min-height:54px}
 #downloadLabel{font-weight:600}
-.exportTools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.exportTools{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
 .exportTools button{min-height:46px;border-radius:14px;font-size:13px;padding:8px}
 #status:not(:empty){display:block;text-align:center;margin-top:14px}
 header a,header #modeSwitch span{border-radius:999px}
@@ -453,3 +453,20 @@ header{gap:10px}
 .dark .aiStatus.warn{color:#ffb085}
 #aiApply{width:100%;padding:12px;border-radius:13px}
 #aiApply:disabled{opacity:.4;cursor:default}
+
+/* 3x daily schedule callout in step 3 */
+.scheduleTimes{
+ display:grid;
+ grid-template-columns:auto 1fr;
+ margin:12px 0 14px;
+ padding:2px 16px;
+ border-radius:16px;
+ background:var(--card);
+ border:1px solid var(--line);
+ font-variant-numeric:tabular-nums;
+}
+.scheduleTimes dt,.scheduleTimes dd{margin:0;padding:10px 0;display:flex;align-items:center}
+.scheduleTimes dt{font-weight:700;padding-right:16px;color:#b53a09}
+.dark .scheduleTimes dt{color:#ffb085}
+.scheduleTimes dd{color:var(--muted);font-size:14px}
+.scheduleTimes>*:nth-child(n+3){border-top:1px solid var(--line)}

@@ -222,7 +222,6 @@ $('share').onclick=async()=>{
  try{await navigator.clipboard.writeText(document.querySelector('link[rel=canonical]').href);$('status').textContent='Link copied!'}catch{prompt('Copy link',document.querySelector('link[rel=canonical]').href)}
 }
 const encode=(canvas=art,type="image/png")=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),type,.92))
-$('single').onclick=async()=>{await customReady;save(await encode(),day.value+'-'+hours[stage]+'.png')}
 $('download').onclick=async()=>{
  const retry=$('retry')
  retry?.release()

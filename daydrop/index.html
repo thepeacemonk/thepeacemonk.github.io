@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=31"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=32"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -93,7 +93,7 @@
 <div class="dateActions"><button class="primary" id="saveDate">Save</button></div>
 </form></dialog>
 <button class="primary" id="download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span id="lattice" aria-hidden="true"><span style="animation-delay:0ms"></span><span style="animation-delay:108ms"></span><span style="animation-delay:216ms"></span><span style="animation-delay:756ms"></span><span style="animation-delay:0ms"></span><span style="animation-delay:324ms"></span><span style="animation-delay:648ms"></span><span style="animation-delay:540ms"></span><span style="animation-delay:432ms"></span></span><b id="downloadLabel">Download Daydrop</b><span id="elapsed"></span></button>
-<div class="exportTools"><button id="single"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM4 17l5-5 4 4 3-3 5 5M15 8h.01"/></svg>Save PNG</button><button id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-2 2M14 10a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l2-2"/></svg>Copy site link</button></div>
+<div class="exportTools"><button id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-2 2M14 10a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l2-2"/></svg>Copy site link</button></div>
 <small id="status" role="status"></small>
 <dialog id="aiModal" closedby="any" aria-labelledby="aiTitle">
 <div class="dateHead"><h2 id="aiTitle">Customize with ChatGPT</h2><button type="button" id="aiClose" aria-label="Close">×</button></div>
@@ -143,25 +143,27 @@
 <li>Tap <b>Add Shortcut</b>. In Shortcuts, tap the <b>Daydrop</b> tile. If you’re already in the editor, tap <b>▶</b> at the bottom right.</li>
 <li>Allow access if asked. Lock your iPhone and wake it. Check the Lock Screen you selected for the grid of dots.</li>
 </ol>
-<h3 id="schedule">3. Schedule Daydrop</h3>
-<p>In Shortcuts, start a new automation and choose <b>Time of Day</b>. If you already see <b>New Shortcut</b> with an <b>At</b> time, stay on that screen.</p>
+<h3 id="schedule">3. Schedule 3 daily updates</h3>
+<p>In <b>Shortcuts → Automation</b>, add <b>3 daily automations</b> with <b>Time of Day</b>:</p>
+<dl class="scheduleTimes">
+<dt>08:00</dt><dd>1/3 full (Today color)</dd>
+<dt>16:00</dt><dd>2/3 full (Today color)</dd>
+<dt>22:00</dt><dd>3/3 full (Past color)</dd>
+</dl>
 <ol>
-<li>Tap the blue time beside <b>At</b> and set it to <b>22:00</b> (10 PM). Leave <b>Repeat</b> on <b>Every Day</b> and <b>Automation</b> on. <b>Notify</b> can stay off.</li>
-<li>Tap <b>Search</b> at the bottom of the same screen. Type <b>Run Shortcut</b> and tap that action.</li>
-<li>In the new action below the time, tap the blue <b>Shortcut</b> field. Choose the <b>Daydrop</b> shortcut you installed in step 2.</li>
-<li>Check that you see <b>At 22:00</b> followed by <b>Run Daydrop</b>. Tap <b>▶</b> at the bottom right to test it now. Allow access if asked.</li>
-<li>Tap the back arrow at the top left and check that the daily automation is listed.</li>
+<li>Pick a time above, leave <b>Repeat</b> on <b>Every Day</b> (and <b>Run Immediately</b>, if shown). <b>Notify</b> can stay off.</li>
+<li>Add <b>Run Shortcut</b> and select <b>Daydrop</b>.</li>
+<li>Repeat for all three times. In Auto mode, each run checks Light/Dark too.</li>
 </ol>
 <details class="extra"><summary>Do you see Next instead of Search?</summary>
 <p>Choose <b>Daily</b> and <b>Run Immediately</b> if available. Tap <b>Next</b>, start a blank automation and add <b>Run Shortcut</b>. Tap its <b>Shortcut</b> field, select <b>Daydrop</b> and save.</p></details>
-<details class="extra"><summary>Want the dot to fill throughout the day?</summary><p>Add two more daily automations for <b>8 AM</b> and <b>4 PM</b>. Select the same Daydrop shortcut each time. The dot fills in thirds. Auto checks your appearance whenever the shortcut runs.</p></details>
 <details class="extra"><summary>Having trouble with the shortcut?</summary><p>In Shortcuts, tap <b>…</b> on Daydrop. In <b>Get File from Folder</b>, choose the unzipped folder. In <b>Set Wallpaper Photo</b>, select a photo wallpaper and <b>Lock Screen</b>. Run it again.</p><p>If you change the year, choose the new folder. If you switch between Auto and a single appearance or add or remove a background photo, use the shortcut inside the new ZIP.</p></details>
 <details class="extra"><summary>Why so many files?</summary>
 
 <p>Daydrop creates three wallpapers for each day of the year, one for 8 AM, 4 PM and 10 PM. At each update, Shortcuts picks the matching image from your phone. That’s why it works offline.</p>
 <p>Light and Dark each use one set. Auto includes both sets so Shortcuts can match your iPhone’s appearance. Leap years include February 29.</p>
 </details>
-<details class="extra" id="sizeGuide" open><summary>Recommended sizes by iPhone</summary>
+<details class="extra" id="sizeGuide"><summary>Recommended sizes by iPhone</summary>
 <p>Pick your iPhone to update the preview frame, export resolution, and recommended margin automatically.</p>
 <div class="tableWrap">
 <table class="sizeTable">
@@ -174,7 +176,7 @@
 <p>This alternative uses exact hours. Follow all five steps instead of importing the shortcut.</p>
 <h3>1. Save the wallpaper folder</h3>
 <ol>
-<li>Tap <b>Download Daydrop</b> above. Keep this page open until the ZIP is ready. <b>Save PNG</b> only saves the current preview.</li>
+<li>Tap <b>Download Daydrop</b> above. Keep this page open until the ZIP is ready.</li>
 <li>Open <b>Files → Browse → Downloads</b>. If Downloads isn’t listed, look inside <b>iCloud Drive</b> or <b>On My iPhone</b>. Tap <b>Daydrop-<em class="yr"></em>.zip</b> once to unzip it.</li>
 <li>Touch and hold the extracted <b>Daydrop-<em class="yr"></em></b> folder, tap <b>Move</b>, and choose <b>On My iPhone</b>. If it’s already there, leave it in place.</li>
 <li>Open the folder and look for <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>. This is the January 1 image for 8 AM. Keep all <em id="fileCount"></em> images in their original folders.</li>
@@ -236,4 +238,4 @@
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="devices.js?v=2"></script><script src="app.js?v=30"></script><script src="dates.js?v=29"></script><script src="photo.js?v=30"></script><script src="export.js?v=30"></script><script src="assistant.js?v=1"></script><script src="controls.js?v=31"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="devices.js?v=2"></script><script src="app.js?v=31"></script><script src="dates.js?v=29"></script><script src="photo.js?v=30"></script><script src="export.js?v=30"></script><script src="assistant.js?v=1"></script><script src="controls.js?v=31"></script><script defer src="fflate.js"></script></body></html>
