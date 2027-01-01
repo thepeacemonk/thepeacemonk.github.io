@@ -151,6 +151,7 @@ function syncAppearance(){
  const auto=s.mode==='Auto'
  for(const id of ['autoPanel','autoStep','autoPath'])$(id).hidden=!auto
  const total=packPlan().count.toLocaleString('en-US')
+ document.querySelector('.autoPart').hidden=!auto
  $('fileCount').textContent=total
  $('packYear').textContent=s.year
  $('packMode').textContent=s.mode

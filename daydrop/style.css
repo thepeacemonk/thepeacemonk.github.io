@@ -234,3 +234,15 @@ header{gap:10px}
 #modeSwitch{appearance:none;-webkit-appearance:none;border-radius:999px;outline:none;box-shadow:none;background:transparent}
 #modeSwitch span{pointer-events:none}
 #modeSwitch:focus-visible span{outline:2px solid var(--ink);outline-offset:3px}
+#guide h3{margin:32px 0 10px;font-size:19px;letter-spacing:-.4px}
+#guide li{padding-left:4px}
+#guide li::marker{color:var(--muted);font-weight:550}
+#guide code{white-space:nowrap;border-radius:5px}
+.formatFields,.pathExample{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:6px 16px}
+.formatFields{display:grid;grid-template-columns:1fr auto}
+.formatFields>*{margin:0;padding:10px 0}
+.formatFields>*:nth-child(n+3){border-top:1px solid var(--line)}
+.formatFields dd{text-align:right;font-weight:550}
+.pathExample{padding:14px 10px;text-align:center;font-size:clamp(12px,3.6vw,15px)}
+.pathExample b{display:inline-block;border-radius:8px;background:var(--soft);padding:4px 6px}
+.pathExample span{color:inherit}

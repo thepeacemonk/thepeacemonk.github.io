@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=19"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=21"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -83,20 +83,62 @@
 <small id="status" role="status"></small>
 </section></main>
 <article id="guide" tabindex="-1"><a href="./" class="toEditor">↑ Back to editor</a><h2>How to install on iPhone</h2>
-<p>All you need is Files and Shortcuts. The preview clock is for illustration only.</p>
-<ol><li><b>Unzip your wallpapers</b><p>Keep this tab open for a few minutes while the ZIP is created. Allow space for <em id="fileCount">over 1,000</em> images. Tap the ZIP in Files and move the Daydrop-<em class="yr"></em> folder to On My iPhone. The shortcut works offline.</p></li>
-<li><b>Create a shortcut called Daydrop</b><p>Open Shortcuts, tap + and add these actions in order.</p>
-<ol><li><b>Current Date</b></li><li><b>Format Date</b> — select Custom and type <code>D-HH</code> in uppercase. Choose English (US) if a locale is available.</li>
-<li id="autoStep" hidden><b>Get Device Details</b> — choose Current Appearance. Add <b>If</b> and check whether Is Dark Mode On is true. Inside If, add <b>Text</b> with <code>Dark</code>. Under Otherwise, add <b>Text</b> with <code>Light</code>. Finish with End If. The If Result is your folder name. Use the literal English names even if your iPhone uses a different language. A theme change takes effect at the next scheduled run.</li>
-<li><b>Get File from Folder</b> — choose Daydrop-<em class="yr"></em>. <em id="autoPath" hidden>Start the path with the If Result variable followed by <code>/</code>. </em>Insert the Formatted Date variable in the path and type <code class="ext">.png</code> after it. Use <code>.jpg</code> for a photo pack or <code>.png</code> for a solid background. January 1 at 8 AM gives <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>.</li>
-<li><b>Set Wallpaper Photo</b> — use the file from the previous action. Select the Lock Screen of a photo wallpaper. Turn off Show Preview and automatic cropping if available.</li></ol></li>
-<li><b>Test the shortcut</b><p>Temporarily set the path to <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>, run the shortcut and allow access. Restore the dynamic path and extension. The formatted path only matches during the 8 AM, 4 PM and 10 PM hours.</p></li>
-<li><b>Schedule three daily automations</b><p>Go to Automation → + → Time of Day. Choose 8 AM, Daily, Run Immediately, then select Daydrop. Repeat for 4 PM and 10 PM. The last dot stays full until the next morning.</p></li></ol>
-<p>When you change the year or design, download a new pack and select its folder in Shortcuts. Check dates that move each year. Action names may vary by iOS version.</p>
+<p>You’ll use two iPhone apps, <b>Files</b> and <b>Shortcuts</b>. Create one shortcut, test it once, then schedule it three times a day.</p>
+<h3>1. Save the wallpaper folder</h3>
+<ol>
+<li>Tap <b>Download wallpapers</b> above. Keep this page open until the ZIP is ready. <b>Save PNG</b> only saves the current preview.</li>
+<li>Open <b>Files → Browse → Downloads</b>. If Downloads isn’t listed, look inside <b>iCloud Drive</b> or <b>On My iPhone</b>. Tap <b>Daydrop-<em class="yr"></em>.zip</b> once to unzip it.</li>
+<li>Touch and hold the extracted <b>Daydrop-<em class="yr"></em></b> folder, tap <b>Move</b>, and choose <b>On My iPhone</b>. If it’s already there, leave it in place.</li>
+<li>Open the folder and look for <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>. This is the January 1 image for 8 AM. Keep all <em id="fileCount"></em> images in their original folders.</li>
+</ol>
+<h3>2. Create the Daydrop shortcut</h3>
+<p>Open <b>Shortcuts</b>, tap <b>+</b>, then tap the shortcut name at the top and choose <b>Rename</b>. Enter <b>Daydrop</b>. Use <b>Search Actions</b> to add each action below in order.</p>
+<ol>
+<li>Search for <b>Date</b>. Add the Date action and leave it set to <b>Current Date</b>.</li>
+<li>Add <b>Format Date</b>. The blue <b>Date</b> field should use the result of the previous action. Tap the arrow beside it to expand the settings.</li>
+</ol>
+<dl class="formatFields"><dt>Date Format</dt><dd>Custom</dd><dt>Format String</dt><dd><code>D-HH</code></dd><dt>Locale</dt><dd>Default</dd></dl>
+<p>Replace the entire format string with <code>D-HH</code>. Use uppercase letters, one hyphen and no spaces. <b>D</b> is the day of the year. <b>HH</b> is the two-digit hour on a 24-hour clock. January 1 at 4 PM becomes <code>1-16</code>.</p>
+<section id="autoStep" hidden>
+<h3>Auto only · Choose the appearance folder</h3>
+<p>Add these actions immediately after <b>Format Date</b>. They choose the Light or Dark folder each time the shortcut runs.</p>
+<ol>
+<li>Add <b>Get Device Details</b>. Tap the detail field and select <b>Current Appearance</b>.</li>
+<li>Add <b>If</b>. Tap the Current Appearance variable in the condition, select <b>Is Dark Mode On</b> and check whether it’s true.</li>
+<li>Place a <b>Text</b> action between <b>If</b> and <b>Otherwise</b>. Type <code>Dark</code>.</li>
+<li>Place another <b>Text</b> action between <b>Otherwise</b> and <b>End If</b>. Type <code>Light</code>. Keep both names in English with the capitalization shown.</li>
+</ol>
+<p>The output of <b>End If</b> is called <b>If Result</b>. You’ll use it in step 4.</p>
+</section>
+<h3>3. Test one wallpaper at any time</h3>
+<ol>
+<li>Add <b>Get File from Folder</b> at the end of the shortcut. Tap the folder field and select <b>On My iPhone → Daydrop-<em class="yr"></em></b>. Select the folder itself, even if it contains Light and Dark folders.</li>
+<li>Tap the file path field, clear the placeholder and type <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>. Use the extension you see in Files. Photo packs use <code>.jpg</code> and solid backgrounds use <code>.png</code>.</li>
+<li>Add <b>Set Wallpaper Photo</b>. Set its image input to the <b>File</b> from the previous action. Choose the photo wallpaper you want to update and select <b>Lock Screen</b> only. Expand the action and turn off <b>Show Preview</b> and <b>Crop to Subject</b> if shown.</li>
+<li>Tap ▶ to run it. Allow access if prompted. Check your Lock Screen for the January 1 wallpaper. If the file isn’t found, verify the folder, filename and extension before continuing.</li>
+</ol>
+<h3>4. Make the filename change automatically</h3>
+<p>Return to <b>Get File from Folder</b>. Keep the folder selected. Clear only the test path. To insert a variable, tap the path field, choose <b>Select Variable</b> above the keyboard and tap the output of the action named below.</p>
+<ol>
+<li id="autoPath" hidden>Choose <b>If Result</b> from <b>End If</b>. Type a forward slash <code>/</code> immediately after it.</li>
+<li>Insert <b>Formatted Date</b> from <b>Format Date</b>. Type <code class="ext">.png</code> directly after it, including the dot.</li>
+</ol>
+<p>Your path should look like this. The highlighted names are variables you insert. Type only the punctuation and file extension.</p>
+<div class="pathExample"><span class="autoPart" hidden><b>If Result</b>/</span><b>Formatted Date</b><span class="ext">.png</span></div>
+<p>Save the shortcut. The automatic path only finds a file during the hours starting at <b>8 AM</b>, <b>4 PM</b> and <b>10 PM</b>. For example, running it at 3 PM searches for an image ending in <code>-15</code>, which isn’t in the pack.</p>
+<h3>5. Schedule three daily updates</h3>
+<ol>
+<li>In <b>Shortcuts → Automation</b>, tap <b>+</b> or <b>New Automation</b>. Select <b>Time of Day</b>.</li>
+<li>Set the time to <b>8:00 AM</b>, choose <b>Daily</b> and <b>Run Immediately</b>, then tap <b>Next</b>.</li>
+<li>Select the existing <b>Daydrop</b> shortcut. Tap <b>Done</b> if prompted.</li>
+<li>Repeat these steps for <b>4:00 PM</b> and <b>10:00 PM</b>. You should now see three daily automations, all running Daydrop.</li>
+</ol>
+<p>The dot fills one third at 8 AM, two thirds at 4 PM and completely at 10 PM. It stays full until the next morning. Auto checks the phone’s appearance at each scheduled run.</p>
+<p>For a new year or design, download the new pack and update the folder in step 3. If you change the appearance mode or add or remove a photo, check the path in step 4 too.</p>
 <h3>Why so many files?</h3>
 <p>Daydrop creates three wallpapers for each day of the year, one for 8 AM, 4 PM and 10 PM. At each update, Shortcuts picks the matching image from your phone. That’s why it works offline.</p>
 <p>Light and Dark each use one set. Auto includes both sets so Shortcuts can match your iPhone’s appearance. Leap years include February 29.</p>
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=18"></script><script src="dates.js?v=19"></script><script src="photo.js?v=18"></script><script src="export.js?v=18"></script><script src="controls.js?v=20"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=18"></script><script src="dates.js?v=19"></script><script src="photo.js?v=18"></script><script src="export.js?v=18"></script><script src="controls.js?v=21"></script><script defer src="fflate.js"></script></body></html>
