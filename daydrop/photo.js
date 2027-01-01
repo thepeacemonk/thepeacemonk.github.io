@@ -6,6 +6,7 @@ function crop(){
  return [photo.image.naturalWidth*scale,photo.image.naturalHeight*scale]
 }
 function renderPhoto(){
+ scheduleEstimate()
  photoFrame=0
  if(!photo.image)return
  const [w,h]=crop(),{width:W,height:H}=art
@@ -50,7 +51,7 @@ function photoUI(){
  document.querySelectorAll('.ext').forEach(el=>el.textContent=on?'.jpg':'.png')
  $('photoStatus').textContent=''
  if(on)renderPhoto()
- else preview()
+ else {preview();scheduleEstimate()}
 }
 $('upload').onclick=()=>photoFile.click()
 photoFile.onchange=async()=>{
@@ -65,7 +66,7 @@ photoFile.onchange=async()=>{
   photo.image=image;photo.x=photo.y=.5
   photoUI()
  }catch{$('photoStatus').textContent='Unable to open this image. Try a JPG or PNG.'}
- finally{URL.revokeObjectURL(url);$('download').disabled=$('upload').disabled=false}
+ finally{URL.revokeObjectURL(url);$('download').disabled=$('upload').disabled=false;resumeEstimate()}
 }
 $('removePhoto').onclick=()=>{
  cancelAnimationFrame(photoFrame);photoFrame=0;photo.image=null;photo.layer.width=0;thumb.width=234;photoUI()

@@ -87,7 +87,7 @@ async function exportVariant(variant,write){
  const png=jpeg?null:bandEncoder(render)
  let lastYield=performance.now()
  try{
-  for(let n=1;n<=+day.max;n++)for(let k=0;k<3;k++){
+  for(let n=1;n<=+day.max;n++)for(let k=0;k<hours.length;k++){
    draw(n,k,render,variant,true)
    if(jpeg){
     const blob=await encode(output,'image/jpeg')
@@ -114,5 +114,69 @@ function loader(state){
   label.textContent=state==='done'?'Ready in':'Failed after'
   $('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+'s'
   loaderReset=setTimeout(()=>{delete button.dataset.state;label.textContent='Download wallpapers';$('elapsed').textContent=''},2200)
+ }
+}
+
+function packPlan(){
+ const variants=s.mode==='Auto'?['Light','Dark']:[s.mode]
+ return {variants,count:variants.length*Number(day.max)*hours.length}
+}
+const sizeLabel=$('packSize')
+let estimateRevision=0,estimateTimer,estimating=false,estimateNeeded=true,nearGuide=false
+function scheduleEstimate(){
+ estimateRevision++
+ estimateNeeded=true
+ sizeLabel.textContent='Estimating ZIP size…'
+ resumeEstimate()
+}
+function resumeEstimate(){
+ clearTimeout(estimateTimer)
+ if(estimateNeeded&&nearGuide&&!estimating&&!$('download').disabled)
+  estimateTimer=setTimeout(estimatePack,240)
+}
+function showActualSize(bytes){
+ estimateRevision++
+ estimateNeeded=false
+ clearTimeout(estimateTimer)
+ sizeLabel.textContent='ZIP size · '+(bytes/1e6).toFixed(1)+' MB'
+}
+new IntersectionObserver(([entry])=>{
+ nearGuide=entry.isIntersecting
+ resumeEstimate()
+},{rootMargin:'600px'}).observe(sizeLabel)
+
+async function estimatePack(){
+ const revision=estimateRevision
+ const stopped=()=>revision!==estimateRevision||!nearGuide||$('download').disabled||draft
+ if(stopped())return
+ estimating=true
+ const canvas=art.cloneNode()
+ try{
+  await customReady
+  const {variants,count}=packPlan()
+  const jpeg=!!photo.image,ctx=canvas.getContext('2d',{willReadFrequently:!jpeg})
+  let total=0
+  // Sample early, middle and late in the year, with each daily fill level.
+  for(const variant of variants)for(let k=0;k<hours.length;k++){
+   if(stopped())return
+   const n=1+Math.floor((k+.5)*day.max/hours.length)
+   draw(n,k,ctx,variant)
+   const bytes=jpeg?(await encode(canvas,'image/jpeg')).size:(await bandEncoder(ctx)(n)).length
+   const path='Daydrop-'+s.year+'/'+(variants.length===2?variant+'/':'')+n+'-'+hours[k]+'.png'
+   total+=bytes+92+2*path.length
+  }
+  if(stopped())return
+  estimateNeeded=false
+  const mb=total*count/(variants.length*hours.length)/1e6
+  sizeLabel.textContent='Estimated ZIP size · '+Math.round(mb).toLocaleString('en-US')+' MB'
+ }catch{
+  if(revision===estimateRevision){
+   estimateNeeded=false
+   sizeLabel.textContent='ZIP size unavailable until download.'
+  }
+ }finally{
+  canvas.width=canvas.height=0
+  estimating=false
+  if(!draft)resumeEstimate()
  }
 }

@@ -177,6 +177,7 @@ function refresh(){
  customReady.then(preview)
 }
 function persist(){
+ scheduleEstimate()
  try{localStorage.setItem('dias-v1',JSON.stringify(s))}catch{$('status').textContent='Unable to save preferences.'}
 }
 day.max=index('12-31');day.value=index(String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));day.oninput=schedulePreview
@@ -211,7 +212,7 @@ $('download').onclick=async()=>{
   if(photoFrame){cancelAnimationFrame(photoFrame);photoFrame=0;renderPhoto()}
   await new Promise(resolve=>setTimeout(resolve,0))
   const chunks=[]
-  const variants=s.mode==='Auto'?['Light','Dark']:[s.mode]
+  const {variants,count}=packPlan()
   let completed=0,buffer=[],bytes=0
   function flush(){
    if(buffer.length)chunks.push(new Blob(buffer))
@@ -225,15 +226,16 @@ $('download').onclick=async()=>{
    const file=new fflate.ZipPassThrough(path+(photo.image?'.jpg':'.png'))
    zip.add(file);file.push(data,true)
    if(error)throw error
-   const next=Math.floor(++completed*100/(day.max*3*variants.length))
+   const next=Math.floor(++completed*100/count)
    if(next!==percent){percent=next;btn.textContent='Generating · '+next+'%'}
   })
   zip.end();if(error)throw error;flush()
   const blob=new Blob(chunks,{type:'application/zip'})
   save(blob,folder+'.zip');loader('done')
+  showActualSize(blob.size)
   $('status').textContent='Pack ready · '+(blob.size/1e6).toFixed(1)+' MB. Follow the instructions below.'
  }catch(err){loader("error");console.error(err);$('status').textContent='Export failed. Try again on a computer.'}
- finally{controls.forEach(c=>c.disabled=false);preview()}
+ finally{controls.forEach(c=>c.disabled=false);preview();resumeEstimate()}
 }
 function updatePeek(){
  const panel=document.querySelector('.editor').getBoundingClientRect()

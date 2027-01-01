@@ -122,7 +122,7 @@ async function openForm(i){
  modal.showModal();modal.scrollTop=0
 }
 function dismiss(){
- revision++;day.value=draft.previous;draft=null;modal.close();preview()
+ revision++;day.value=draft.previous;draft=null;modal.close();preview();resumeEstimate()
 }
 modal.oncancel=e=>{e.preventDefault();dismiss()}
 $('cancel').onclick=dismiss
