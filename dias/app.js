@@ -77,6 +77,7 @@ function draw(n,k,ctx=art.getContext("2d")){
  }
 }
 function preview(){
+ updateTape(day)
  $('clock').style.color=s.colors[1]
  $('dateText').textContent=new Date(iso(+day.value)+'T12:00').toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'short'})
  $('time').textContent=hours[stage]+':00'

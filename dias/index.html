@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daydrop — A year on your lock screen</title>
 <meta name="description" content="Design a year of iPhone wallpapers with liquid progress, custom colors and special dates. Free, private and powered by Shortcuts.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=3"></head>
 <body id="top">
 <header><strong><i></i> Daydrop</strong><a href="#guide">iPhone setup ↘</a>
 <button id="modeSwitch" role="switch" aria-label="Dark mode" title="Switch light and dark mode"><span></span></button></header>
@@ -10,7 +10,7 @@
 <section class="stage">
 <div class="phone"><canvas id="art" width="1170" height="2532"></canvas><div id="clock"><small id="dateText"></small><b id="time"></b></div></div>
 <div id="hours"><button>8 AM</button><button>4 PM</button><button>10 PM</button></div>
-<input id="day" aria-label="Preview day of year" type="range" min="1">
+<div class="tape timeline"><div></div><input id="day" aria-label="Preview day of year" type="range" min="1"></div>
 </section>
 <section class="editor">
 <h1>A year in drops.</h1>
@@ -47,4 +47,4 @@
 <p>When you change the year or design, download a new pack and select its folder in Shortcuts. Check dates that move each year. Action names may vary by iOS version.</p>
 <a href="#top">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js"></script><script src="controls.js"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=3"></script><script src="controls.js?v=3"></script><script defer src="fflate.js"></script></body></html>

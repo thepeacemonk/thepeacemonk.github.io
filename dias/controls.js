@@ -91,6 +91,12 @@ $('done').onclick=()=>$('picker').close()
 $('picker').onclick=e=>{if(e.target!==$('picker'))return
  const r=e.target.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}
+function updateTape(input){
+ const min=+input.min,max=+input.max,track=input.previousElementSibling
+  const f=(input.value-min)/(max-min)
+  track.style.width='calc('+f*100+'% + '+(1-f)*34+'px)'
+  track.style.setProperty('--speed',1.2-f+'s')
+}
 for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['position','Vertical position',28,44,31]]){
  const row=document.createElement('div')
  row.innerHTML='<div class="row"><label for="'+key+'">'+title+'</label><output></output><button aria-label="Reset '+title.toLowerCase()+'">↺ Reset</button></div><div class="tape"><div></div><input type="range" id="'+key+'" min="'+min+'" max="'+max+'"></div>'
@@ -100,9 +106,7 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['positio
  function update(){
   s[key]=+input.value
   row.querySelector('output').textContent=input.value+'%'
-  const f=(input.value-min)/(max-min)
-  track.style.width='calc('+f*100+'% + '+(1-f)*34+'px)'
-  track.style.setProperty('--speed',1.2-f+'s')
+  updateTape(input)
  }
  input.oninput=()=>{update();persist();preview()}
  row.querySelector('button').onclick=()=>{input.value=initial;input.oninput()}
