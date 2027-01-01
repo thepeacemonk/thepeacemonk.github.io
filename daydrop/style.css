@@ -234,7 +234,7 @@ header{gap:10px}
 #modeSwitch{appearance:none;-webkit-appearance:none;border-radius:999px;outline:none;box-shadow:none;background:transparent}
 #modeSwitch span{pointer-events:none}
 #modeSwitch:focus-visible span{outline:2px solid var(--ink);outline-offset:3px}
-#guide h3{margin:32px 0 10px;font-size:19px;letter-spacing:-.4px}
+#guide h3{margin:36px 0 12px;font-size:clamp(21px,3vw,24px);line-height:1.2;letter-spacing:-.035em}
 #guide li{padding-left:4px}
 #guide li::marker{color:var(--muted);font-weight:550}
 #guide code{white-space:nowrap;border-radius:5px}
@@ -246,3 +246,6 @@ header{gap:10px}
 .pathExample{padding:14px 10px;text-align:center;font-size:clamp(12px,3.6vw,15px)}
 .pathExample b{display:inline-block;border-radius:8px;background:var(--soft);padding:4px 6px}
 .pathExample span{color:inherit}
+#autoStep h4{margin:24px 0 10px;font-size:17px;line-height:1.35;font-weight:600;letter-spacing:-.02em}
+#autoStep h4 small{display:inline-block;margin-right:5px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--muted);font-size:12px;letter-spacing:0;vertical-align:2px}
+@media(max-width:480px){#autoStep h4 small{display:block;width:fit-content;margin:0 0 7px}}
