@@ -127,3 +127,37 @@ body:has(#photoPanel:not([hidden])) #art{cursor:grab;touch-action:none}
 .segment button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0001}
 #autoPanel small{display:block;margin:10px 0}
 #variant button{font-size:13px;padding:7px 13px}
+body:has(#modal[open]){overflow:hidden}
+#modal{width:min(392px,96vw);padding:18px 21px 0;max-height:94dvh;overscroll-behavior:contain;border-radius:26px}
+#modal::backdrop{background:#1117;backdrop-filter:blur(5px)}
+#modal [hidden],#issue:empty{display:none}
+.dateHead,.calHead,.iconHead,.dateActions{display:flex;align-items:center;gap:8px}
+.dateHead,.iconHead{justify-content:space-between}
+.dateHead h2{font-size:21px;letter-spacing:-.8px;margin:0}
+#cancel,.calHead button{width:32px;height:32px;border-radius:50%;background:var(--soft);border:0;padding:0;font-size:21px;line-height:1}
+#ename,#svgCode{display:block;background:var(--bg);border:1px solid var(--line);width:100%;padding:11px 13px;border-radius:13px;color:inherit;font-size:16px;margin:12px 0;cursor:text}
+#calendar{padding:10px;border:1px solid var(--line);border-radius:19px;overflow:hidden}
+#month{border:0;padding:4px;font-weight:650;font-size:15px;color:inherit}
+#calYear{margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
+.calHead button:disabled{opacity:.3}
+#week,#dates{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+#week{margin:9px 0 5px;font-size:13px}
+#dates button{background:transparent;padding:0;border:0;border-radius:50%;position:relative;width:min(9vw,35px);aspect-ratio:1;font-variant-numeric:tabular-nums;font-size:13px;transition:background .18s}
+#dates button:hover{background:var(--soft)}
+#dates button[aria-current]{color:var(--accent);font-weight:bold}
+#dates button[aria-pressed=true],#shapes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.taken:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;border-radius:100%;background:var(--accent)}
+.iconHead{margin:14px 0 9px;font-size:14px}
+.iconHead button{font-size:12px;padding:6px 10px;white-space:nowrap}
+#shapes{gap:6px}
+#shapes button{display:grid;place-items:center;background:var(--soft);border:none;height:39px}
+#svgCode{height:85px;resize:vertical;font:13px/1.45 ui-monospace,monospace}
+#issue{display:block;margin-top:7px}
+.dateActions{position:sticky;bottom:0;background:var(--card);padding:15px 0 18px;font-size:13px}
+#sample{width:87px;border-radius:10px}
+#saveDate{width:34%;margin-left:auto;padding:12px}
+#saveDate:disabled{opacity:.4;cursor:default}
+#events canvas{display:inline-block;width:20px;vertical-align:middle}
+.dark #events canvas{filter:invert(1)}
+@media(max-width:360px){#modal{padding:12px 12px 0}#calendar{padding:6px}.calHead{gap:4px}#month{max-width:113px}}
+.iconHead .segment button{flex:auto;padding:6px 10px}#modal{max-width:calc(100vw - 20px)}

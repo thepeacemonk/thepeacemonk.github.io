@@ -45,30 +45,31 @@ const button=(parent,label,fn)=>{
  const el=document.createElement('button')
  el.type='button';el.textContent=label;el.onclick=fn;$(parent).append(el);return el
 }
-const masks=[]
-async function loadIcons(){
- for(const svg of icons){
+const masks=new Map()
+let draft=null
+async function iconMask(svg){
   const img=new Image()
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replaceAll('"24"','"256"'))
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('width="24" height="24"','width="256" height="256"'))
   await img.decode()
   const c=document.createElement('canvas');c.width=c.height=256
-  const g=c.getContext('2d');g.drawImage(img,0,0)
+  const g=c.getContext('2d');g.drawImage(img,0,0,256,256)
   const pixels=g.getImageData(0,0,256,256).data
   let l=256,t=256,r=0,b=0
   for(let i=0;i<65536;i++)if(pixels[i*4+3]){
    const x=i%256,y=i>>8;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
   }
   const w=r-l+1,h=b-t+1,d=Math.max(w,h)
-  masks.push([c,l-(d-w)/2,t-(d-h)/2,d,d])
- }
+  if(d<=0)throw Error('Empty icon')
+  return [c,l-(d-w)/2,t-(d-h)/2,d,d]
 }
-const ready=loadIcons()
+const ready=Promise.all(icons.map(async(svg,i)=>masks.set(i,await iconMask(svg))))
 function draw(n,k,ctx=art.getContext("2d"),variant=s.variant){
  const [bg,done,accent,future]=paletteFor(variant)
  ctx.clearRect(0,0,1170,2532)
  const total=+day.max,step=56,d=2*Math.round(step*s.size/200)
  const map=new Map()
- if(s.special)for(const e of s.events)if(e[3]&&valid(e))map.set(index(e[1]),e[2])
+ if(s.special||draft)for(const e of s.events)if(e[3]&&valid(e)&&e!==draft?.original&&masks.has(e[2]))map.set(index(e[1]),masks.get(e[2]))
+ if(draft?.mask)map.set(index(draft.md),draft.mask)
  const top=Math.round(25.32*s.position)
  for(let i=1;i<=total;i++){
   const x=585+((i-1)%18-8.5)*step,y=top+Math.floor((i-1)/18)*step
@@ -77,7 +78,7 @@ function draw(n,k,ctx=art.getContext("2d"),variant=s.variant){
   if(map.has(i)){
    // Color the alpha mask on a transparent tile.
    ctx.clearRect(x-d/2,y-d/2,d,d)
-   ctx.drawImage(...masks[map.get(i)],x-d/2,y-d/2,d,d)
+   ctx.drawImage(...map.get(i),x-d/2,y-d/2,d,d)
    ctx.beginPath();ctx.rect(x-d/2,y-d/2,d,d);ctx.clip()
    ctx.globalCompositeOperation='source-atop'
   }else{
@@ -126,7 +127,17 @@ function refresh(){
   toggle.onchange=()=>{e[3]=toggle.checked;persist();preview()}
   row.append(toggle)
   const edit=document.createElement('button');edit.className='edit'
-  edit.innerHTML=icons[e[2]]
+  if(typeof e[2]==='number')edit.innerHTML=icons[e[2]]
+  else{
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=64;edit.append(tile)
+   customReady.then(()=>{
+    const mask=masks.get(e[2])
+    if(!mask)return
+    const g=tile.getContext('2d');g.drawImage(...mask,0,0,64,64)
+    g.globalCompositeOperation='source-in';g.fillStyle='black';g.fillRect(0,0,64,64)
+   })
+  }
   edit.append('  '+e[1].replace('-', '/')+' · '+e[0]+(valid(e)?'':' (outside this year)'))
   edit.onclick=()=>openForm(s.events.indexOf(e))
   row.append(edit)
@@ -137,37 +148,11 @@ function refresh(){
  syncAppearance()
  syncColors()
  persist()
- ready.then(preview)
+ customReady.then(preview)
 }
 function persist(){
  try{localStorage.setItem('dias-v1',JSON.stringify(s))}catch{$('status').textContent='Unable to save preferences.'}
 }
-function choose(i){
- selection=i
- Array.from($('shapes').children).forEach((b,j)=>b.ariaPressed=String(i===j))
-}
-function openForm(i){
- editing=i
- const e=s.events[i]||['',iso(+day.value).slice(5),0]
- $('title').textContent=i<0?'Add a date':'Edit date'
- $('ename').value=e[0];$('when').min=s.year+'-01-01';$('when').max=s.year+'-12-31'
- $('when').value=s.year+'-'+e[1];$('when').setCustomValidity('')
- choose(e[2]);$('modal').showModal()
-}
-$('when').oninput=()=>$('when').setCustomValidity('')
-$('form').onsubmit=ev=>{
- ev.preventDefault()
- const md=$('when').value.slice(5)
- if(s.events.some((e,i)=>i!==editing&&e[1]===md)){
-  $('when').setCustomValidity('This date already exists. Edit it or choose another date.')
-  $('when').reportValidity();return
- }
- s.events[editing<0?s.events.length:editing]=[$('ename').value.trim()||'Special date',md,selection,true]
- s.special=true;day.value=index(md);$('modal').close();refresh()
-}
-$('cancel').onclick=()=>$('modal').close()
-$('add').onclick=()=>openForm(-1)
-icons.forEach((svg,i)=>{const b=button('shapes','',()=>choose(i));b.innerHTML=svg;b.title=b.ariaLabel=names[i]})
 day.max=index('12-31');day.value=index(String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));day.oninput=preview
 Array.from($('hours').children).forEach((b,i)=>b.onclick=()=>{stage=i;preview()
  if(!reduced.matches)b.querySelector('svg').animate([{scale:.72},{scale:1.16,offset:.36},{scale:.97,offset:.7},{scale:1}],410)})
@@ -184,7 +169,7 @@ $('share').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('status').textContent='Link copied!'}catch{prompt('Copy link',location.href)}
 }
 const encode=(canvas=art,type="image/png")=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),type,.86))
-$('single').onclick=async()=>{await ready;save(await encode(),day.value+'-'+hours[stage]+'.png')}
+$('single').onclick=async()=>{await customReady;save(await encode(),day.value+'-'+hours[stage]+'.png')}
 $('download').onclick=async()=>{
  const retry=$('retry')
  if(retry){URL.revokeObjectURL(retry.href);retry.remove()}
@@ -193,7 +178,7 @@ $('download').onclick=async()=>{
  controls.forEach(c=>c.disabled=true)
  $('status').textContent='Keep this tab open while your wallpapers are generated.'
  try{
-  await ready
+  await customReady
   const output=art.cloneNode(), render=output.getContext("2d")
   const chunks=[]
   const variants=s.mode==='Auto'?['Light','Dark']:[s.mode]
