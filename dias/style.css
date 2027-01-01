@@ -154,8 +154,12 @@ body:has(#modal[open]){overflow:hidden}
 #svgCode{height:85px;resize:vertical;font:13px/1.45 ui-monospace,monospace}
 #issue{display:block;margin-top:7px}
 .dateActions{position:sticky;bottom:0;background:var(--card);padding:15px 0 18px;font-size:13px}
-#sample{width:87px;border-radius:10px}
-#saveDate{width:34%;margin-left:auto;padding:12px}
+.miniPreview{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;box-sizing:border-box;width:100%;margin-top:9px;padding:10px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:13px}
+.miniPreview small{font-size:12px;font-weight:550}
+#sample{width:90px;border-radius:10px}
+#selectedDay{justify-self:end;font-weight:600}
+@media(max-width:360px){.miniPreview{padding:9px}.miniPreview small{font-size:11px}#sample{width:75px}}
+#saveDate{width:100%;margin-left:auto;padding:12px}
 #saveDate:disabled{opacity:.4;cursor:default}
 #events canvas{display:inline-block;width:20px;vertical-align:middle}
 .dark #events canvas{filter:invert(1)}
@@ -183,3 +187,9 @@ body:has(#modal[open]){overflow:hidden}
 .exportTools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .exportTools button{min-height:46px;border-radius:14px;font-size:13px;padding:8px}
 #status:not(:empty){display:block;text-align:center;margin-top:14px}
+header a,header #modeSwitch span{border-radius:999px}
+header a[href="#guide"]{display:inline-flex;align-items:center;justify-content:center;min-height:38px;background:var(--soft);padding:0 14px;text-decoration:none;white-space:nowrap;transition:background .24s}
+header a[href="#guide"]:hover{background:color-mix(in srgb,var(--accent) 22%,var(--bg))}
+header{gap:10px}
+@media(max-width:620px){header{gap:6px}header a[href="#guide"]{padding:0 10px}}
+@media(max-width:370px){header{gap:4px}header a[href="#guide"]{padding:0 7px}header strong{white-space:nowrap}}
