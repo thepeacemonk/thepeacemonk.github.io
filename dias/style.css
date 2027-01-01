@@ -161,3 +161,25 @@ body:has(#modal[open]){overflow:hidden}
 .dark #events canvas{filter:invert(1)}
 @media(max-width:360px){#modal{padding:12px 12px 0}#calendar{padding:6px}.calHead{gap:4px}#month{max-width:113px}}
 .iconHead .segment button{flex:auto;padding:6px 10px}#modal{max-width:calc(100vw - 20px)}
+.occasions b{font-size:19px;letter-spacing:-.5px}
+.occasions input{margin:0 9px 0 0}
+.dateList{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:0 14px}
+#events .row{margin:0;gap:4px;min-height:66px;border-bottom:1px solid var(--line)}
+#events .edit{order:-1;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;min-width:0;padding:10px 0}
+#events .edit div{min-width:0;line-height:1.35}
+#events .edit small{display:block;font-size:12px;font-weight:450;margin-top:3px}
+#events .edit :is(svg,canvas){box-sizing:content-box;flex:none;padding:10px;width:18px;height:18px;border-radius:13px;background:var(--bg)}
+.dark #events .edit canvas{background:#eaeaea}
+#events input{margin:0 5px}
+#events button:last-child{display:grid;place-items:center;margin-right:-6px;width:38px}
+#events button:last-child:hover{color:#e45549}
+#events .edit:hover div{opacity:.72}
+#add,#download,.exportTools button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550}
+#add{background:none;border:0;min-height:48px}
+#add:hover{color:var(--accent)}
+:is(#add,#download,.exportTools button,#events button:last-child) svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+#download{margin-top:22px;border-radius:16px;font-size:15px;min-height:54px}
+#downloadLabel{font-weight:600}
+.exportTools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.exportTools button{min-height:46px;border-radius:14px;font-size:13px;padding:8px}
+#status:not(:empty){display:block;text-align:center;margin-top:14px}

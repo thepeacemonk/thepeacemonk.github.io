@@ -138,10 +138,14 @@ function refresh(){
     g.globalCompositeOperation='source-in';g.fillStyle='black';g.fillRect(0,0,64,64)
    })
   }
-  edit.append('  '+e[1].replace('-', '/')+' · '+e[0]+(valid(e)?'':' (outside this year)'))
+  const info=document.createElement('div'),date=document.createElement('small')
+  date.textContent=fmt.format(new Date('2000-'+e[1]+'T00:00:00Z'))+(valid(e)?'':' · Outside this year')
+  info.append(e[0],date)
+  edit.append(info)
+  edit.ariaLabel='Edit '+e[0]+', '+date.textContent
   edit.onclick=()=>openForm(s.events.indexOf(e))
   row.append(edit)
-  const remove=document.createElement('button');remove.textContent='×';remove.ariaLabel='Delete '+e[0]
+  const remove=document.createElement('button');remove.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg>' ;remove.ariaLabel='Delete '+e[0]
   remove.onclick=()=>{if(confirm('Delete '+e[0]+'?')){s.events.splice(s.events.indexOf(e),1);refresh()}}
   row.append(remove);$('events').append(row)
  }
@@ -173,7 +177,7 @@ $('single').onclick=async()=>{await customReady;save(await encode(),day.value+'-
 $('download').onclick=async()=>{
  const retry=$('retry')
  if(retry){URL.revokeObjectURL(retry.href);retry.remove()}
- const btn=$('download'),original=btn.textContent,folder='Daydrop-'+s.year
+ const btn=$('downloadLabel'),original=btn.textContent,folder='Daydrop-'+s.year
  const controls=document.querySelectorAll('main button,main input')
  controls.forEach(c=>c.disabled=true)
  $('status').textContent='Keep this tab open while your wallpapers are generated.'
