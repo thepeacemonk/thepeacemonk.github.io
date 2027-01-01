@@ -106,3 +106,11 @@ footer small{margin-left:auto}
 .timeline div:before{inset:5px 16px 5px 4px;background:linear-gradient(90deg,var(--muted) 1px,transparent 1px) 0 0/8px 100% repeat-x;opacity:.52;animation-duration:2s}
 .timeline div:after{width:12px;height:12px;top:3px;right:3px;background:#fff;box-shadow:0 1px 2px #0001}
 .timeline input{height:30px;top:-5px}
+header .coffee{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;background:var(--soft);border-radius:22px;text-decoration:none;transition:background .24s}
+.coffee svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .38s var(--spring)}
+.coffee span{color:inherit}
+.coffee:hover svg{transform:rotate(-10deg) translateY(-2px)}
+.coffee:hover{background:color-mix(in srgb,var(--accent) 22%,var(--bg))}
+header:focus,#guide:focus{outline:none}
+@media(max-width:620px){header .coffee{width:38px;padding:0}.coffee span{display:none}}
+@media(max-width:370px){header{gap:6px;letter-spacing:-.4px}header strong{font-size:18px}header strong i{width:16px;height:16px}header a{font-size:12px}}

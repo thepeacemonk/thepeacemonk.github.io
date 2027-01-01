@@ -133,3 +133,31 @@ document.addEventListener('change',e=>{
  if(!box.matches('input[type=checkbox]')||reduced.matches)return
  box.animate([{scale:box.checked?'.7':'.85'},{scale:'1.13',offset:.4},{scale:'.97',offset:.73},{scale:'1'}],360)
 })
+
+// Keep both directions interruptible and preserve normal anchor history.
+let scrollFrame=0
+function stopGlide(){cancelAnimationFrame(scrollFrame)}
+for(const event of ['wheel','touchstart','pointerdown','keydown','popstate'])
+ window.addEventListener(event,stopGlide,{passive:true})
+for(const link of document.querySelectorAll('a[href="#guide"],a[href="#top"]')){
+ link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return
+  event.preventDefault()
+  stopGlide()
+  const down=link.hash==='#guide'
+  const target=down?$('guide'):document.querySelector('header')
+  const start=scrollY
+  const end=down?Math.min(document.documentElement.scrollHeight-innerHeight,start+target.getBoundingClientRect().top):0
+  const duration=Math.min(860,360+Math.abs(end-start)*.26)
+  const began=performance.now()
+  if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+  function glide(now){
+   const t=reduced.matches?1:Math.min(1,Math.max(0,(now-began)/duration))
+   const eased=t*t*t*(10+t*(-15+6*t))
+   window.scrollTo(0,start+(end-start)*eased)
+   if(t<1)scrollFrame=requestAnimationFrame(glide)
+   else target.focus({preventScroll:true})
+  }
+  scrollFrame=requestAnimationFrame(glide)
+ })
+}
