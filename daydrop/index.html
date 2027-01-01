@@ -100,10 +100,17 @@
 </dl>
 <details class="extra"><summary>Want to keep your current Lock Screen?</summary><p>Before choosing Wallpaper, go to <b>Settings → Wallpaper → Add New Wallpaper → Photos</b>. Add a temporary photo, finish setup, then choose that Lock Screen in Shortcuts.</p></details>
 <p>Tap <b>Add Shortcut</b>. Open Shortcuts and tap <b>Daydrop</b> once. Allow access if asked and check the selected Lock Screen.</p>
-<h3>3. Schedule it once</h3>
-<p>In <b>Shortcuts → Automation</b>, tap <b>+</b> or <b>New Automation</b> and choose <b>Time of Day</b>.</p>
-<dl class="formatFields"><dt>Time</dt><dd>10:00 PM</dd><dt>Repeat</dt><dd>Daily</dd><dt>Run Immediately</dt><dd>On</dd></dl>
-<p>Tap <b>Next → Daydrop</b>, then <b>Done</b> if asked. Each night, today’s dot will fill completely.</p>
+<h3 id="schedule">3. Schedule Daydrop</h3>
+<p>In <b>Shortcuts</b>, open the <b>Daydrop</b> shortcut you added in step 2. Tap <b>Edit → Automation</b> and choose <b>Time of Day</b>.</p>
+<dl class="formatFields"><dt>Time</dt><dd>10:00 PM</dd><dt>Repeat</dt><dd>Daily</dd></dl>
+<p>Save the schedule. To let Daydrop run while your iPhone is locked, open <b>Daydrop → Edit → Info → Privacy</b> and enable <b>Allow Running When Locked</b>.</p>
+<details class="extra"><summary>No Automation option under Edit?</summary>
+<ol>
+<li>Open the <b>Automation</b> tab in Shortcuts and start a new personal automation. Choose <b>Time of Day</b>.</li>
+<li>Set <b>10:00 PM</b>, choose <b>Daily</b> and select <b>Run Immediately</b> if available. Tap <b>Next</b>.</li>
+<li>Start a blank automation. In the action search, find and add <b>Run Shortcut</b>.</li>
+<li>Tap the <b>Shortcut</b> field in that action and select <b>Daydrop</b>. Save the automation.</li>
+</ol></details>
 <details class="extra"><summary>Want the dot to fill throughout the day?</summary><p>Add two more daily automations for <b>8 AM</b> and <b>4 PM</b>. Select the same Daydrop shortcut each time. The dot fills in thirds. Auto checks your appearance whenever the shortcut runs.</p></details>
 <details class="extra"><summary>Having trouble with the shortcut?</summary><p>In Shortcuts, tap <b>…</b> on Daydrop. In <b>Get File from Folder</b>, choose the unzipped folder. In <b>Set Wallpaper Photo</b>, select a photo wallpaper and <b>Lock Screen</b>. Run it again.</p><p>If you change the year, choose the new folder. If you switch between Auto and a single appearance or add or remove a background photo, use the shortcut inside the new ZIP.</p></details>
 <details class="extra"><summary>Why so many files?</summary>
@@ -170,12 +177,7 @@
 <div class="pathExample"><span class="autoPart" hidden><b>If Result</b>/</span><b>Formatted Date</b><span class="ext">.png</span></div>
 <p>Save the shortcut. The automatic path only finds a file during the hours starting at <b>8 AM</b>, <b>4 PM</b> and <b>10 PM</b>. For example, running it at 3 PM searches for an image ending in <code>-15</code>, which isn’t in the pack.</p>
 <h3>5. Schedule three daily updates</h3>
-<ol>
-<li>In <b>Shortcuts → Automation</b>, tap <b>+</b> or <b>New Automation</b>. Select <b>Time of Day</b>.</li>
-<li>Set the time to <b>8:00 AM</b>, choose <b>Daily</b> and <b>Run Immediately</b>, then tap <b>Next</b>.</li>
-<li>Select the existing <b>Daydrop</b> shortcut. Tap <b>Done</b> if prompted.</li>
-<li>Repeat these steps for <b>4:00 PM</b> and <b>10:00 PM</b>. You should now see three daily automations, all running Daydrop.</li>
-</ol>
+<p>Use the <a href="#schedule">scheduling instructions in step 3</a> with the Daydrop shortcut you built. Schedule it daily at <b>10:00 PM</b>, then repeat for <b>8:00 AM</b> and <b>4:00 PM</b>.</p>
 <p>The dot fills one third at 8 AM, two thirds at 4 PM and completely at 10 PM. It stays full until the next morning. Auto checks the phone’s appearance at each scheduled run.</p>
 <p>For a new year or design, download the new pack and update the folder in step 3. If you change the appearance mode or add or remove a photo, check the path in step 4 too.</p>
 </details>
