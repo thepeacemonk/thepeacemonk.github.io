@@ -249,3 +249,16 @@ header{gap:10px}
 #autoStep h4{margin:24px 0 10px;font-size:17px;line-height:1.35;font-weight:600;letter-spacing:-.02em}
 #autoStep h4 small{display:inline-block;margin-right:5px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--muted);font-size:12px;letter-spacing:0;vertical-align:2px}
 @media(max-width:480px){#autoStep h4 small{display:block;width:fit-content;margin:0 0 7px}}
+#testWallpaper h4{margin:24px 0 8px;font-size:17px;letter-spacing:-.02em;font-weight:600}
+#testWallpaper p{margin:6px 0 12px}
+#testWallpaper .formatFields{align-items:stretch;margin:12px 0}
+#testWallpaper dt,#testWallpaper dd{display:flex;align-items:center}
+#testWallpaper dd{justify-content:flex-end;white-space:pre-wrap}
+#copyPath{border:none;border-radius:20px;background:var(--soft);margin-left:8px;font-size:12px;font-weight:600;padding:8px 12px}
+#testWallpaper summary{cursor:pointer;font-weight:550;font-size:14px}
+@media(max-width:470px){
+ #testWallpaper .formatFields{display:block;padding:4px 14px}
+ #testWallpaper dt{padding:9px 0 0;color:var(--muted);font-size:13px}
+ #testWallpaper dd{justify-content:flex-start;text-align:left;padding:3px 0 9px;border:0;font-size:14px}
+ #copyPath{margin-left:auto}
+}

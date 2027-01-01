@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=22"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=23"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -110,13 +110,27 @@
 </ol>
 <p>The output of <b>End If</b> is called <b>If Result</b>. You’ll use it in step 4.</p>
 </section>
-<h3>3. Test one wallpaper at any time</h3>
-<ol>
-<li>Add <b>Get File from Folder</b> at the end of the shortcut. Tap the folder field and select <b>On My iPhone → Daydrop-<em class="yr"></em></b>. Select the folder itself, even if it contains Light and Dark folders.</li>
-<li>Tap the file path field, clear the placeholder and type <code><em class="prefix"></em>1-08<span class="ext">.png</span></code>. Use the extension you see in Files. Photo packs use <code>.jpg</code> and solid backgrounds use <code>.png</code>.</li>
-<li>Add <b>Set Wallpaper Photo</b>. Set its image input to the <b>File</b> from the previous action. Choose the photo wallpaper you want to update and select <b>Lock Screen</b> only. Expand the action and turn off <b>Show Preview</b> and <b>Crop to Subject</b> if shown.</li>
-<li>Tap ▶ to run it. Allow access if prompted. Check your Lock Screen for the January 1 wallpaper. If the file isn’t found, verify the folder, filename and extension before continuing.</li>
-</ol>
+<section id="testWallpaper">
+<h3>3. Test your Lock Screen</h3>
+<p>Use the January 1, 8 AM image for this test. You can run it at any time. In step 4, you’ll replace the test path with the current date and hour.</p>
+<h4>Add “Get File from Folder”</h4>
+<p>In <b>Search Actions</b>, find and add <b>Get File from Folder</b>. Tap the folder field and select the folder shown below. Then tap the file path field, clear it and paste the test path.</p>
+<dl class="formatFields">
+<dt>Folder</dt><dd><b>On My iPhone → Daydrop-<em class="yr"></em></b></dd>
+<dt>File path</dt><dd><code id="testPath"><em class="prefix"></em>1-08<span class="ext">.png</span></code> <button type="button" id="copyPath" aria-label="Copy test path">Copy</button></dd>
+</dl>
+<p id="autoTest" hidden>Select <b>Daydrop-<em class="yr"></em></b> as the folder. The <code>Dark/</code> part goes in the file path so you can test one version first.</p>
+<h4>Add “Set Wallpaper Photo”</h4>
+<p>Tap the image field and choose the <b>File</b> output from the action above. Select the photo wallpaper you want to update, then tap the arrow to see its options.</p>
+<dl class="formatFields">
+<dt>Screen</dt><dd>Lock Screen only</dd>
+<dt>Show Preview</dt><dd>Off</dd>
+<dt>Crop to Subject</dt><dd>Off, if shown</dd>
+</dl>
+<h4>Run the test</h4>
+<p>Tap ▶ in Shortcuts and allow access if asked. Lock your iPhone and wake the screen. The first day should be one-third full. If you see it, continue to step 4.</p>
+<details><summary>File not found?</summary><p>Open the Daydrop folder in Files and check the test image’s name. A photo background uses <code>.jpg</code> and a solid color uses <code>.png</code>. In Shortcuts, make sure the file path matches your downloaded pack and doesn’t repeat the Daydrop folder name.</p></details>
+</section>
 <h3>4. Make the filename change automatically</h3>
 <p>Return to <b>Get File from Folder</b>. Keep the folder selected. Clear only the test path. To insert a variable, tap the path field, choose <b>Select Variable</b> above the keyboard and tap the output of the action named below.</p>
 <ol>

@@ -149,7 +149,7 @@ deviceAppearance.addEventListener('change',followDevice)
 if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
 function syncAppearance(){
  const auto=s.mode==='Auto'
- for(const id of ['autoPanel','autoStep','autoPath'])$(id).hidden=!auto
+ for(const id of ['autoPanel','autoStep','autoPath','autoTest'])$(id).hidden=!auto
  const total=packPlan().count.toLocaleString('en-US')
  document.querySelector('.autoPart').hidden=!auto
  $('fileCount').textContent=total
@@ -235,3 +235,13 @@ function installTapeFeedback(){
  window.addEventListener('blur',()=>{drag=null})
 }
 installTapeFeedback()
+let pathFeedback
+$('copyPath').onclick=async()=>{
+ const path=$('testPath').textContent
+ try{
+  await navigator.clipboard.writeText(path)
+  $('copyPath').textContent='Copied'
+  clearTimeout(pathFeedback)
+  pathFeedback=setTimeout(()=>$('copyPath').textContent='Copy',1500)
+ }catch{prompt('Copy test path',path)}
+}
