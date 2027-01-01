@@ -46,8 +46,33 @@ function typeYear(){
  $('boxes').classList.toggle('complete',complete)
  if(complete){s.year=+year.value;refresh()}
 }
-year.onfocus=()=>{year.select();$('boxes').classList.remove('complete')}
-year.onpointerup=e=>{e.preventDefault();year.select();$('boxes').classList.remove('complete')}
+function selectYearDigit(i=0){
+ const full=year.value.length===4
+ const start=full?i:year.value.length
+ year.setSelectionRange(start,full?(i?i+1:4):start)
+ $('boxes').classList.remove('complete')
+ digits.forEach((el,n)=>el.classList.toggle('next',n===start))
+}
+year.onfocus=()=>selectYearDigit()
+year.onclick=e=>{
+ const i=e.detail?digits.findIndex(el=>e.clientX<=el.getBoundingClientRect().right+3):0
+ selectYearDigit(i<0?3:i)
+}
+// A mobile keyboard can collapse the selection before enforcing maxlength.
+year.onbeforeinput=e=>{
+ if(!e.cancelable||!e.inputType.startsWith('insert')||!e.data)return
+ const text=e.data.replace(/\D/g,'').slice(0,4)
+ e.preventDefault()
+ if(!text)return
+ const i=year.selectionStart
+ if(text.length===4||year.value.length===4&&(i===4||year.selectionEnd-i===4)){
+  year.value=text
+ }else{
+  year.setRangeText(text,i,Math.max(year.selectionEnd,i+text.length),'end')
+ }
+ typeYear()
+ if(year.value.length===4&&i>0&&i<3&&text.length===1)selectYearDigit(i+1)
+}
 year.oninput=typeYear
 year.onblur=()=>{year.value=s.year;typeYear()}
 year.onkeydown=e=>{if(e.key==='Enter')year.blur()}
@@ -150,7 +175,8 @@ if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
 function syncShortcut(){
  const auto=s.mode==='Auto'
  $('folderHint').hidden=!auto
- $('getShortcut').href='shortcuts/'+(auto?'auto':'single')+'/'+(photo.image?'jpg':'png')+'/Daydrop.shortcut?v=2'
+ $('getShortcut').textContent='Download shortcut · '+(auto?'Auto':'Single')+' '+(photo.image?'JPG':'PNG')+' ↓'
+ $('getShortcut').href='shortcuts/'+(auto?'auto':'single')+'/'+(photo.image?'jpg':'png')+'/Daydrop.shortcut?v=3'
 }
 document.querySelector('.getPack').onclick=e=>{
  e.preventDefault()

@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=25"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css?v=27"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -87,10 +87,17 @@
 <h3>1. Save and unzip</h3>
 <p>Tap <a href="#download" class="getPack">Download Daydrop</a> and save <b>Daydrop-<em class="yr"></em>.zip</b> to <b>On My iPhone</b>. In Files, tap the ZIP once to unpack it.</p>
 <details class="extra"><summary>Did Safari save it to Downloads?</summary><p>In <b>Files → Downloads</b>, press and hold the ZIP. Tap <b>Move → On My iPhone → Move</b>, then tap the ZIP there.</p></details>
-<h3>2. Open Daydrop.shortcut</h3>
-<p>The shortcut is included in the ZIP. Open it from <b>Files → On My iPhone → Daydrop-<em class="yr"></em></b> or download it separately below.</p>
+<h3 id="shortcut">2. Install the shortcut</h3>
+<p><b>New download?</b> Open <b>Files → On My iPhone → Daydrop-<em class="yr"></em></b> and tap <b>Daydrop.shortcut</b>.</p>
+<p><b>Reinstalling after a “.png” or “.jpg” error?</b> Keep the images. Skip the shortcut in your old ZIP. Download the new one below and open the newest <b>Daydrop.shortcut</b> in <b>Files → Downloads</b>.</p>
 <a id="getShortcut" download="Daydrop.shortcut">Download Daydrop shortcut ↓</a>
-<p>Tap <b>Daydrop.shortcut</b> in Files. If you see a preview, tap <b>Share → Shortcuts</b>.</p>
+<details class="extra"><summary>Does your saved folder use a different format?</summary>
+<p>Check your unzipped folder in Files. Pick the link that matches its contents, even if you changed the editor since downloading.</p>
+<ul>
+<li>Light and Dark folders — <a href="shortcuts/auto/png/Daydrop.shortcut?v=3" download="Daydrop.shortcut">PNG shortcut</a> · <a href="shortcuts/auto/jpg/Daydrop.shortcut?v=3" download="Daydrop.shortcut">JPG shortcut</a></li>
+<li>Images directly inside — <a href="shortcuts/single/png/Daydrop.shortcut?v=3" download="Daydrop.shortcut">PNG shortcut</a> · <a href="shortcuts/single/jpg/Daydrop.shortcut?v=3" download="Daydrop.shortcut">JPG shortcut</a></li>
+</ul></details>
+<p>If Files shows a preview, tap <b>Share → Shortcuts</b>. Continue to <b>Configure This Shortcut</b>.</p>
 <h4>Configure This Shortcut</h4>
 <dl class="setupChoices">
 <dt>Folder</dt>
@@ -99,18 +106,20 @@
 <dd>Choose an existing photo Lock Screen to replace its image. <b>Daydrop won’t be listed.</b> It appears after the first run.</dd>
 </dl>
 <details class="extra"><summary>Want to keep your current Lock Screen?</summary><p>Before choosing Wallpaper, go to <b>Settings → Wallpaper → Add New Wallpaper → Photos</b>. Add a temporary photo, finish setup, then choose that Lock Screen in Shortcuts.</p></details>
-<p>Tap <b>Add Shortcut</b>. Open Shortcuts and tap <b>Daydrop</b> once. Allow access if asked and check the selected Lock Screen.</p>
-<h3 id="schedule">3. Schedule Daydrop</h3>
-<p>In <b>Shortcuts</b>, open the <b>Daydrop</b> shortcut you added in step 2. Tap <b>Edit → Automation</b> and choose <b>Time of Day</b>.</p>
-<dl class="formatFields"><dt>Time</dt><dd>10:00 PM</dd><dt>Repeat</dt><dd>Daily</dd></dl>
-<p>Save the schedule. To let Daydrop run while your iPhone is locked, open <b>Daydrop → Edit → Info → Privacy</b> and enable <b>Allow Running When Locked</b>.</p>
-<details class="extra"><summary>No Automation option under Edit?</summary>
+<h4>Test before scheduling</h4>
 <ol>
-<li>Open the <b>Automation</b> tab in Shortcuts and start a new personal automation. Choose <b>Time of Day</b>.</li>
+<li>Tap <b>Add Shortcut</b>. In Shortcuts, tap the <b>Daydrop</b> tile. If you’re already in the editor, tap <b>▶</b> at the bottom right.</li>
+<li>Allow access if asked. Lock your iPhone and wake it. Check the Lock Screen you selected for the grid of dots.</li>
+</ol>
+<h3 id="schedule">3. Schedule Daydrop</h3>
+<ol>
+<li>Return to the <b>Automation</b> tab in Shortcuts. Start a new personal automation and choose <b>Time of Day</b>.</li>
 <li>Set <b>10:00 PM</b>, choose <b>Daily</b> and select <b>Run Immediately</b> if available. Tap <b>Next</b>.</li>
-<li>Start a blank automation. In the action search, find and add <b>Run Shortcut</b>.</li>
-<li>Tap the <b>Shortcut</b> field in that action and select <b>Daydrop</b>. Save the automation.</li>
-</ol></details>
+<li>Start a blank automation. Search for <b>Run Shortcut</b> and tap it to add the action.</li>
+<li>Tap the <b>Shortcut</b> field in that action, select <b>Daydrop</b> and save the automation.</li>
+</ol>
+<details class="extra"><summary>Is Automation inside the shortcut editor?</summary>
+<p>Open <b>Daydrop → Edit → Automation</b>. Choose <b>Time of Day</b> and save a daily schedule for <b>10:00 PM</b>. Under <b>Edit → Info → Privacy</b>, enable <b>Allow Running When Locked</b>.</p></details>
 <details class="extra"><summary>Want the dot to fill throughout the day?</summary><p>Add two more daily automations for <b>8 AM</b> and <b>4 PM</b>. Select the same Daydrop shortcut each time. The dot fills in thirds. Auto checks your appearance whenever the shortcut runs.</p></details>
 <details class="extra"><summary>Having trouble with the shortcut?</summary><p>In Shortcuts, tap <b>…</b> on Daydrop. In <b>Get File from Folder</b>, choose the unzipped folder. In <b>Set Wallpaper Photo</b>, select a photo wallpaper and <b>Lock Screen</b>. Run it again.</p><p>If you change the year, choose the new folder. If you switch between Auto and a single appearance or add or remove a background photo, use the shortcut inside the new ZIP.</p></details>
 <details class="extra"><summary>Why so many files?</summary>
@@ -184,4 +193,4 @@
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=26"></script><script src="dates.js?v=19"></script><script src="photo.js?v=24"></script><script src="export.js?v=26"></script><script src="controls.js?v=25"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=26"></script><script src="dates.js?v=19"></script><script src="photo.js?v=24"></script><script src="export.js?v=26"></script><script src="controls.js?v=27"></script><script defer src="fflate.js"></script></body></html>

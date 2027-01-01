@@ -16,10 +16,15 @@ def build(auto, ext):
         return dict(WFSerializationType='WFTextTokenAttachment', Value=dict(Type='ActionOutput', OutputUUID=ident, OutputName=name))
     def ask(key, prompt):
         questions.append(dict(ActionIndex=len(actions), Category='Parameter', ParameterKey=key, Text=prompt, DefaultValue=''))
-    date = add('date', 'Date', WFDateActionMode='Current Date')
-    stamp = add('format.date', 'Formatted Date', WFDate=date, WFDateFormatStyle='Custom', WFDateFormat='D-HH', WFTimeFormatStyle='None', WFDateFormatLocale='en_US_POSIX')
+    # Format Date and Replace Text accept text fields with embedded variables.
+    # Bare WFTextTokenAttachment values leave those fields empty on iPhone.
+    def text_field(value):
+        return dict(WFSerializationType='WFTextTokenString',
+                    Value=dict(string='\ufffc', attachmentsByRange={'{0, 1}':value}))
+    stamp = add('format.date', 'Formatted Date', WFDate=text_field(dict(Type='CurrentDate')),
+                WFDateFormatStyle='Custom', WFDateFormat='D-HH', WFDateFormatLocale='en_US_POSIX')
     for pattern, replacement in slots:
-        stamp = add('text.replace','Updated Text',WFInput=stamp,WFReplaceTextFind=pattern,WFReplaceTextReplace=replacement,WFReplaceTextRegularExpression=True)
+        stamp = add('text.replace','Updated Text',WFInput=text_field(stamp['Value']),WFReplaceTextFind=pattern,WFReplaceTextReplace=replacement,WFReplaceTextRegularExpression=True)
     fields = [stamp]
     if auto:
         appearance = add('getdevicedetails','Current Appearance',WFDeviceDetail='Current Appearance')

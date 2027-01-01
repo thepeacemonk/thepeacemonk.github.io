@@ -37,7 +37,7 @@ strong i{background:url(mark.svg) center/cover;width:22px;height:22px;vertical-a
 #boxes.complete span{border-radius:0}
 #boxes.complete span:first-of-type{border-radius:11px 0 0 11px}
 #boxes.complete span:last-child{border-radius:0 11px 11px 0}
-#boxes:focus-within .next,#boxes:focus-within:not(.complete) span:first-of-type{outline:2px solid var(--accent)}
+#boxes:focus-within .next{outline:2px solid var(--accent)}
 input[type=checkbox]{appearance:none;flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);transition:background .28s,scale .4s var(--spring);display:grid;place-items:center}
 input[type=checkbox]:checked{background:#278658;box-shadow:none}
 input[type=checkbox]:active{scale:.7}
