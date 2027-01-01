@@ -23,8 +23,8 @@ html{background:var(--bg)}
 :root:not(.dark)::view-transition-new(root),.dark::view-transition-old(root){z-index:2;animation:reveal .58s cubic-bezier(.22,.72,.14,1) both}
 .dark::view-transition-old(root){animation-direction:reverse;animation-timing-function:cubic-bezier(.86,0,.78,.28)}
 strong{margin-right:auto}header{gap:18px;padding:12px 0}header a{font-size:14px}
-strong i{background:url(mark.svg) center/cover;width:22px;height:22px;vertical-align:-1px}
-.dark strong i{background-image:url(night.svg)}
+strong i{background:url(mark.svg?v=2) center/cover;width:22px;height:22px;vertical-align:-1px}
+.dark strong i{background-image:url(night.svg?v=2)}
 #modeSwitch{background:none;border:0;height:48px;width:46px;position:relative;padding:0;display:grid;place-items:center}
 #modeSwitch span{width:44px;height:26px;border-radius:20px;background:#dedede;display:flex;align-items:center;padding:3px;transition:background .25s}
 #modeSwitch span:before{content:"";width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:translate .38s var(--spring)}

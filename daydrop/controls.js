@@ -2,7 +2,7 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const root=document.documentElement,modeSwitch=$('modeSwitch')
 function setTheme(dark){
- root.classList.toggle('dark',dark); $('favicon').href=dark?'night.svg':'mark.svg'
+ root.classList.toggle('dark',dark); $('favicon').href=dark?'night.svg?v=2':'mark.svg?v=2'
  modeSwitch.setAttribute('aria-checked',String(dark))
 }
 let preference
