@@ -37,7 +37,7 @@ for(const name of ['Su','Mo','Tu','We','Th','Fr','Sa']){
  const el=document.createElement('small');el.textContent=name;$('week').append(el)
 }
 function occupied(md){return s.events.some(e=>e!==draft.original&&e[1]===md)}
-function calendar(direction=0){
+function calendar(direction=0){ showMonth();
  const m=+month.value,grid=$('dates')
  $('prev').disabled=m===0;$('next').disabled=m===11
  grid.replaceChildren()
@@ -137,3 +137,73 @@ $('form').onsubmit=e=>{
  if(typeof old==='string'&&!s.events.some(e=>e[2]===old))masks.delete(old)
  s.special=true;revision++;draft=null;modal.close();refresh()
 }
+
+// Spring Dropdown adapted from DesignBookmark for the calendar.
+const monthBox=document.createElement('div')
+monthBox.className='monthBox'
+monthBox.innerHTML='<button type="button" id="monthTrigger" role="combobox" aria-label="Month" aria-expanded="false" aria-controls="monthMenu"><b></b><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button><div id="monthMenu" role="listbox" aria-label="Months"><div class="monthHover"></div></div>'
+month.after(monthBox)
+const trigger=$('monthTrigger'),menu=$('monthMenu'),highlight=menu.firstChild
+let pointed=0,closeTimer
+const isOpen=()=>trigger.getAttribute('aria-expanded')==='true'
+function showMonth(){
+ const label=trigger.firstChild,name=month.selectedOptions[0].text
+ if(name!==label.textContent){
+  label.textContent=name
+  if(modal.open&&!reduced.matches)label.animate([{translate:'0 16px',opacity:0},{translate:'0 -2px',offset:.7},{translate:'0 0',opacity:1}],320)
+ }
+ monthItems.forEach((item,i)=>item.setAttribute('aria-selected',String(i===month.selectedIndex)))
+}
+function pointMonth(i,scroll=true){
+ pointed=Math.min(11,Math.max(0,i))
+ const item=monthItems[pointed]
+ trigger.setAttribute('aria-activedescendant',item.id)
+ highlight.style.transform='translateY('+item.offsetTop+'px)'
+ if(scroll){
+  if(item.offsetTop<menu.scrollTop+6)menu.scrollTop=item.offsetTop-6
+  if(item.offsetTop+44>menu.scrollTop+menu.clientHeight)menu.scrollTop=item.offsetTop+44-menu.clientHeight
+ }
+}
+function dropdown(open){
+ clearTimeout(closeTimer)
+ trigger.setAttribute('aria-expanded',String(open))
+ menu.inert=!open
+ if(!open){trigger.removeAttribute('aria-activedescendant');return}
+ const room=modal.getBoundingClientRect().bottom-trigger.getBoundingClientRect().bottom-18
+ menu.style.maxHeight=Math.min(278,Math.max(105,room))+'px'
+ menu.scrollTop=month.selectedIndex*38-90
+ pointMonth(month.selectedIndex)
+ if(!reduced.matches)monthItems.forEach(item=>{
+  const y=item.offsetTop-menu.scrollTop
+  if(y>=-38&&y<menu.clientHeight)item.animate([{opacity:0,translate:'0 -14px'},{opacity:1,translate:'0 0'}],{duration:310,delay:Math.max(0,y)*.65,easing:'cubic-bezier(.22,1.3,.34,1)',fill:'backwards'})
+ })
+}
+function selectMonth(i){
+ moveMonth(i)
+ trigger.focus({preventScroll:true})
+ if(!reduced.matches)trigger.animate([{scale:.955},{scale:1.03},{scale:1}],290)
+ clearTimeout(closeTimer)
+ closeTimer=setTimeout(()=>dropdown(false),reduced.matches?0:210)
+}
+const monthItems=Array.from(month.options,(opt,i)=>{
+ const item=button('monthMenu',opt.text,()=>selectMonth(i))
+ item.id='monthOpt'+i;item.tabIndex=-1;item.setAttribute('role','option')
+ item.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20"><path d="m3 10 5 5 9-10"/></svg>')
+ item.onpointermove=e=>{if(e.pointerType==='mouse')pointMonth(i,false)}
+ item.onmousedown=e=>e.preventDefault()
+ return item
+})
+dropdown(false)
+trigger.onclick=()=>dropdown(!isOpen())
+trigger.onkeydown=e=>{
+ if(!isOpen()&&!['ArrowDown','ArrowUp'].includes(e.key))return
+ if(e.key==='Tab'){dropdown(false);return}
+ if(!['ArrowDown','ArrowUp','Home','End','Enter',' ','Escape'].includes(e.key))return
+ e.preventDefault()
+ if(!isOpen())return dropdown(true)
+ if(e.key==='Escape')return dropdown(false)
+ if(['Enter',' '].includes(e.key))return selectMonth(pointed)
+ pointMonth(e.key==='Home'?0:e.key==='End'?11:pointed+(e.key==='ArrowUp'?-1:1))
+}
+modal.addEventListener('pointerdown',e=>{if(!monthBox.contains(e.target))dropdown(false)})
+modal.addEventListener('close',()=>dropdown(false))
