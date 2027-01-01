@@ -180,7 +180,14 @@ function persist(){
  scheduleEstimate()
  try{localStorage.setItem('dias-v1',JSON.stringify(s))}catch{$('status').textContent='Unable to save preferences.'}
 }
-day.max=index('12-31');day.value=index(String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));day.oninput=schedulePreview
+function localDay(date){
+ const month=date.getMonth(),d=date.getDate()
+ const last=new Date(Date.UTC(s.year,month+1,0)).getUTCDate()
+ return 1+(Date.UTC(s.year,month,Math.min(last,d))-Date.UTC(s.year,0,1))/86400000
+}
+day.max=index('12-31')
+day.value=localDay(now)
+day.oninput=()=>schedulePreview()
 Array.from($('hours').children).forEach((b,i)=>b.onclick=()=>{stage=i;preview()
  if(!reduced.matches)b.querySelector('svg').animate([{scale:.72},{scale:1.16,offset:.36},{scale:.97,offset:.7},{scale:1}],410)})
 function save(blob,name){

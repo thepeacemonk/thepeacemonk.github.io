@@ -44,7 +44,12 @@ function typeYear(){
   el.classList.toggle('next',i===year.value.length)
  })
  $('boxes').classList.toggle('complete',complete)
- if(complete){s.year=+year.value;refresh()}
+ if(complete){
+  const changed=s.year!==+year.value
+  s.year=+year.value
+  if(changed){day.max=index('12-31');day.value=localDay(new Date())}
+  refresh()
+ }
 }
 function selectYearDigit(i=0){
  const full=year.value.length===4
@@ -282,3 +287,29 @@ $('copyPath').onclick=async()=>{
   pathFeedback=setTimeout(()=>$('copyPath').textContent='Copy',1500)
  }catch{prompt('Copy test path',path)}
 }
+
+const todayButton=$('previewToday')
+let deviceDate=now, midnightTimer
+function updateToday(){
+ const date=new Date()
+ const following=+day.value===localDay(deviceDate)
+ if(following&&!draft&&deviceDate.toDateString()!==date.toDateString()){
+  day.value=localDay(date)
+  schedulePreview()
+ }
+ deviceDate=date
+ todayButton.textContent='Today · '+date.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+ clearTimeout(midnightTimer)
+ midnightTimer=setTimeout(updateToday,new Date(date.getFullYear(),date.getMonth(),date.getDate()+1)-date+100)
+}
+todayButton.onclick=()=>{
+ if($('download').disabled)return
+ const date=new Date()
+ year.value=date.getFullYear()
+ typeYear()
+ day.value=localDay(date)
+ preview()
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateToday()})
+window.addEventListener('pageshow',updateToday)
+updateToday()

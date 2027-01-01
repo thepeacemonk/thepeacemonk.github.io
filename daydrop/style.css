@@ -271,3 +271,4 @@ header{gap:10px}
 .setupChoices dt{font-weight:700;padding-top:15px}
 .setupChoices dd{margin:4px 0 0;padding-bottom:15px}
 .setupChoices dd+dt{border-top:1px solid var(--line)}
+#previewToday{display:block;margin:10px auto 0;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:var(--ink)}
