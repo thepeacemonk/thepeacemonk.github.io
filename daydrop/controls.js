@@ -150,7 +150,9 @@ if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
 function syncAppearance(){
  const auto=s.mode==='Auto'
  for(const id of ['autoPanel','autoStep','autoPath'])$(id).hidden=!auto
- $('fileCount').textContent=(day.max*(auto?6:3)).toLocaleString('en-US')
+ const total=(day.max*(auto?6:3)).toLocaleString('en-US')
+ $('fileCount').textContent=total
+ $('packMath').textContent=s.year+' · '+s.mode+' — '+day.max+' days × 3 updates'+(auto?' × 2 appearances':'')+' = '+total+' images'
  for(const el of document.querySelectorAll('.prefix'))el.textContent=auto?'Dark/':''
  for(const id of ['appearance','variant'])for(const b of $(id).children){
   b.setAttribute('aria-pressed',String(b.textContent===(id==='appearance'?s.mode:s.variant)))
