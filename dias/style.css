@@ -20,11 +20,11 @@ header{padding:13px 0}main{padding-top:22px;gap:14px}
 strong{margin-right:auto}header{gap:18px;padding:12px 0}header a{font-size:14px}
 strong i{background:url(mark.svg) center/cover;width:22px;height:22px;vertical-align:-1px}
 .dark strong i{background-image:url(night.svg)}
-#cord{background:none;border:0;height:50px;width:40px;position:relative;touch-action:none;align-self:flex-start}
-#cord span{position:absolute;top:-12px;left:50%;width:2px;height:calc(38px + var(--pull,0px));background:var(--ink);transition:height .42s var(--spring)}
-#cord:active span{height:calc(48px + var(--pull,0px));transition-duration:.08s}
-#cord span:after{content:"";position:absolute;bottom:-18px;left:-5px;width:12px;height:22px;background:var(--ink);border-radius:10px}
-#cord:hover span:after{background:var(--accent)}
+#modeSwitch{background:none;border:0;height:48px;width:46px;position:relative;padding:0;display:grid;place-items:center}
+#modeSwitch span{width:44px;height:26px;border-radius:20px;background:#dedede;display:flex;align-items:center;padding:3px;transition:background .25s}
+#modeSwitch span:before{content:"";width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:translate .38s var(--spring)}
+#modeSwitch[aria-checked=true] span{background:var(--accent)}
+#modeSwitch[aria-checked=true] span:before{translate:18px 0}
 #boxes{display:flex;position:relative;gap:7px;transition:gap .48s var(--spring)}
 #boxes input{position:absolute;inset:0;width:100%;opacity:0;z-index:1;cursor:text;font-size:18px}
 #boxes span{display:grid;place-items:center;border-radius:11px;background:var(--soft);width:37px;height:42px;font-weight:650;font-size:20px;color:var(--ink);transition:background .3s,border-radius .3s}

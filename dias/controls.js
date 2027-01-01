@@ -1,24 +1,18 @@
 // Motion adapted from the supplied DesignBookmark and Bencho examples.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const root=document.documentElement,cord=$('cord')
+const root=document.documentElement,modeSwitch=$('modeSwitch')
 function setTheme(dark){
  root.classList.toggle('dark',dark); $('favicon').href=dark?'night.svg':'mark.svg'
- cord.setAttribute('aria-checked',String(dark))
+ modeSwitch.setAttribute('aria-checked',String(dark))
 }
 let preference
 try{preference=localStorage.getItem('daydrop-mode')}catch{}
 setTheme(preference?preference==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
-let startY
-cord.onpointerdown=e=>{startY=e.clientY;cord.setPointerCapture(e.pointerId)}
-cord.onpointermove=e=>{
- if(cord.hasPointerCapture(e.pointerId))cord.style.setProperty('--pull',Math.min(50,Math.max(0,e.clientY-startY))+'px')
-}
-cord.onlostpointercapture=()=>cord.style.removeProperty('--pull')
-cord.onclick=()=>{
+modeSwitch.onclick=()=>{
  const dark=!root.classList.contains('dark')
  try{localStorage.setItem('daydrop-mode',dark?'dark':'light')}catch{}
  if(!document.startViewTransition||reduced.matches)return setTheme(dark)
- const r=cord.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+36
+ const r=modeSwitch.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
  const t=document.startViewTransition(()=>setTheme(dark))
  t.ready.then(()=>{
