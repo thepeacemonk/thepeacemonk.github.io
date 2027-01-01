@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=32"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=33"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
@@ -116,10 +116,13 @@
 </section></main>
 <article id="guide" tabindex="-1"><a href="./" class="toEditor">↑ Back to editor</a><h2>How to install on iPhone</h2>
 <p>One ZIP contains your wallpapers and the matching shortcut. Everything runs on your iPhone.</p>
+<section class="stepCard">
 <h3>1. Save and unzip</h3>
 <p>Tap <a href="#download" class="getPack">Download Daydrop</a> and save <b>Daydrop-<em class="yr"></em>.zip</b> to <b>On My iPhone</b>. In Files, tap the ZIP once to unpack it.</p>
 <details class="extra"><summary>Did Safari save it to Downloads?</summary><p>In <b>Files → Downloads</b>, press and hold the ZIP. Tap <b>Move → On My iPhone → Move</b>, then tap the ZIP there.</p></details>
-<h3 id="shortcut">2. Install the shortcut</h3>
+</section>
+<section class="stepCard" id="shortcut">
+<h3>2. Install the shortcut</h3>
 <p><b>New download?</b> Open <b>Files → On My iPhone → Daydrop-<em class="yr"></em></b> and tap <b>Daydrop.shortcut</b>.</p>
 <p><b>Reinstalling after a “.png” or “.jpg” error?</b> Keep the images. Skip the shortcut in your old ZIP. Download the new one below and open the newest <b>Daydrop.shortcut</b> in <b>Files → Downloads</b>.</p>
 <a id="getShortcut" download="Daydrop.shortcut">Download Daydrop shortcut ↓</a>
@@ -143,7 +146,9 @@
 <li>Tap <b>Add Shortcut</b>. In Shortcuts, tap the <b>Daydrop</b> tile. If you’re already in the editor, tap <b>▶</b> at the bottom right.</li>
 <li>Allow access if asked. Lock your iPhone and wake it. Check the Lock Screen you selected for the grid of dots.</li>
 </ol>
-<h3 id="schedule">3. Schedule 3 daily updates</h3>
+</section>
+<section class="stepCard" id="schedule">
+<h3>3. Schedule 3 daily updates</h3>
 <p>In <b>Shortcuts → Automation</b>, add <b>3 daily automations</b> with <b>Time of Day</b>:</p>
 <dl class="scheduleTimes">
 <dt>08:00</dt><dd>1/3 full (Today color)</dd>
@@ -157,6 +162,8 @@
 </ol>
 <details class="extra"><summary>Do you see Next instead of Search?</summary>
 <p>Choose <b>Daily</b> and <b>Run Immediately</b> if available. Tap <b>Next</b>, start a blank automation and add <b>Run Shortcut</b>. Tap its <b>Shortcut</b> field, select <b>Daydrop</b> and save.</p></details>
+</section>
+<section class="stepCard guideExtras">
 <details class="extra"><summary>Having trouble with the shortcut?</summary><p>In Shortcuts, tap <b>…</b> on Daydrop. In <b>Get File from Folder</b>, choose the unzipped folder. In <b>Set Wallpaper Photo</b>, select a photo wallpaper and <b>Lock Screen</b>. Run it again.</p><p>If you change the year, choose the new folder. If you switch between Auto and a single appearance or add or remove a background photo, use the shortcut inside the new ZIP.</p></details>
 <details class="extra"><summary>Why so many files?</summary>
 
@@ -235,6 +242,7 @@
 <p>The dot fills one third at 8 AM, two thirds at 4 PM and completely at 10 PM. It stays full until the next morning. Auto checks the phone’s appearance at each scheduled run.</p>
 <p>For a new year or design, download the new pack and update the folder in step 3. If you change the appearance mode or add or remove a photo, check the path in step 4 too.</p>
 </details>
+</section>
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>

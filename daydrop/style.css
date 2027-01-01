@@ -470,3 +470,29 @@ header{gap:10px}
 .dark .scheduleTimes dt{color:#ffb085}
 .scheduleTimes dd{color:var(--muted);font-size:14px}
 .scheduleTimes>*:nth-child(n+3){border-top:1px solid var(--line)}
+
+/* Rounded step cards in #guide */
+.stepCard{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:24px;
+ padding:24px 26px;
+ margin:20px 0;
+}
+#guide .stepCard>h3{margin:0 0 12px}
+#guide .stepCard>p:first-of-type{margin-top:0}
+#guide .stepCard>ol:last-child,#guide .stepCard>p:last-child{margin-bottom:0}
+#guide .stepCard .setupChoices,#guide .stepCard .scheduleTimes{background:var(--bg)}
+#guide .stepCard .extra{margin-top:16px}
+#guide .stepCard>.extra:last-child>summary{padding-bottom:2px}
+#guide .stepCard>.extra:last-child[open]{padding-bottom:0}
+#guide .guideExtras{padding:4px 26px;margin-top:24px}
+#guide .guideExtras>.extra{margin-top:0}
+#guide .guideExtras>.extra:first-child{border-top:0}
+#guide .guideExtras>.extra:last-child>summary{padding-bottom:15px}
+#guide .guideExtras>.extra:last-child[open]{padding-bottom:14px}
+#guide .guideExtras .tableWrap{background:var(--bg)}
+@media(max-width:540px){
+ .stepCard{border-radius:20px;padding:20px 18px;margin:16px 0}
+ #guide .guideExtras{padding:4px 18px}
+}
