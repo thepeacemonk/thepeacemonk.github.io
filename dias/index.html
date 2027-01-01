@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dias — Seu ano na tela bloqueada</title>
+<meta name="description" content="Crie seu wallpaper anual para iPhone com datas especiais e progresso diário. Gratuito, sem cadastro.">
+<link rel="stylesheet" href="style.css">
+<header><strong><i></i> Dias</strong><a href="#guia">Como instalar ↘</a></header>
+<main>
+<section class="stage">
+<div class="phone"><canvas id="art" width="1170" height="2532"></canvas><div id="clock"><small id="dateText"></small><b id="time"></b></div></div>
+<div id="hours"><button>08h</button><button>16h</button><button>22h</button></div>
+<input id="day" aria-label="Simular dia do ano" type="range" min="1">
+</section>
+<section class="editor">
+<h1>Seu ano, dia a dia<span>.</span></h1>
+<p>Um círculo por dia na tela bloqueada do iPhone. Veja o dia encher às 8h, 16h e 22h.</p>
+<div class="row"><label>Ano <select id="year"></select></label><label><input type="checkbox" checked id="footer"> Mostrar progresso</label></div>
+<h2>Aparência</h2>
+<div id="themes"></div><div id="colors"></div>
+<label class="row">Tamanho dos dias <input type="range" id="size" min="50" max="92"></label>
+<label class="row">Posição vertical <input type="range" id="position" min="28" max="44"></label>
+<hr>
+<div class="row"><h2>Datas especiais</h2><input aria-label="Mostrar datas especiais" id="special" type="checkbox" role="switch"></div>
+<div id="events"></div>
+<button id="add">＋ Adicionar data</button>
+<dialog id="modal"><form id="form"><h2 id="title"></h2>
+<label>Nome<input id="ename" required maxlength="42" placeholder="Meu aniversário"></label>
+<label>Data<input type="date" id="when" required></label>
+<fieldset><legend>Formato</legend><div id="shapes"></div></fieldset>
+<div class="row"><button type="button" id="cancel">Cancelar</button><button class="primary">Salvar</button></div></form></dialog>
+<button class="primary" id="download">Baixar wallpapers ↓</button>
+<div class="row"><button id="single">Salvar prévia PNG</button><button id="share">Copiar link do site</button></div>
+<small id="status" role="status">Suas datas ficam apenas neste navegador. O link abre o editor sem seus dados.</small>
+</section></main>
+<article id="guia"><h2>Como instalar no iPhone</h2>
+<p>Você só precisa dos apps Arquivos e Atalhos. O relógio da prévia é ilustrativo.</p>
+<ol><li><b>Extraia o pacote</b><p>A geração pode levar alguns minutos. Reserve espaço para mais de mil imagens. Baixe os wallpapers e toque no ZIP em Arquivos. Mova a pasta Dias-<em class="yr"></em> para “No Meu iPhone”. Cada dia tem três imagens. Depois de baixar, tudo funciona offline.</p></li>
+<li><b>Crie um atalho chamado Dias</b><p>Abra Atalhos, toque em + e adicione as ações abaixo, nesta ordem.</p>
+<ol><li><b>Data Atual</b></li><li><b>Formatar Data</b> — escolha Personalizado e digite <code>D-HH</code>. Use letras maiúsculas e, se disponível, a região Inglês (EUA).</li>
+<li><b>Obter Arquivo da Pasta</b> — selecione Dias-<em class="yr"></em>. No caminho, insira a variável “Data Formatada” e digite <code>.png</code> logo depois. Em 1º de janeiro às 8h o resultado é <code>1-08.png</code>.</li>
+<li><b>Definir Imagem de Fundo</b> — use o arquivo obtido e escolha a tela bloqueada de um papel de parede de fotos. Desative a pré-visualização e o recorte automático, se disponíveis.</li></ol></li>
+<li><b>Teste antes de automatizar</b><p>Substitua temporariamente o caminho por <code>1-08.png</code>, execute e permita o acesso. Depois restaure a variável e a extensão. A busca por hora só funciona durante as horas 08, 16 e 22.</p></li>
+<li><b>Crie três automações</b><p>Em Automação → + → Hora do Dia, escolha 08:00, diariamente, Executar Imediatamente e selecione Dias. Repita para 16:00 e 22:00. Às 22h o dia fica completo até a próxima atualização às 8h.</p></li></ol>
+<p>Ao mudar o ano ou o visual, gere um novo pacote e selecione a nova pasta no atalho. Confira as datas anuais, especialmente feriados móveis. Os nomes das ações podem variar conforme o iOS.</p>
+<footer>Ícones por <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenças</a></footer></article>
+<button id="peek">Ver prévia</button><script src="icons.js"></script><script src="fflate.js"></script><script src="app.js"></script></html>
