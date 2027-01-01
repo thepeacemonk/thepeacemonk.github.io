@@ -205,3 +205,32 @@ for(const link of document.querySelectorAll('a[href="#guide"],a.toEditor')){
   scrollFrame=requestAnimationFrame(glide)
  })
 }
+
+// A light tick per 8px tape division, limited during fast swipes.
+function installTapeFeedback(){
+ if(typeof navigator.vibrate!=='function')return
+ let drag=null
+ const notch=(input,steps)=>Math.round((input.valueAsNumber-input.min)/(input.max-input.min)*steps)
+ for(const input of document.querySelectorAll('.tape input[type="range"]')){
+  input.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='touch'||!e.isPrimary)return
+   const steps=Math.max(1,Math.round((input.clientWidth-(input===day?18:34))/8))
+   drag={input,steps,id:e.pointerId,at:notch(input,steps),last:-Infinity}
+  })
+  input.addEventListener('input',()=>{
+   if(drag?.input!==input)return
+   const at=notch(input,drag.steps)
+   if(at===drag.at)return
+   drag.at=at
+   const time=performance.now()
+   if(time-drag.last<45)return
+   drag.last=time
+   navigator.vibrate(6)
+  })
+ }
+ const end=e=>{if(drag?.id===e.pointerId)drag=null}
+ window.addEventListener('pointerup',end,true)
+ window.addEventListener('pointercancel',end,true)
+ window.addEventListener('blur',()=>{drag=null})
+}
+installTapeFeedback()
