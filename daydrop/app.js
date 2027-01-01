@@ -7,9 +7,13 @@ const themes={
  Petal:['#ffebed','#702541','#ef436e','#e4bcc8']
 }
 const names=['Heart','Star','Cake','Gift','Sun','Moon','Flag','Crown']
-let s={year:current,colors:[...themes.Ember],size:72,position:31,footer:true,special:true,
+let s={year:current,colors:[...themes.Ember],size:60,position:31,margin:13,footer:true,special:true,
  events:[['New Year’s Day','01-01',1,true],['Christmas','12-25',3,true]]}
-try{Object.assign(s,JSON.parse(localStorage.getItem('dias-v1')))}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem('dias-v1'))
+ Object.assign(s,saved)
+ if(saved?.margin==null&&s.size===72)s.size=60
+}catch{}
 for(const e of s.events){
  if(e[0]==='Ano Novo'&&e[1]==='01-01')e[0]='New Year’s Day'
  if(e[0]==='Natal'&&e[1]==='12-25')e[0]='Christmas'
@@ -65,29 +69,39 @@ async function iconMask(svg){
   return [c,l-(d-w)/2,t-(d-h)/2,d,d]
 }
 const ready=Promise.all(icons.map(async(svg,i)=>masks.set(i,await iconMask(svg))))
+// The renderer, incremental PNG bands and date sample share pixel boundaries.
+function gridLayout(){
+ const {width,height}=art
+ const step=Math.round(width*(1-2*s.margin/100)/18)
+ const top=Math.round(height*s.position/100)
+ const first=top-Math.floor(step/2),footerY=first+21*step
+ return {width,height,step,top,first,footerY,footerHeight:112,
+  x:n=>Math.round(width/2+((n-1)%18-8.5)*step),
+  y:n=>top+Math.floor((n-1)/18)*step}
+}
 function draw(n,k,ctx=art.getContext("2d"),variant=s.variant,incremental=false){
  const [bg,done,accent,future]=paletteFor(variant)
  const partial=incremental&&(n>1||k>0)
- const top=Math.round(25.32*s.position)
+ const grid=gridLayout(),{width,height,step,footerY,footerHeight}=grid
  if(partial){
   ctx.save();ctx.beginPath()
-  ctx.rect(585+((n-1)%18-8.5)*56-28,top+Math.floor((n-1)/18)*56-28,56,56)
-  if(s.footer)ctx.rect(0,top+1148,1170,96)
+  ctx.rect(grid.x(n)-Math.floor(step/2),grid.y(n)-Math.floor(step/2),step,step)
+  if(s.footer)ctx.rect(0,footerY,width,footerHeight)
   ctx.clip()
  }
- ctx.clearRect(0,0,1170,2532)
- const total=+day.max,step=56,d=2*Math.round(step*s.size/200)
+ ctx.clearRect(0,0,width,height)
+ const total=+day.max,d=2*Math.round(step*s.size/200)
  const map=new Map()
  if(s.special||draft)for(const e of s.events)if(e[3]&&valid(e)&&e!==draft?.original&&masks.has(e[2]))map.set(index(e[1]),masks.get(e[2]))
  if(draft?.mask)map.set(index(draft.md),draft.mask)
  for(let i=partial?n:1;i<=(partial?n:total);i++){
-  const x=585+((i-1)%18-8.5)*step,y=top+Math.floor((i-1)/18)*step
+  const x=grid.x(i),y=grid.y(i)
   const color=i<n||i===n&&k===2?done:future
   ctx.save()
   if(map.has(i)){
    // Color the alpha mask on a transparent tile.
    ctx.clearRect(x-d/2,y-d/2,d,d)
-   ctx.drawImage(...map.get(i),x-d/2,y-d/2,d,d)
+   ctx.imageSmoothingQuality="high";ctx.drawImage(...map.get(i),x-d/2,y-d/2,d,d)
    ctx.beginPath();ctx.rect(x-d/2,y-d/2,d,d);ctx.clip()
    ctx.globalCompositeOperation='source-atop'
   }else{
@@ -103,15 +117,15 @@ function draw(n,k,ctx=art.getContext("2d"),variant=s.variant,incremental=false){
  ctx.globalCompositeOperation='destination-over'
  if(photo.image){
   ctx.fillStyle=variant==='Dark'?'rgba(0,0,0,.46)':'rgba(255,255,255,.22)'
-  ctx.fillRect(0,0,1170,2532)
+  ctx.fillRect(0,0,width,height)
   ctx.drawImage(photo.layer,0,0)
  }
- ctx.fillStyle=bg;ctx.fillRect(0,0,1170,2532)
+ ctx.fillStyle=bg;ctx.fillRect(0,0,width,height)
  ctx.globalCompositeOperation='source-over'
  if(s.footer){
-  ctx.textAlign='center';ctx.font='500 34px system-ui';ctx.fillStyle=done
+  ctx.textAlign='center';ctx.font='500 44px system-ui';ctx.fillStyle=done
   const left=total-n
-  ctx.fillText(left+' '+(left===1?'day left':'days left')+'    ·    '+((n-1+(k+1)/3)*100/total).toFixed(1)+'%',585,top+1210)
+  ctx.fillText(left+' '+(left===1?'day left':'days left')+'    ·    '+((n-1+(k+1)/3)*100/total).toFixed(1)+'%',width/2,footerY+76)
  }
  if(partial)ctx.restore()
 }
@@ -204,7 +218,7 @@ function save(blob,name){
 $('share').onclick=async()=>{
  try{await navigator.clipboard.writeText(document.querySelector('link[rel=canonical]').href);$('status').textContent='Link copied!'}catch{prompt('Copy link',document.querySelector('link[rel=canonical]').href)}
 }
-const encode=(canvas=art,type="image/png")=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),type,.86))
+const encode=(canvas=art,type="image/png")=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),type,.92))
 $('single').onclick=async()=>{await customReady;save(await encode(),day.value+'-'+hours[stage]+'.png')}
 $('download').onclick=async()=>{
  const retry=$('retry')

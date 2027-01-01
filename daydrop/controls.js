@@ -152,7 +152,7 @@ function updateTape(input){
   track.style.width='calc('+f*100+'% + '+(1-f)*diameter+'px)'
   track.style.setProperty('--speed',1.2-f+'s')
 }
-for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['position','Vertical position',28,44,31]]){
+for(const [key,title,min,max,initial] of [['size','Dot size',50,92,60],['margin','Side margins',3,22,13],['position','Vertical position',28,44,31]]){
  const row=document.createElement('div')
  row.innerHTML='<div class="row"><label for="'+key+'">'+title+'</label><output></output><button aria-label="Reset '+title.toLowerCase()+'">↺ Reset</button></div><div class="tape"><div></div><input type="range" id="'+key+'" min="'+min+'" max="'+max+'"></div>'
  $('sliders').append(row)

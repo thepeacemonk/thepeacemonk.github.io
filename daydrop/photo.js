@@ -11,7 +11,8 @@ function renderPhoto(){
  if(!photo.image)return
  const [w,h]=crop(),{width:W,height:H}=art
  const g=photo.layer.getContext('2d')
- const radius=photo.blur*.65
+ g.imageSmoothingQuality="high"
+ const radius=photo.blur*.87
  g.clearRect(0,0,W,H)
  // Extend the edges before filtering to avoid transparent borders.
  const pad=Math.ceil(radius*3)

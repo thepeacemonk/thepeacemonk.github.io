@@ -19,7 +19,7 @@ function bandEncoder(ctx){
  const header=new Uint8Array(13),v=new DataView(header.buffer)
  v.setUint32(0,width);v.setUint32(4,height);header.set([8,6],8)
  const ihdr=chunk('IHDR',header),end=chunk('IEND',new Uint8Array())
- const first=Math.round(25.32*s.position)-28
+ const {first,step,footerY,footerHeight}=gridLayout()
  const bands=[]
  let gridIndex
  function band(y,h){
@@ -46,9 +46,9 @@ function bandEncoder(ctx){
    const ranges=[]
    for(let y=0;y<first;y+=180)ranges.push([y,Math.min(180,first-y)])
    gridIndex=ranges.length
-   for(let i=0;i<21;i++)ranges.push([first+i*56,56])
-   ranges.push([first+1176,96])
-   for(let y=first+1272;y<height;y+=180)ranges.push([y,Math.min(180,height-y)])
+   for(let i=0;i<21;i++)ranges.push([first+i*step,step])
+   ranges.push([footerY,footerHeight])
+   for(let y=footerY+footerHeight;y<height;y+=180)ranges.push([y,Math.min(180,height-y)])
    let start=performance.now()
    for(const [y,h] of ranges){
     bands.push(band(y,h))
@@ -58,8 +58,8 @@ function bandEncoder(ctx){
     }
    }
   }else{
-   bands[row+gridIndex]=band(first+row*56,56)
-   if(s.footer)bands[gridIndex+21]=band(first+1176,96)
+   bands[row+gridIndex]=band(first+row*step,step)
+   if(s.footer)bands[gridIndex+21]=band(footerY,footerHeight)
   }
   let a=1,b=0,len=11
   for(const block of bands){

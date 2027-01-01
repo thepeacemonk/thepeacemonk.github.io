@@ -69,8 +69,8 @@ function live(){
  const n=index(draft.md)
  day.value=n;preview()
  $('selectedDay').textContent=fmt.format(new Date(iso(n)))
- const x=585+((n-1)%18-8.5)*56,y=Math.round(25.32*s.position)+Math.floor((n-1)/18)*56
- $('sample').getContext('2d').drawImage(art,x-84,y-28,168,56,0,0,168,56)
+ const grid=gridLayout(),{step}=grid
+ $('sample').getContext('2d').drawImage(art,grid.x(n)-1.5*step,grid.y(n)-step/2,3*step,step,0,0,168,56)
  const error=occupied(draft.md)?'This day already has an event. Choose another date.':draft.error
  $('issue').textContent=error||''
  $('saveDate').disabled=!!error||!draft.mask
