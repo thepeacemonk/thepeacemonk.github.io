@@ -7,7 +7,7 @@ const themes={
  Petal:['#ffebed','#702541','#ef436e','#e4bcc8']
 }
 const names=['Heart','Star','Cake','Gift','Sun','Moon','Flag','Crown']
-let s={year:current,colors:[...themes.Ember],size:60,position:31,margin:13,footer:true,special:true,
+let s={year:current,device:'default',colors:[...themes.Ember],size:60,position:31,margin:13,footer:true,special:true,
  events:[['New Year’s Day','01-01',1,true],['Christmas','12-25',3,true]]}
 try{
  const saved=JSON.parse(localStorage.getItem('dias-v1'))
@@ -71,11 +71,13 @@ async function iconMask(svg){
 const ready=Promise.all(icons.map(async(svg,i)=>masks.set(i,await iconMask(svg))))
 // The renderer, incremental PNG bands and date sample share pixel boundaries.
 function gridLayout(){
- const {width,height}=art
+ const {width,height}=art,scale=width/1560
  const step=Math.round(width*(1-2*s.margin/100)/18)
  const top=Math.round(height*s.position/100)
- const first=top-Math.floor(step/2),footerY=first+21*step
- return {width,height,step,top,first,footerY,footerHeight:112,
+ const first=top-Math.floor(step/2)
+ const footerHeight=Math.round(112*scale)
+ const footerY=Math.min(first+21*step,height-footerHeight)
+ return {width,height,scale,step,top,first,footerY,footerHeight,
   x:n=>Math.round(width/2+((n-1)%18-8.5)*step),
   y:n=>top+Math.floor((n-1)/18)*step}
 }
@@ -123,9 +125,9 @@ function draw(n,k,ctx=art.getContext("2d"),variant=s.variant,incremental=false){
  ctx.fillStyle=bg;ctx.fillRect(0,0,width,height)
  ctx.globalCompositeOperation='source-over'
  if(s.footer){
-  ctx.textAlign='center';ctx.font='500 44px system-ui';ctx.fillStyle=done
+  ctx.textAlign='center';ctx.font=`500 ${Math.round(44*grid.scale)}px system-ui`;ctx.fillStyle=done
   const left=total-n
-  ctx.fillText(left+' '+(left===1?'day left':'days left')+'    ·    '+((n-1+(k+1)/3)*100/total).toFixed(1)+'%',width/2,footerY+76)
+  ctx.fillText(left+' '+(left===1?'day left':'days left')+'    ·    '+((n-1+(k+1)/3)*100/total).toFixed(1)+'%',width/2,footerY+Math.round(76*grid.scale))
  }
  if(partial)ctx.restore()
 }
@@ -147,7 +149,7 @@ function preview(){
  $('hours').style.setProperty('--slot',stage)
  Array.from($('hours').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(stage===i)))
  draw(+day.value,stage)
- if(photo.image)$('thumb').getContext("2d").drawImage(art,0,0,234,506)
+ if(photo.image){const t=$('thumb');t.getContext("2d").drawImage(art,0,0,t.width,t.height)}
 }
 function refresh(){
  day.max=index('12-31')
@@ -187,6 +189,7 @@ function refresh(){
  }
  syncAppearance()
  syncColors()
+ if(typeof syncDevice==='function')syncDevice()
  persist()
  customReady.then(preview)
 }

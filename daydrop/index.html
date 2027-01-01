@@ -19,14 +19,23 @@
 <meta name="twitter:description" content="Create a custom iPhone wallpaper that fills one dot each day. Choose your colors, mark special dates, and update it with Shortcuts.">
 <meta name="twitter:image" content="https://thepeacemonk.github.io/daydrop/social.png">
 <meta name="twitter:image:alt" content="Daydrop — A year in drops. An iPhone lock screen shows a grid of white and gray days, with today partly filled in orange.">
-<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=29"></head>
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg?v=2"><link rel="stylesheet" href="style.css?v=30"></head>
 <body id="top">
 <header tabindex="-1"><strong><i></i> Daydrop</strong><a class="coffee" href="https://buymeacoffee.com/peacemonk" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 9h1.5a3 3 0 0 1 0 6H17M7 3v2m5-2v2"/></svg><span>Buy me a coffee</span></a>
 <a href="#guide">iPhone setup ↓</a>
 <button id="modeSwitch" role="switch" aria-label="Dark mode" title="Switch light and dark mode"><span></span></button></header>
 <main>
 <section class="stage">
-<div class="phone"><canvas id="art" width="1560" height="3376"></canvas><div id="clock"><small id="dateText"></small><b id="time"></b></div></div>
+<div id="phoneShell" class="phoneShell" data-cutout="island" data-device="default">
+<span class="hw hw-action" aria-hidden="true"></span>
+<span class="hw hw-vol-up" aria-hidden="true"></span>
+<span class="hw hw-vol-dn" aria-hidden="true"></span>
+<span class="hw hw-power" aria-hidden="true"></span>
+<span class="se-top" aria-hidden="true"></span>
+<div class="phone"><canvas id="art" width="1560" height="3376"></canvas><span class="cutout" aria-hidden="true"></span><div id="clock"><small id="dateText"></small><b id="time"></b></div><span class="homeBar" aria-hidden="true"></span></div>
+<span class="se-home" aria-hidden="true"></span>
+</div>
+<small id="previewDevice" class="previewDevice"></small>
 <div class="previewControls">
 <div id="hours" role="group" aria-label="Preview time">
 <button title="8 AM" aria-label="8 AM"><svg viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 1 1 12 0M12 3v4m-3-2 3-3 3 3M3 9l2 2m16-2-2 2"/></svg><span>8 AM</span></button>
@@ -39,11 +48,18 @@
 <h1>A year in drops<span style="color:var(--accent)">.</span></h1>
 <div class="row"><b>Year</b><div id="boxes"><input id="year" inputmode="numeric" maxlength="4" aria-label="Four-digit year" autocomplete="off"><span></span><span></span><span></span><span></span></div></div>
 <label class="row">Show progress <input type="checkbox" checked id="footer"></label>
+<div class="deviceBox" id="deviceBox">
+<div class="row deviceHead"><label for="device"><b>iPhone model</b></label><a href="#sizeGuide" class="guideLink">Size guide ↓</a></div>
+<select id="device" name="device" aria-label="Choose your iPhone model"></select>
+<small id="deviceSpec" class="deviceSpec"></small>
+<small id="deviceNote" class="deviceNote"></small>
+<div class="row deviceFoot"><span id="deviceFit" class="fitBadge ok" role="status"></span><button type="button" id="applyDevice">Apply recommended</button></div>
+</div>
 <h2>Wallpaper appearance</h2>
 <div class="segment" id="appearance" role="group" aria-label="Wallpaper appearance"><button>Auto</button><button>Light</button><button>Dark</button></div>
 <div id="autoPanel" hidden>
 <div class="row"><b>Preview & edit</b><div class="segment" id="variant"><button>Light</button><button>Dark</button></div></div></div>
-<h2>Presets</h2><div id="themes"></div>
+<div class="row presetsHead"><h2>Presets</h2><button type="button" id="aiOpen" class="aiTrigger" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9Z"/></svg>Customize with ChatGPT</button></div><div id="themes"></div>
 <h2>Colors</h2><div id="colors"></div>
 <dialog id="picker"><div class="row"><b id="roleName"></b><button id="done">Done</button></div>
 <div id="palette"></div><div class="row"><label id="drop"><input type="color" aria-label="Custom color" id="custom"></label><input id="hex" maxlength="7" aria-label="Hex color"><button id="more">Custom</button></div></dialog>
@@ -81,6 +97,24 @@
 <button class="primary" id="download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span id="lattice" aria-hidden="true"><span style="animation-delay:0ms"></span><span style="animation-delay:108ms"></span><span style="animation-delay:216ms"></span><span style="animation-delay:756ms"></span><span style="animation-delay:0ms"></span><span style="animation-delay:324ms"></span><span style="animation-delay:648ms"></span><span style="animation-delay:540ms"></span><span style="animation-delay:432ms"></span></span><b id="downloadLabel">Download Daydrop</b><span id="elapsed"></span></button>
 <div class="exportTools"><button id="single"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM4 17l5-5 4 4 3-3 5 5M15 8h.01"/></svg>Save PNG</button><button id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 1 0-7l3-3a5 5 0 0 1 7 7l-2 2M14 10a5 5 0 0 1 0 7l-3 3a5 5 0 0 1-7-7l2-2"/></svg>Copy site link</button></div>
 <small id="status" role="status"></small>
+<dialog id="aiModal" closedby="any" aria-labelledby="aiTitle">
+<div class="dateHead"><h2 id="aiTitle">Customize with ChatGPT</h2><button type="button" id="aiClose" aria-label="Close">×</button></div>
+<p class="aiLead">Describe the look you want. Daydrop builds a prompt with your current setup and iPhone size, then lets you paste ChatGPT’s JSON right back in.</p>
+<label class="aiLabel" for="aiGoal">Style or goal</label>
+<input id="aiGoal" type="text" placeholder="e.g. minimalist autumn, matches dark titanium case" autocomplete="off" maxlength="240">
+<div id="aiChips" class="aiChips" role="group" aria-label="Quick style ideas"></div>
+<div class="aiActions">
+<button type="button" id="aiLaunch" class="primary">Open in ChatGPT ↗</button>
+<button type="button" id="aiCopy">Copy prompt</button>
+</div>
+<small class="aiPrivacy">Opens chatgpt.com in a new tab with your palette and layout numbers. Background photos are never shared.</small>
+<hr class="aiDivider">
+<label class="aiLabel" for="aiPaste">Paste ChatGPT’s JSON reply</label>
+<textarea id="aiPaste" placeholder='{"mode":"Dark","colors":["#121213","#f5f5f4","#ff762e","#3f3f46"],"size":62,"margin":12,"position":31,"footer":true}' spellcheck="false"></textarea>
+<div id="aiSwatches" class="aiSwatches" hidden aria-label="Suggested color palette"></div>
+<small id="aiStatus" class="aiStatus" role="status"></small>
+<div class="dateActions"><button type="button" id="aiApply" class="primary" disabled>Apply design</button></div>
+</dialog>
 </section></main>
 <article id="guide" tabindex="-1"><a href="./" class="toEditor">↑ Back to editor</a><h2>How to install on iPhone</h2>
 <p>One ZIP contains your wallpapers and the matching shortcut. Everything runs on your iPhone.</p>
@@ -128,6 +162,15 @@
 
 <p>Daydrop creates three wallpapers for each day of the year, one for 8 AM, 4 PM and 10 PM. At each update, Shortcuts picks the matching image from your phone. That’s why it works offline.</p>
 <p>Light and Dark each use one set. Auto includes both sets so Shortcuts can match your iPhone’s appearance. Leap years include February 29.</p>
+</details>
+<details class="extra" id="sizeGuide" open><summary>Recommended sizes by iPhone</summary>
+<p>Pick your iPhone to update the preview frame, export resolution, and recommended margin automatically.</p>
+<div class="tableWrap">
+<table class="sizeTable">
+<thead><tr><th>Model</th><th>Screen</th><th>Resolution</th><th>Ideal margin</th><th>Dots / Pos</th><th></th></tr></thead>
+<tbody id="sizeTableBody"></tbody>
+</table>
+</div>
 </details>
 <details class="extra" id="manual"><summary>Build the shortcut manually</summary>
 <p>This alternative uses exact hours. Follow all five steps instead of importing the shortcut.</p>
@@ -195,4 +238,4 @@
 <div class="packSummary" role="status"><b id="packYear"></b><small id="packMode"></small><small id="packMath"></small><b id="packCount"></b><output id="packSize">…</output></div>
 <a href="./" class="toEditor">↑ Back to editor</a></article>
 <footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
-<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js?v=29"></script><script src="dates.js?v=29"></script><script src="photo.js?v=29"></script><script src="export.js?v=29"></script><script src="controls.js?v=30"></script><script defer src="fflate.js"></script></body></html>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="devices.js?v=1"></script><script src="app.js?v=30"></script><script src="dates.js?v=29"></script><script src="photo.js?v=30"></script><script src="export.js?v=30"></script><script src="assistant.js?v=1"></script><script src="controls.js?v=31"></script><script defer src="fflate.js"></script></body></html>

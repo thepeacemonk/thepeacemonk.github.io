@@ -64,14 +64,14 @@ photoFile.onchange=async()=>{
  $('download').disabled=$('upload').disabled=true
  try{
   image.src=url;await image.decode();await ready
-  if(!photo.layer.width)photo.layer.width=art.width
+  if(!photo.layer.width||photo.layer.width!==art.width||photo.layer.height!==art.height){photo.layer.width=art.width;photo.layer.height=art.height}
   photo.image=image;photo.x=photo.y=.5
   photoUI()
  }catch{$('photoStatus').textContent='Unable to open this image. Try a JPG or PNG.'}
  finally{URL.revokeObjectURL(url);$('download').disabled=$('upload').disabled=false;resumeEstimate()}
 }
 $('removePhoto').onclick=()=>{
- cancelAnimationFrame(photoFrame);photoFrame=0;photo.image=null;photo.layer.width=0;thumb.width=234;photoUI()
+ cancelAnimationFrame(photoFrame);photoFrame=0;photo.image=null;photo.layer.width=0;thumb.width=234;thumb.height=Math.round(234*art.height/art.width);photoUI()
 }
 $('recenter').onclick=()=>{photo.x=photo.y=.5;renderPhoto()}
 for(const [key,title,min,max] of [['zoom','Zoom',100,300],['blur','Blur',0,100]]){

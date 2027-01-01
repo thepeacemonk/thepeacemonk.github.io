@@ -44,11 +44,16 @@ function bandEncoder(ctx){
   const row=Math.floor((n-1)/18)
   if(!bands.length){
    const ranges=[]
-   for(let y=0;y<first;y+=180)ranges.push([y,Math.min(180,first-y)])
+   const pushRange=(y,h,limit=height)=>{
+    const start=Math.max(0,y),end=Math.min(limit,y+h)
+    if(end>start)ranges.push([start,end-start])
+   }
+   for(let y=0;y<first;y+=180)pushRange(y,Math.min(180,first-y),footerY)
    gridIndex=ranges.length
-   for(let i=0;i<21;i++)ranges.push([first+i*step,step])
-   ranges.push([footerY,footerHeight])
-   for(let y=footerY+footerHeight;y<height;y+=180)ranges.push([y,Math.min(180,height-y)])
+   for(let i=0;i<21;i++)pushRange(first+i*step,step,footerY)
+   const footerIndex=ranges.length
+   pushRange(footerY,footerHeight)
+   for(let y=footerY+footerHeight;y<height;y+=180)pushRange(y,Math.min(180,height-y))
    let start=performance.now()
    for(const [y,h] of ranges){
     bands.push(band(y,h))
@@ -57,9 +62,11 @@ function bandEncoder(ctx){
      start=performance.now()
     }
    }
+   bands._footerIndex=footerIndex
   }else{
-   bands[row+gridIndex]=band(first+row*step,step)
-   if(s.footer)bands[gridIndex+21]=band(footerY,footerHeight)
+   const ry=first+row*step,rh=Math.min(step,footerY-ry)
+   if(rh>0&&row+gridIndex<bands._footerIndex)bands[row+gridIndex]=band(ry,rh)
+   if(s.footer&&bands[bands._footerIndex])bands[bands._footerIndex]=band(footerY,footerHeight)
   }
   let a=1,b=0,len=11
   for(const block of bands){

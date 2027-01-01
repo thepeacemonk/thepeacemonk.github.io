@@ -163,7 +163,7 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,60],['margin'
   row.querySelector('output').textContent=input.value+'%'
   updateTape(input)
  }
- input.oninput=()=>{update();schedulePreview(true)}
+ input.oninput=()=>{update();if(typeof syncDeviceStatus==='function')syncDeviceStatus();schedulePreview(true)}
  row.querySelector('button').onclick=()=>{input.value=initial;input.oninput()}
  update()
 }
@@ -226,13 +226,15 @@ let scrollFrame=0
 function stopGlide(){cancelAnimationFrame(scrollFrame)}
 for(const event of ['wheel','touchstart','pointerdown','keydown','popstate'])
  window.addEventListener(event,stopGlide,{passive:true})
-for(const link of document.querySelectorAll('a[href="#guide"],a.toEditor')){
+for(const link of document.querySelectorAll('a[href="#guide"],a[href="#sizeGuide"],a.toEditor')){
  link.addEventListener('click',event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return
   event.preventDefault()
   stopGlide()
-  const down=link.hash==='#guide'
-  const target=down?$('guide'):document.querySelector('header')
+  const targetId=link.hash==='#'?'':link.hash.slice(1)
+  const down=targetId==='guide'||targetId==='sizeGuide'
+  const target=down?$(targetId):document.querySelector('header')
+  if(targetId==='sizeGuide'&&target)target.open=true
   const start=scrollY
   const end=down?Math.min(document.documentElement.scrollHeight-innerHeight,start+target.getBoundingClientRect().top):0
   const duration=Math.min(860,360+Math.abs(end-start)*.26)
@@ -313,3 +315,7 @@ todayButton.onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateToday()})
 window.addEventListener('pageshow',updateToday)
 updateToday()
+populateDeviceUI()
+applyDeviceCanvas()
+syncDevice()
+setupAssistantUI()
