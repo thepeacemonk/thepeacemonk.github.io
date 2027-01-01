@@ -14,6 +14,28 @@ for(const e of s.events){
  if(e[0]==='Ano Novo'&&e[1]==='01-01')e[0]='New Year’s Day'
  if(e[0]==='Natal'&&e[1]==='12-25')e[0]='Christmas'
 }
+function tone(hex){
+ const [r,g,b]=hex.slice(1).match(/../g).map(h=>parseInt(h,16))
+ return r*.299+g*.587+b*.114>145?'Light':'Dark'
+}
+function counterpart(colors){
+ return colors.map((hex,i)=>{
+  if(i===2)return hex
+  const rgb=hex.slice(1).match(/../g).map(h=>parseInt(h,16))
+  const sum=Math.max(...rgb)+Math.min(...rgb)
+  return '#'+rgb.map(v=>(v+255-sum).toString(16).padStart(2,'0')).join('')
+ })
+}
+s.variant ||= tone(s.colors[0])
+s.mode ||= s.variant
+s.other ||= counterpart(s.colors)
+function paletteFor(variant){return variant===s.variant?s.colors:s.other}
+function switchVariant(variant){
+ if(variant!==s.variant){
+  const old=s.colors;s.colors=s.other;s.other=old
+  s.variant=variant
+ }
+}
 let stage=1, selection=0, editing=-1
 const day=$('day'),art=$('art'),ctx=art.getContext('2d'),hours=['08','16','22']
 const index=md=>1+(Date.parse(s.year+'-'+md+'T00:00:00Z')-Date.UTC(s.year,0,1))/86400000
@@ -41,8 +63,8 @@ async function loadIcons(){
  }
 }
 const ready=loadIcons()
-function draw(n,k,ctx=art.getContext("2d")){
- const [bg,done,accent,future]=s.colors
+function draw(n,k,ctx=art.getContext("2d"),variant=s.variant){
+ const [bg,done,accent,future]=paletteFor(variant)
  ctx.clearRect(0,0,1170,2532)
  const total=+day.max,step=56,d=2*Math.round(step*s.size/200)
  const map=new Map()
@@ -69,7 +91,11 @@ function draw(n,k,ctx=art.getContext("2d")){
   ctx.restore()
  }
  ctx.globalCompositeOperation='destination-over'
- if(photo.image)ctx.drawImage(photo.layer,0,0)
+ if(photo.image){
+  ctx.fillStyle=variant==='Dark'?'rgba(0,0,0,.46)':'rgba(255,255,255,.22)'
+  ctx.fillRect(0,0,1170,2532)
+  ctx.drawImage(photo.layer,0,0)
+ }
  ctx.fillStyle=bg;ctx.fillRect(0,0,1170,2532)
  ctx.globalCompositeOperation='source-over'
  if(s.footer){
@@ -108,6 +134,7 @@ function refresh(){
   remove.onclick=()=>{if(confirm('Delete '+e[0]+'?')){s.events.splice(s.events.indexOf(e),1);refresh()}}
   row.append(remove);$('events').append(row)
  }
+ syncAppearance()
  syncColors()
  persist()
  ready.then(preview)
@@ -169,17 +196,23 @@ $('download').onclick=async()=>{
   await ready
   const output=art.cloneNode(), render=output.getContext("2d")
   const chunks=[]
+  const variants=s.mode==='Auto'?['Light','Dark']:[s.mode]
+  let completed=0,buffer=[],bytes=0
+  function flush(){
+   if(buffer.length)chunks.push(new Blob(buffer))
+   buffer=[];bytes=0
+  }
   let error
-  const zip=new fflate.Zip((err,data)=>{if(err)error=err;else chunks.push(data)})
-  for(let n=1;n<=+day.max;n++)for(let k=0;k<3;k++){
-   draw(n,k,render)
-   const path=folder+'/'+n+'-'+hours[k]
+  const zip=new fflate.Zip((err,data)=>{if(err)error=err;else{buffer.push(data);bytes+=data.length;if(bytes>4194304)flush()}})
+  for(const variant of variants)for(let n=1;n<=+day.max;n++)for(let k=0;k<3;k++){
+   draw(n,k,render,variant)
+   const path=folder+'/'+(variants.length===2?variant+'/':'')+n+'-'+hours[k]
    const file=photo.image?new fflate.ZipPassThrough(path+'.jpg'):new fflate.ZipDeflate(path+'.png',{level:4})
    zip.add(file);file.push(new Uint8Array(await (await encode(output,photo.image?"image/jpeg":"image/png")).arrayBuffer()),true)
    if(error)throw error
-   btn.textContent='Generating · '+Math.floor(((n-1)*3+k+1)*100/(day.max*3))+'%'
+   btn.textContent='Generating · '+Math.floor(++completed*100/(day.max*3*variants.length))+'%'
   }
-  zip.end();if(error)throw error
+  zip.end();if(error)throw error;flush()
   const blob=new Blob(chunks,{type:'application/zip'})
   save(blob,folder+'.zip')
   $('status').textContent='Pack ready · '+(blob.size/1e6).toFixed(1)+' MB. Follow the instructions below.'

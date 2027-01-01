@@ -122,3 +122,8 @@ body:has(#photoPanel:not([hidden])) #art{cursor:grab;touch-action:none}
 #photoPanel{margin:15px 0 26px}
 #photoPanel>small{display:block;margin-top:12px}
 .ext{color:inherit}
+.segment{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:16px}
+.segment button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:550}
+.segment button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0001}
+#autoPanel small{display:block;margin:10px 0}
+#variant button{font-size:13px;padding:7px 13px}

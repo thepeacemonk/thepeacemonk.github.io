@@ -56,7 +56,12 @@ for(const key of ['special','footer']){
  el.onchange=()=>{s[key]=el.checked;refresh()}
 }
 for(const [name,palette] of Object.entries(themes)){
- const b=button('themes','',()=>{s.preset=name;s.colors=[...palette];syncColors();persist();preview()})
+ const b=button('themes','',()=>{s.preset=name
+  const alternate=counterpart(palette)
+  const native=tone(palette[0])===s.variant
+  s.colors=native?[...palette]:alternate
+  s.other=native?alternate:[...palette]
+  syncColors();persist();preview()})
  b.title=b.ariaLabel=name
  b.style.backgroundColor=palette[0];b.style.color=palette[1]
  const grid=document.createElement('div')
@@ -79,6 +84,14 @@ roles.forEach((role,i)=>{
 function syncColors(){
  Array.from($('themes').children).forEach(b=>{
   b.setAttribute('aria-pressed',String(s.preset?b.title===s.preset:String(themes[b.title])===String(s.colors)))
+  if(b.dataset.variant===s.variant)return
+  b.dataset.variant=s.variant
+  const base=themes[b.title]
+  const palette=tone(base[0])===s.variant?base:counterpart(base)
+  b.style.backgroundColor=palette[0];b.style.color=palette[1]
+  Array.from(b.firstChild.children).forEach((dot,i)=>{
+   dot.style.background=i===67?'linear-gradient('+palette[3]+' 34%,'+palette[2]+' 34%)':palette[i<67?1:3]
+  })
  })
  Array.from($('colors').children).forEach((b,i)=>{
   b.style.setProperty('--color',s.colors[i]);b.title=s.colors[i]
@@ -124,6 +137,30 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['positio
  update()
 }
 updateTape($("zoom"));updateTape($("blur"))
+const deviceAppearance=matchMedia('(prefers-color-scheme: dark)')
+function followDevice(){
+ if(s.mode==='Auto'&&!$('download').disabled){
+  switchVariant(deviceAppearance.matches?'Dark':'Light')
+  refresh()
+ }
+}
+deviceAppearance.addEventListener('change',followDevice)
+if(s.mode==='Auto')switchVariant(deviceAppearance.matches?'Dark':'Light')
+function syncAppearance(){
+ const auto=s.mode==='Auto'
+ for(const id of ['autoPanel','autoStep','autoPath'])$(id).hidden=!auto
+ $('fileCount').textContent=(day.max*(auto?6:3)).toLocaleString('en-US')
+ for(const el of document.querySelectorAll('.prefix'))el.textContent=auto?'Dark/':''
+ for(const id of ['appearance','variant'])for(const b of $(id).children){
+  b.setAttribute('aria-pressed',String(b.textContent===(id==='appearance'?s.mode:s.variant)))
+ }
+}
+for(const b of $('appearance').children)b.onclick=()=>{
+ s.mode=b.textContent
+ switchVariant(s.mode==='Auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'Dark':'Light'):s.mode)
+ refresh()
+}
+for(const b of $('variant').children)b.onclick=()=>{switchVariant(b.textContent);refresh()}
 year.value=s.year;typeYear()
 matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
  try{if(!localStorage.getItem('daydrop-mode')){desiredDark=e.matches;transitionTheme()}}catch{}
