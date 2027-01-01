@@ -126,7 +126,7 @@ let estimateRevision=0,estimateTimer,estimating=false,estimateNeeded=true,nearGu
 function scheduleEstimate(){
  estimateRevision++
  estimateNeeded=true
- $('sizeTitle').textContent='Estimated ZIP size'
+ sizeLabel.title='Estimated ZIP size'
  sizeLabel.textContent='…'
  resumeEstimate()
 }
@@ -139,7 +139,7 @@ function showActualSize(bytes){
  estimateRevision++
  estimateNeeded=false
  clearTimeout(estimateTimer)
- $('sizeTitle').textContent='ZIP size'
+ sizeLabel.title='ZIP size'
  sizeLabel.textContent=(bytes/1e6).toFixed(1)+' MB'
 }
 new IntersectionObserver(([entry])=>{
@@ -170,11 +170,11 @@ async function estimatePack(){
   if(stopped())return
   estimateNeeded=false
   const mb=total*count/(variants.length*hours.length)/1e6
-  sizeLabel.textContent=Math.round(mb).toLocaleString('en-US')+' MB'
+  sizeLabel.textContent='≈ '+Math.round(mb).toLocaleString('en-US')+' MB'
  }catch{
   if(revision===estimateRevision){
    estimateNeeded=false
-   sizeLabel.textContent='Available after download'
+   sizeLabel.textContent='—'
   }
  }finally{
   canvas.width=canvas.height=0
