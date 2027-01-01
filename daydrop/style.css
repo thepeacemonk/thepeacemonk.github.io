@@ -225,3 +225,12 @@ header{gap:10px}
 #packSize{font-weight:550}
 @media(max-width:690px){#packMath{display:none}}
 @media(max-width:420px){.packSummary{gap:5px;padding:10px 12px;font-size:clamp(11px,3.2vw,13px)}#packMode,#packCount{padding-right:7px;margin-right:2px}}
+#modal[open]{animation:none}
+#modal[open]::backdrop{animation:dateBackdrop .24s ease-out both}
+#modal[open].closing::backdrop{animation:dateBackdrop .18s ease-in reverse both}
+@keyframes dateBackdrop{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#modal[open]::backdrop{animation:none}}
+#modeSwitch,#modeSwitch span{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#modeSwitch{appearance:none;-webkit-appearance:none;border-radius:999px;outline:none;box-shadow:none;background:transparent}
+#modeSwitch span{pointer-events:none}
+#modeSwitch:focus-visible span{outline:2px solid var(--ink);outline-offset:3px}

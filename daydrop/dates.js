@@ -105,6 +105,7 @@ $('paste').onclick=()=>{updateIcon(true);code.focus()}
 code.oninput=()=>updateIcon(true)
 async function openForm(i){
  await customReady
+ if(modal.open)return
  editing=i
  const original=s.events[i]
  draft={original,previous:day.value,md:original&&valid(original)?original[1]:iso(+day.value).slice(5)}
@@ -120,22 +121,47 @@ async function openForm(i){
  month.value=+draft.md.slice(0,2)-1
  calendar();updateIcon(custom)
  modal.showModal();modal.scrollTop=0
+ if(!reduced.matches)modal.animate([
+  {opacity:0,transform:'translateY(18px) scale(.94)'},
+  {opacity:1,transform:'translateY(-2px) scale(1.008)',offset:.69},
+  {opacity:1,transform:'none'}
+ ],{duration:340,easing:'cubic-bezier(.22,.8,.32,1)'})
+}
+async function closeDate(saved){
+ if(!modal.open||modal.classList.contains('closing'))return
+ revision++
+ modal.classList.add('closing')
+ $('form').inert=true
+ if(!reduced.matches){
+  const exit=modal.animate([
+   {opacity:0,transform:'translateY(12px) scale(.96)'}
+  ],{duration:180,easing:'cubic-bezier(.4,0,.8,.5)',fill:'forwards'})
+  await exit.finished.catch(()=>{})
+  exit.cancel()
+ }
+ if(!saved)day.value=draft.previous
+ draft=null
+ modal.close()
+ modal.classList.remove('closing')
+ $('form').inert=false
+ if(saved)refresh()
+ else{preview();resumeEstimate()}
 }
 function dismiss(){
- revision++;day.value=draft.previous;draft=null;modal.close();preview();resumeEstimate()
+ closeDate(false)
 }
 modal.oncancel=e=>{e.preventDefault();dismiss()}
 $('cancel').onclick=dismiss
 $('add').onclick=()=>openForm(-1)
 $('form').onsubmit=e=>{
  e.preventDefault()
- if(!draft.mask||occupied(draft.md))return
+ if(!draft?.mask||modal.classList.contains("closing")||occupied(draft.md))return
  const item=[$('ename').value.trim()||'Special date',draft.md,draft.icon,true]
  const old=draft.original?.[2]
  if(typeof draft.icon==='string')masks.set(draft.icon,draft.mask)
  s.events[editing<0?s.events.length:editing]=item
  if(typeof old==='string'&&!s.events.some(e=>e[2]===old))masks.delete(old)
- s.special=true;revision++;draft=null;modal.close();refresh()
+ s.special=true;closeDate(true)
 }
 
 // Spring Dropdown adapted from DesignBookmark for the calendar.
