@@ -6,6 +6,7 @@ function crop(){
  return [photo.image.naturalWidth*scale,photo.image.naturalHeight*scale]
 }
 function renderPhoto(){
+ photoFrame=0
  if(!photo.image)return
  const [w,h]=crop(),{width:W,height:H}=art
  const g=photo.layer.getContext('2d')
@@ -32,7 +33,7 @@ function renderPhoto(){
    const tiny=document.createElement('canvas')
    tiny.width=Math.ceil(W/(radius*1.6));tiny.height=Math.ceil(H/(radius*1.6))
    tiny.getContext('2d').drawImage(scratch,pad*factor,pad*factor,W*factor,H*factor,0,0,tiny.width,tiny.height)
-   g.drawImage(tiny,0,0,W,H)
+   g.drawImage(tiny,0,0,W,H);tiny.width=0
   }
   scratch.width=0
  }
@@ -60,13 +61,14 @@ photoFile.onchange=async()=>{
  $('download').disabled=$('upload').disabled=true
  try{
   image.src=url;await image.decode();await ready
+  if(!photo.layer.width)photo.layer.width=art.width
   photo.image=image;photo.x=photo.y=.5
   photoUI()
  }catch{$('photoStatus').textContent='Unable to open this image. Try a JPG or PNG.'}
  finally{URL.revokeObjectURL(url);$('download').disabled=$('upload').disabled=false}
 }
 $('removePhoto').onclick=()=>{
- photo.image=null;photo.layer.width=art.width;thumb.width=234;photoUI()
+ cancelAnimationFrame(photoFrame);photoFrame=0;photo.image=null;photo.layer.width=0;thumb.width=234;photoUI()
 }
 $('recenter').onclick=()=>{photo.x=photo.y=.5;renderPhoto()}
 for(const [key,title,min,max] of [['zoom','Zoom',100,300],['blur','Blur',0,100]]){

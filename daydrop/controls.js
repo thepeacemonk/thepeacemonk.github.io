@@ -101,7 +101,8 @@ function syncColors(){
  Array.from($('palette').children).forEach(b=>b.ariaPressed=String(b.title===value))
 }
 function paint(value){
- s.colors[active]=value.toLowerCase();syncColors();persist();preview()
+ if(s.colors[active]===value.toLowerCase())return
+ s.colors[active]=value.toLowerCase();syncColors();schedulePreview(true)
 }
 for(const color of ['#ffffff','#edece8','#a2a2a2','#505050','#282828','#121213','#ffbdb1','#ff762e','#f4cc52','#cff863','#60d7a2','#51dfce','#f1557c','#b564db','#a398ff','#739cff','#3654ac','#173047']){
  const b=button('palette','',()=>paint(color));b.style.background=color;b.title=b.ariaLabel=color
@@ -132,7 +133,7 @@ for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['positio
   row.querySelector('output').textContent=input.value+'%'
   updateTape(input)
  }
- input.oninput=()=>{update();persist();preview()}
+ input.oninput=()=>{update();schedulePreview(true)}
  row.querySelector('button').onclick=()=>{input.value=initial;input.oninput()}
  update()
 }
@@ -177,7 +178,7 @@ let scrollFrame=0
 function stopGlide(){cancelAnimationFrame(scrollFrame)}
 for(const event of ['wheel','touchstart','pointerdown','keydown','popstate'])
  window.addEventListener(event,stopGlide,{passive:true})
-for(const link of document.querySelectorAll('a[href="#guide"],a[href="#top"]')){
+for(const link of document.querySelectorAll('a[href="#guide"],a.toEditor')){
  link.addEventListener('click',event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return
   event.preventDefault()
@@ -188,7 +189,7 @@ for(const link of document.querySelectorAll('a[href="#guide"],a[href="#top"]')){
   const end=down?Math.min(document.documentElement.scrollHeight-innerHeight,start+target.getBoundingClientRect().top):0
   const duration=Math.min(860,360+Math.abs(end-start)*.26)
   const began=performance.now()
-  if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname)
   function glide(now){
    const t=reduced.matches?1:Math.min(1,Math.max(0,(now-began)/duration))
    const eased=t*t*t*(10+t*(-15+6*t))

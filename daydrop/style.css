@@ -207,3 +207,14 @@ header{gap:10px}
 #monthMenu [aria-selected=true] path{stroke-dashoffset:0}
 .monthHover{position:absolute;top:0;left:6px;right:6px;height:38px;border-radius:12px;background:var(--soft);transition:transform .3s cubic-bezier(.22,1.18,.34,1)}
 @media(max-width:360px){#monthTrigger{width:108px;font-size:13px}}
+#download[data-state] svg,#lattice,#elapsed:empty{display:none}
+#download[data-state] #lattice{display:grid;grid-template-columns:repeat(3,7px);gap:2px;color:inherit}
+#lattice span{width:7px;height:7px;background:currentColor;color:inherit;opacity:.15;border-radius:50%}
+#download[data-state=working] #lattice span:not(:nth-child(5)){animation:lattice-on 864ms cubic-bezier(.77,0,.175,1) infinite}
+#download[data-state=working] #lattice span:nth-child(5){visibility:hidden}
+@keyframes lattice-on{0%,62%,100%{opacity:.15}18%,42%{opacity:1}}
+#download[data-state=done] #lattice span:is(:nth-child(3),:nth-child(4),:nth-child(6),:nth-child(8)){background:#22c55e;opacity:1}
+#download[data-state=error] #lattice span:nth-child(odd){background:#ef4444;opacity:1}
+#elapsed{font-size:13px;color:inherit;opacity:.72}
+#download[data-state]{font-variant-numeric:tabular-nums;gap:10px}
+@media(max-width:370px){#download[data-state]{font-size:13px;padding:10px;gap:7px}}
