@@ -113,7 +113,7 @@ function loader(state){
  }else{
   label.textContent=state==='done'?'Ready in':'Failed after'
   $('elapsed').textContent=((performance.now()-started)/1000).toFixed(1)+'s'
-  loaderReset=setTimeout(()=>{delete button.dataset.state;label.textContent='Download wallpapers';$('elapsed').textContent=''},2200)
+  loaderReset=setTimeout(()=>{delete button.dataset.state;label.textContent='Download Daydrop';$('elapsed').textContent=''},2200)
  }
 }
 

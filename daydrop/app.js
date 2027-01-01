@@ -220,6 +220,21 @@ $('download').onclick=async()=>{
   }
   let error
   const zip=new fflate.Zip((err,data)=>{if(err)error=err;else{buffer.push(data);bytes+=data.length;if(bytes>4194304)flush()}})
+  // Use the same signed file as the standalone download. No design data leaves the device.
+  const shortcutPath=$('getShortcut').href
+  let included=false
+  try{
+   const response=await fetch(shortcutPath,{signal:AbortSignal.timeout(10000)})
+   if(response.ok){
+    const bytes=new Uint8Array(await response.arrayBuffer())
+    if(bytes.length>20000&&String.fromCharCode(...bytes.subarray(0,4))==='AEA1'){
+     const shortcut=new fflate.ZipPassThrough(folder+'/Daydrop.shortcut')
+     zip.add(shortcut);shortcut.push(bytes,true)
+     included=true
+    }
+   }
+  }catch{/* Keep wallpaper export available offline. */}
+  if(error)throw error
   let percent=0
   for(const variant of variants)await exportVariant(variant,(n,k,data)=>{
    const path=folder+'/'+(variants.length===2?variant+'/':'')+n+'-'+hours[k]
@@ -233,7 +248,12 @@ $('download').onclick=async()=>{
   const blob=new Blob(chunks,{type:'application/zip'})
   save(blob,folder+'.zip');loader('done')
   showActualSize(blob.size)
-  $('status').textContent='Pack ready · '+(blob.size/1e6).toFixed(1)+' MB. Follow the instructions below.'
+  if(included)$('status').textContent='ZIP ready · Wallpapers and shortcut included.'
+  else{
+   const link=document.createElement('a')
+   link.href=shortcutPath;link.download='Daydrop.shortcut';link.textContent='Download the shortcut separately'
+   $('status').replaceChildren('Wallpapers only. ',link,' when online.')
+  }
  }catch(err){loader("error");console.error(err);$('status').textContent='Export failed. Try again on a computer.'}
  finally{controls.forEach(c=>c.disabled=false);preview();resumeEstimate()}
 }
