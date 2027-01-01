@@ -68,13 +68,13 @@ dialog[open]{animation:pop .46s both}
 #sliders output{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 #sliders button{background:none;border:0;color:var(--muted);padding:8px 0 8px 8px;font-size:13px}
 #sliders .row{margin-bottom:4px}
-.tape{position:relative;background:radial-gradient(var(--muted) 1.3px,transparent 1.8px) center/16.666% 100%,var(--soft);height:34px;border-radius:22px}
+.tape{position:relative;background:radial-gradient(#8888 1px,transparent 1.3px) left/16.666% 100%,var(--tint);height:34px;border-radius:22px}
 .tape input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:ew-resize}
 .tape:focus-within{outline:2px solid var(--accent);outline-offset:3px}
-.tape div{background:var(--ink);border-radius:22px;height:100%;position:relative;transition:width .38s var(--spring);overflow:hidden}
+.tape div{background:var(--shade);border-radius:22px;height:100%;position:relative;transition:width .38s var(--spring);overflow:hidden}
 .tape:active div{transition-duration:.08s}
-.tape div:before{content:"";position:absolute;inset:11px 30px 11px 5px;background:linear-gradient(90deg,var(--bg) 2px,transparent 2px) 0 0/8px 100% repeat-x;opacity:.38;animation:run var(--speed) linear infinite;mask:linear-gradient(90deg,transparent,black 20px,black 90%,transparent)}
-.tape div:after{content:"";position:absolute;right:6px;top:6px;background:var(--bg);width:22px;height:22px;border-radius:50%}
+.tape div:before{content:"";position:absolute;inset:11px 30px 11px 5px;background:linear-gradient(90deg,var(--muted) 2px,transparent 2px) 0 0/8px 100% repeat-x;opacity:.52;animation:run var(--speed) linear infinite;mask:linear-gradient(90deg,transparent,black 20px,black 90%,transparent)}
+.tape div:after{content:"";position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0001}
 @keyframes run{to{background-position:-16px}}
 .primary,.primary:hover,.showPeek #peek,.peeking #peek{background:var(--ink);color:var(--bg)}
 footer{border-top:1px solid var(--line);display:flex;gap:20px;flex-wrap:wrap;padding:26px 0 50px;font-size:14px}
@@ -92,8 +92,9 @@ footer small{margin-left:auto}
 #add:disabled,.editor button:disabled{cursor:wait}
 
 .timeline{width:min(238px,90%);margin:14px auto 0;flex:none}
-.previewControls{width:184px;margin:18px auto 0;flex:none;--shade:#dadbdd;--tint:#eaeaec}
-.dark .previewControls{--shade:#56575b;--tint:#323336}
+.previewControls{width:184px;margin:18px auto 0;flex:none}
+.previewControls,#sliders{--shade:#dadbdd;--tint:#eaeaec}
+.dark .previewControls,.dark #sliders{--shade:#56575b;--tint:#323336}
 #hours{--slot:1;position:relative;width:100%;margin:0;padding:4px;gap:0;border-radius:25px;background:var(--card);box-shadow:0 1px 5px #0000000a,inset 0 0 0 1px #8881}
 #hours:before{content:"";position:absolute;left:4px;top:4px;width:88px;height:32px;transform:translateX(calc(var(--slot)*44px));border-radius:18px;background:var(--tint);transition:transform .48s cubic-bezier(.25,1.24,.39,1)}
 #hours button{position:relative;background:none;border:0;display:flex;align-items:center;justify-content:center;padding:0;width:44px;min-width:0;height:32px;color:var(--muted);border-radius:20px;transition:width .42s var(--spring),color .23s}
