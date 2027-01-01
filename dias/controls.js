@@ -1,0 +1,126 @@
+// Motion adapted from the supplied DesignBookmark and Bencho examples.
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const root=document.documentElement,cord=$('cord')
+function setTheme(dark){
+ root.classList.toggle('dark',dark); $('favicon').href=dark?'night.svg':'mark.svg'
+ cord.setAttribute('aria-checked',String(dark))
+}
+let preference
+try{preference=localStorage.getItem('daydrop-mode')}catch{}
+setTheme(preference?preference==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+let startY
+cord.onpointerdown=e=>{startY=e.clientY;cord.setPointerCapture(e.pointerId)}
+cord.onpointermove=e=>{
+ if(cord.hasPointerCapture(e.pointerId))cord.style.setProperty('--pull',Math.min(50,Math.max(0,e.clientY-startY))+'px')
+}
+cord.onlostpointercapture=()=>cord.style.removeProperty('--pull')
+cord.onclick=()=>{
+ const dark=!root.classList.contains('dark')
+ try{localStorage.setItem('daydrop-mode',dark?'dark':'light')}catch{}
+ if(!document.startViewTransition||reduced.matches)return setTheme(dark)
+ const r=cord.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+36
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ const t=document.startViewTransition(()=>setTheme(dark))
+ t.ready.then(()=>{
+  const frames=[0,radius].map(n=>'circle('+n+'px at '+x+'px '+y+'px)')
+  root.animate({clipPath:dark?frames.reverse():frames},{duration:610,easing:'cubic-bezier(.22,.72,.14,1)',pseudoElement:dark?'::view-transition-old(root)':'::view-transition-new(root)'})
+ }).catch(()=>{})
+}
+const year=$('year'),digits=[...$('boxes').querySelectorAll('span')]
+function typeYear(){
+ year.value=year.value.replace(/\D/g,'').slice(0,4)
+ const complete=/^[1-9]\d{3}$/.test(year.value)
+ digits.forEach((el,i)=>{
+  const value=year.value[i]||''
+  if(el.textContent!==value){
+   el.textContent=value
+   if(value&&!reduced.matches)el.animate([{translate:'0 -14px',opacity:0},{translate:'0 3px',offset:.6},{translate:'0 0',opacity:1}],350)
+  }
+  el.classList.toggle('next',i===year.value.length)
+ })
+ $('boxes').classList.toggle('complete',complete)
+ if(complete){s.year=+year.value;refresh()}
+}
+year.onfocus=()=>{year.select();$('boxes').classList.remove('complete')}
+year.onpointerup=e=>{e.preventDefault();year.select();$('boxes').classList.remove('complete')}
+year.oninput=typeYear
+year.onblur=()=>{year.value=s.year;typeYear()}
+year.onkeydown=e=>{if(e.key==='Enter')year.blur()}
+for(const key of ['special','footer']){
+ const el=$(key);el.checked=s[key]
+ el.onchange=()=>{s[key]=el.checked;refresh()}
+}
+for(const [name,palette] of Object.entries(themes)){
+ const b=button('themes','',()=>{s.preset=name;s.colors=[...palette];syncColors();persist();preview()})
+ b.title=b.ariaLabel=name
+ b.style.backgroundColor=palette[0];b.style.color=palette[1]
+ const grid=document.createElement('div')
+ for(let i=0;i<120;i++){
+  const dot=document.createElement('span')
+  dot.style.background=i===67?'linear-gradient('+palette[3]+' 34%,'+palette[2]+' 34%)':palette[i<67?1:3]
+  grid.append(dot)
+ }
+ const caption=document.createElement('b');caption.textContent=name
+ b.append(grid,caption)
+}
+const roles=['Background','Past','Today','Future']
+let active=0
+roles.forEach((role,i)=>{
+ const b=button('colors',role,()=>{
+  active=i;$('roleName').textContent=role;syncColors();$('picker').showModal()
+ })
+ b.setAttribute('aria-haspopup','dialog')
+})
+function syncColors(){
+ Array.from($('themes').children).forEach(b=>{
+  b.setAttribute('aria-pressed',String(s.preset?b.title===s.preset:String(themes[b.title])===String(s.colors)))
+ })
+ Array.from($('colors').children).forEach((b,i)=>{
+  b.style.setProperty('--color',s.colors[i]);b.title=s.colors[i]
+ })
+ const value=s.colors[active]
+ $('drop').style.background=value;$('hex').value=value.toUpperCase();$('custom').value=value
+ Array.from($('palette').children).forEach(b=>b.ariaPressed=String(b.title===value))
+}
+function paint(value){
+ s.colors[active]=value.toLowerCase();syncColors();persist();preview()
+}
+for(const color of ['#ffffff','#edece8','#a2a2a2','#505050','#282828','#121213','#ffbdb1','#ff762e','#f4cc52','#cff863','#60d7a2','#51dfce','#f1557c','#b564db','#a398ff','#739cff','#3654ac','#173047']){
+ const b=button('palette','',()=>paint(color));b.style.background=color;b.title=b.ariaLabel=color
+}
+$('palette').onpointermove=e=>{if(e.buttons===1&&e.target.title)paint(e.target.title)}
+$('custom').oninput=e=>paint(e.target.value)
+$('more').onclick=()=>$('custom').click()
+$('hex').oninput=e=>{if(/^#?[a-f\d]{6}$/i.test(e.target.value))paint('#'+e.target.value.slice(-6))}
+$('hex').onfocus=e=>e.target.select()
+$('done').onclick=()=>$('picker').close()
+$('picker').onclick=e=>{if(e.target!==$('picker'))return
+ const r=e.target.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}
+for(const [key,title,min,max,initial] of [['size','Dot size',50,92,72],['position','Vertical position',28,44,31]]){
+ const row=document.createElement('div')
+ row.innerHTML='<div class="row"><label for="'+key+'">'+title+'</label><output></output><button aria-label="Reset '+title.toLowerCase()+'">↺ Reset</button></div><div class="tape"><div></div><input type="range" id="'+key+'" min="'+min+'" max="'+max+'"></div>'
+ $('sliders').append(row)
+ const input=$(key),track=input.previousElementSibling
+ input.value=s[key]
+ function update(){
+  s[key]=+input.value
+  row.querySelector('output').textContent=input.value+'%'
+  const f=(input.value-min)/(max-min)
+  track.style.width='calc('+f*100+'% + '+(1-f)*34+'px)'
+  track.style.setProperty('--speed',1.2-f+'s')
+ }
+ input.oninput=()=>{update();persist();preview()}
+ row.querySelector('button').onclick=()=>{input.value=initial;input.oninput()}
+ update()
+}
+year.value=s.year;typeYear()
+matchMedia('(prefers-color-scheme: dark)').onchange=e=>{
+ try{if(!localStorage.getItem('daydrop-mode'))setTheme(e.matches)}catch{}
+}
+// Preserve the spring on keyboard activation and taps that finish in one frame.
+document.addEventListener('change',e=>{
+ const box=e.target
+ if(!box.matches('input[type=checkbox]')||reduced.matches)return
+ box.animate([{scale:box.checked?'.7':'.85'},{scale:'1.13',offset:.4},{scale:'.97',offset:.73},{scale:'1'}],360)
+})

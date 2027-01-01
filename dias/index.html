@@ -1,44 +1,50 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dias — Seu ano na tela bloqueada</title>
-<meta name="description" content="Crie seu wallpaper anual para iPhone com datas especiais e progresso diário. Gratuito, sem cadastro.">
-<link rel="stylesheet" href="style.css">
-<header><strong><i></i> Dias</strong><a href="#guia">Como instalar ↘</a></header>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daydrop — A year on your lock screen</title>
+<meta name="description" content="Design a year of iPhone wallpapers with liquid progress, custom colors and special dates. Free, private and powered by Shortcuts.">
+<link id="favicon" rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top">
+<header><strong><i></i> Daydrop</strong><a href="#guide">iPhone setup ↘</a>
+<button id="cord" role="switch" aria-label="Dark mode" title="Pull or tap to switch theme"><span></span></button></header>
 <main>
 <section class="stage">
 <div class="phone"><canvas id="art" width="1170" height="2532"></canvas><div id="clock"><small id="dateText"></small><b id="time"></b></div></div>
-<div id="hours"><button>08h</button><button>16h</button><button>22h</button></div>
-<input id="day" aria-label="Simular dia do ano" type="range" min="1">
+<div id="hours"><button>8 AM</button><button>4 PM</button><button>10 PM</button></div>
+<input id="day" aria-label="Preview day of year" type="range" min="1">
 </section>
 <section class="editor">
-<h1>Seu ano, dia a dia<span>.</span></h1>
-<p>Um círculo por dia na tela bloqueada do iPhone. Veja o dia encher às 8h, 16h e 22h.</p>
-<div class="row"><label>Ano <select id="year"></select></label><label><input type="checkbox" checked id="footer"> Mostrar progresso</label></div>
-<h2>Aparência</h2>
-<div id="themes"></div><div id="colors"></div>
-<label class="row">Tamanho dos dias <input type="range" id="size" min="50" max="92"></label>
-<label class="row">Posição vertical <input type="range" id="position" min="28" max="44"></label>
+<h1>A year in drops.</h1>
+<p>One dot per day on your iPhone. Watch it fill at 8 AM, 4 PM and 10 PM.</p>
+<div class="row"><b>Year</b><div id="boxes"><input id="year" inputmode="numeric" maxlength="4" aria-label="Four-digit year" autocomplete="off"><span></span><span></span><span></span><span></span></div></div>
+<label class="row">Show progress <input type="checkbox" checked id="footer"></label>
+<h2>Presets</h2><div id="themes"></div>
+<h2>Colors</h2><div id="colors"></div>
+<dialog id="picker"><div class="row"><b id="roleName"></b><button id="done">Done</button></div>
+<div id="palette"></div><div class="row"><label id="drop"><input type="color" aria-label="Custom color" id="custom"></label><input id="hex" maxlength="7" aria-label="Hex color"><button id="more">Custom</button></div></dialog>
+<div id="sliders"></div>
 <hr>
-<div class="row"><h2>Datas especiais</h2><input aria-label="Mostrar datas especiais" id="special" type="checkbox" role="switch"></div>
+<label class="row"><b>Special dates</b><input id="special" type="checkbox"></label>
 <div id="events"></div>
-<button id="add">＋ Adicionar data</button>
+<button id="add">＋ Add a date</button>
 <dialog id="modal"><form id="form"><h2 id="title"></h2>
-<label>Nome<input id="ename" required maxlength="42" placeholder="Meu aniversário"></label>
-<label>Data<input type="date" id="when" required></label>
-<fieldset><legend>Formato</legend><div id="shapes"></div></fieldset>
-<div class="row"><button type="button" id="cancel">Cancelar</button><button class="primary">Salvar</button></div></form></dialog>
-<button class="primary" id="download">Baixar wallpapers ↓</button>
-<div class="row"><button id="single">Salvar prévia PNG</button><button id="share">Copiar link do site</button></div>
-<small id="status" role="status">Suas datas ficam apenas neste navegador. O link abre o editor sem seus dados.</small>
+<label>Name<input id="ename" required maxlength="42" placeholder="My birthday"></label>
+<label>Date<input type="date" id="when" required></label>
+<fieldset><legend>Shape</legend><div id="shapes"></div></fieldset>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<button class="primary" id="download">Download wallpapers ↓</button>
+<div class="row"><button id="single">Save preview PNG</button><button id="share">Copy site link</button></div>
+<small id="status" role="status">Your dates stay in this browser. Sharing the link opens a fresh editor for others.</small>
 </section></main>
-<article id="guia"><h2>Como instalar no iPhone</h2>
-<p>Você só precisa dos apps Arquivos e Atalhos. O relógio da prévia é ilustrativo.</p>
-<ol><li><b>Extraia o pacote</b><p>A geração pode levar alguns minutos. Reserve espaço para mais de mil imagens. Baixe os wallpapers e toque no ZIP em Arquivos. Mova a pasta Dias-<em class="yr"></em> para “No Meu iPhone”. Cada dia tem três imagens. Depois de baixar, tudo funciona offline.</p></li>
-<li><b>Crie um atalho chamado Dias</b><p>Abra Atalhos, toque em + e adicione as ações abaixo, nesta ordem.</p>
-<ol><li><b>Data Atual</b></li><li><b>Formatar Data</b> — escolha Personalizado e digite <code>D-HH</code>. Use letras maiúsculas e, se disponível, a região Inglês (EUA).</li>
-<li><b>Obter Arquivo da Pasta</b> — selecione Dias-<em class="yr"></em>. No caminho, insira a variável “Data Formatada” e digite <code>.png</code> logo depois. Em 1º de janeiro às 8h o resultado é <code>1-08.png</code>.</li>
-<li><b>Definir Imagem de Fundo</b> — use o arquivo obtido e escolha a tela bloqueada de um papel de parede de fotos. Desative a pré-visualização e o recorte automático, se disponíveis.</li></ol></li>
-<li><b>Teste antes de automatizar</b><p>Substitua temporariamente o caminho por <code>1-08.png</code>, execute e permita o acesso. Depois restaure a variável e a extensão. A busca por hora só funciona durante as horas 08, 16 e 22.</p></li>
-<li><b>Crie três automações</b><p>Em Automação → + → Hora do Dia, escolha 08:00, diariamente, Executar Imediatamente e selecione Dias. Repita para 16:00 e 22:00. Às 22h o dia fica completo até a próxima atualização às 8h.</p></li></ol>
-<p>Ao mudar o ano ou o visual, gere um novo pacote e selecione a nova pasta no atalho. Confira as datas anuais, especialmente feriados móveis. Os nomes das ações podem variar conforme o iOS.</p>
-<footer>Ícones por <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenças</a></footer></article>
-<button id="peek">Ver prévia</button><script src="icons.js"></script><script src="fflate.js"></script><script src="app.js"></script></html>
+<article id="guide"><a href="#top">↑ Back to editor</a><h2>How to install on iPhone</h2>
+<p>All you need is Files and Shortcuts. The preview clock is for illustration only.</p>
+<ol><li><b>Unzip your wallpapers</b><p>Keep this tab open for a few minutes while the ZIP is created. Allow space for over 1,000 images. Tap the ZIP in Files and move the Daydrop-<em class="yr"></em> folder to On My iPhone. The shortcut works offline.</p></li>
+<li><b>Create a shortcut called Daydrop</b><p>Open Shortcuts, tap + and add these actions in order.</p>
+<ol><li><b>Current Date</b></li><li><b>Format Date</b> — select Custom and type <code>D-HH</code> in uppercase. Choose English (US) if a locale is available.</li>
+<li><b>Get File from Folder</b> — choose Daydrop-<em class="yr"></em>. Insert the Formatted Date variable in the path and type <code>.png</code> after it. January 1 at 8 AM gives <code>1-08.png</code>.</li>
+<li><b>Set Wallpaper Photo</b> — use the file from the previous action. Select the Lock Screen of a photo wallpaper. Turn off Show Preview and automatic cropping if available.</li></ol></li>
+<li><b>Test the shortcut</b><p>Temporarily set the path to <code>1-08.png</code>, run the shortcut and allow access. Restore the variable and extension. The formatted path only matches during the 8 AM, 4 PM and 10 PM hours.</p></li>
+<li><b>Schedule three daily automations</b><p>Go to Automation → + → Time of Day. Choose 8 AM, Daily, Run Immediately, then select Daydrop. Repeat for 4 PM and 10 PM. The last dot stays full until the next morning.</p></li></ol>
+<p>When you change the year or design, download a new pack and select its folder in Shortcuts. Check dates that move each year. Action names may vary by iOS version.</p>
+<a href="#top">↑ Back to editor</a></article>
+<footer><a href="https://buymeacoffee.com/peacemonk">Buy me a coffee ↗</a><a href="https://x.com/thepeacemonk">Follow on X ↗</a><small>Icons by <a href="https://dooicons.vercel.app/">dooicons</a> · <a href="licenses.txt">Licenses</a></small></footer>
+<button id="peek">Preview</button><script src="icons.js"></script><script src="app.js"></script><script src="controls.js"></script><script defer src="fflate.js"></script></body></html>
