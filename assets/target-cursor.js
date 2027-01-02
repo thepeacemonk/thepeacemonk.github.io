@@ -287,6 +287,14 @@ export function createTargetCursor(initialEvent) {
 }
 
 function setupCursorToggle(button) {
+  const contour = document.createElement('span');
+  contour.className = 'control-hover-shape';
+  contour.setAttribute('aria-hidden', 'true');
+  for (const icon of button.querySelectorAll(':scope > svg')) {
+    contour.append(icon.cloneNode(true));
+  }
+  button.append(contour);
+
   const key = 'peace:custom-cursor';
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let enabled = true;
@@ -296,7 +304,6 @@ function setupCursorToggle(button) {
   function sync(event) {
     button.hidden = !fine.matches;
     button.setAttribute('aria-pressed', String(enabled));
-    button.title = enabled ? 'Disable custom cursor' : 'Enable custom cursor';
     if (enabled && fine.matches) {
       destroy ??= createTargetCursor(event);
     } else {

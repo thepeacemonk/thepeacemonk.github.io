@@ -248,7 +248,6 @@ h1,
 .cursor-toggle[hidden],
 .cursor-toggle[aria-pressed="true"] .pointer-cursor-default,
 .cursor-toggle[aria-pressed="false"] .pointer-cursor-target { display: none; }
-.cursor-toggle:hover { transform: translate(-1px, -1px); }
 .theme-toggle:hover { transform: rotate(12deg); }
 .theme-auto-pulse { animation: theme-auto-pulse .55s ease-out; }
 
@@ -1227,6 +1226,7 @@ section p { margin: 0 0 12px; }
 
 .clock-toggle,
 .weather-button,
+.cursor-toggle,
 .theme-toggle { position: relative; isolation: isolate; }
 .local-clock,
 .weather-value { position: relative; z-index: 1; }
@@ -1252,6 +1252,11 @@ section p { margin: 0 0 12px; }
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: calc(var(--control-outline-gap) * 2);
+}
+.cursor-toggle .control-hover-shape svg { overflow: visible; }
+.cursor-toggle .control-hover-shape path {
+  fill: currentColor;
+  stroke-width: calc(2px + var(--control-outline-gap) * 48 / 19);
 }
 .control-hover-shape .theme-icon {
   fill: currentColor;
