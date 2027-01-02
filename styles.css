@@ -226,6 +226,7 @@ h1,
 .project-list a,
 .theme-toggle { transition: color .45s ease; }
 
+.cursor-toggle,
 .theme-toggle {
   align-items: center;
   background: transparent;
@@ -244,6 +245,9 @@ h1,
   width: 38px;
 }
 
+.cursor-toggle[hidden],
+.cursor-toggle[aria-pressed="false"] .cursor-rays { display: none; }
+.cursor-toggle:hover { transform: translate(-1px, -1px); }
 .theme-toggle:hover { transform: rotate(12deg); }
 .theme-auto-pulse { animation: theme-auto-pulse .55s ease-out; }
 

@@ -71,7 +71,7 @@ function photoCorners(target) {
   });
 }
 
-export function createTargetCursor() {
+export function createTargetCursor(initialEvent) {
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const host = document.createElement('div');
@@ -282,7 +282,40 @@ export function createTargetCursor() {
   listen(fine, 'change', () => { leave(); syncLayer(); });
   listen(reduced, 'change', refresh);
   listen(window, 'pagehide', leave);
+  if (initialEvent?.pointerType === 'mouse') onMove(initialEvent);
   return destroy;
 }
 
-if (typeof document !== 'undefined') createTargetCursor();
+function setupCursorToggle(button) {
+  const key = 'peace:custom-cursor';
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let enabled = true;
+  let destroy;
+  try { enabled = localStorage.getItem(key) !== 'off'; } catch {}
+
+  function sync(event) {
+    button.hidden = !fine.matches;
+    button.setAttribute('aria-pressed', String(enabled));
+    button.title = enabled ? 'Disable custom cursor' : 'Enable custom cursor';
+    if (enabled && fine.matches) {
+      destroy ??= createTargetCursor(event);
+    } else {
+      destroy?.();
+      destroy = null;
+    }
+  }
+
+  button.addEventListener('click', event => {
+    enabled = !enabled;
+    try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch {}
+    sync(event);
+  });
+  fine.addEventListener('change', sync);
+  sync();
+}
+
+if (typeof document !== 'undefined') {
+  const button = document.querySelector('.cursor-toggle');
+  if (button) setupCursorToggle(button);
+  else createTargetCursor();
+}
