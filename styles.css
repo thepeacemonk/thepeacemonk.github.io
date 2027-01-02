@@ -246,7 +246,8 @@ h1,
 }
 
 .cursor-toggle[hidden],
-.cursor-toggle[aria-pressed="false"] .cursor-rays { display: none; }
+.cursor-toggle[aria-pressed="true"] .pointer-cursor-default,
+.cursor-toggle[aria-pressed="false"] .pointer-cursor-target { display: none; }
 .cursor-toggle:hover { transform: translate(-1px, -1px); }
 .theme-toggle:hover { transform: rotate(12deg); }
 .theme-auto-pulse { animation: theme-auto-pulse .55s ease-out; }
